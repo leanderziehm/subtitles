@@ -1,0 +1,8819 @@
+1
+00:00:01,200 --> 00:00:07,500
+Good afternoon and welcome to today's
+
+2
+00:00:04,300 --> 00:00:09,800
+lecture on quantum computing. I hope
+
+3
+00:00:07,500 --> 00:00:12,600
+you've had a great time until our last
+
+4
+00:00:09,800 --> 00:00:14,900
+session. So in the last session we
+
+5
+00:00:12,600 --> 00:00:17,200
+finished the architecture chapter. In
+
+6
+00:00:14,900 --> 00:00:18,500
+particular, we looked into reversible
+
+7
+00:00:17,200 --> 00:00:21,000
+gates
+
+8
+00:00:18,500 --> 00:00:23,500
+and quantum gates. Quantum gates need to
+
+9
+00:00:21,000 --> 00:00:25,200
+be reversible as well and we saw a
+
+10
+00:00:23,500 --> 00:00:27,600
+couple of limitations like the no
+
+11
+00:00:25,200 --> 00:00:29,300
+cloning theorem and we also discussed
+
+12
+00:00:27,600 --> 00:00:31,300
+mixed states.
+
+13
+00:00:29,300 --> 00:00:33,900
+And then step by step
+
+14
+00:00:31,300 --> 00:00:36,800
+with evolved with that course and
+
+15
+00:00:33,900 --> 00:00:40,200
+continued with actual computing.
+
+16
+00:00:36,800 --> 00:00:42,500
+We discussed a couple of algorithms
+
+17
+00:00:40,200 --> 00:00:44,900
+and what they are useful for. We did not
+
+18
+00:00:42,500 --> 00:00:47,300
+discuss in detail how they work because
+
+19
+00:00:44,900 --> 00:00:49,900
+this could be some of the seminar
+
+20
+00:00:47,300 --> 00:00:51,600
+presentations in a couple of weeks time,
+
+21
+00:00:49,900 --> 00:00:54,500
+but we've discussed briefly what these
+
+22
+00:00:51,600 --> 00:00:57,500
+algorithms do and what kind of
+
+23
+00:00:54,500 --> 00:00:59,700
+improvements they lead to.
+
+24
+00:00:57,500 --> 00:01:02,600
+Then you had a homework which was the
+
+25
+00:00:59,700 --> 00:01:05,500
+theoretical computer science chapter
+
+26
+00:01:02,600 --> 00:01:07,400
+in particular to read this article that
+
+27
+00:01:05,500 --> 00:01:09,800
+was written by Scott Aaronson, the
+
+28
+00:01:07,400 --> 00:01:11,900
+Limits of Quantum, which shows you the
+
+29
+00:01:09,800 --> 00:01:15,000
+limitations of
+
+30
+00:01:11,900 --> 00:01:17,600
+quantum computers. And most importantly
+
+31
+00:01:15,000 --> 00:01:21,600
+is this figure here on one of the later
+
+32
+00:01:17,600 --> 00:01:24,000
+chapters and what it shows is P, so the
+
+33
+00:01:21,600 --> 00:01:25,100
+class of computational problems we can
+
+34
+00:01:24,000 --> 00:01:29,600
+solve
+
+35
+00:01:25,100 --> 00:01:32,800
+in polynomial time. Then NP is the class
+
+36
+00:01:29,600 --> 00:01:35,000
+of problems for which we need
+
+37
+00:01:32,800 --> 00:01:37,600
+exponentially much time for solving
+
+38
+00:01:35,000 --> 00:01:39,400
+them, but we can verify solutions in
+
+39
+00:01:37,600 --> 00:01:42,600
+polynomial time.
+
+40
+00:01:39,400 --> 00:01:46,100
+And then there's a particular
+
+41
+00:01:42,600 --> 00:01:49,100
+subclass which is the NP complete ones
+
+42
+00:01:46,100 --> 00:01:52,200
+that have something in common. And now
+
+43
+00:01:49,100 --> 00:01:54,900
+what do quantum computers address?
+
+44
+00:01:52,200 --> 00:01:57,700
+Quantum computers lead to improvements
+
+45
+00:01:54,900 --> 00:02:00,800
+in BQP. So
+
+46
+00:01:57,700 --> 00:02:04,392
+certain problems in
+
+47
+00:02:00,800 --> 00:02:06,492
+NP, we can speed up. For example, Shor's
+
+48
+00:02:04,392 --> 00:02:08,792
+algorithm addresses this.
+
+49
+00:02:06,492 --> 00:02:10,592
+We can also improve certain problems in
+
+50
+00:02:08,792 --> 00:02:13,492
+P.
+
+51
+00:02:10,592 --> 00:02:15,392
+Um for example, Grover's where we have
+
+52
+00:02:13,492 --> 00:02:18,192
+this squared
+
+53
+00:02:15,392 --> 00:02:19,192
+or or quadratic speed up.
+
+54
+00:02:18,192 --> 00:02:22,992
+Um
+
+55
+00:02:19,192 --> 00:02:25,292
+it's polynomial stays or just stays
+
+56
+00:02:22,992 --> 00:02:28,192
+polynomial in that sense or becomes a
+
+57
+00:02:25,292 --> 00:02:30,892
+square root of n. Doesn't lead to a
+
+58
+00:02:28,192 --> 00:02:33,992
+improvement, but to some but importantly
+
+59
+00:02:30,892 --> 00:02:36,092
+not all problems in P could magically
+
+60
+00:02:33,992 --> 00:02:40,192
+run faster.
+
+61
+00:02:36,092 --> 00:02:43,692
+Um that's exactly what BQP means and BQP
+
+62
+00:02:40,192 --> 00:02:45,492
+very importantly does not include the NP
+
+63
+00:02:43,692 --> 00:02:47,992
+complete problems.
+
+64
+00:02:45,492 --> 00:02:50,192
+Did anyone of you read this article in
+
+65
+00:02:47,992 --> 00:02:53,092
+detail? If so, maybe just send some
+
+66
+00:02:50,192 --> 00:02:55,292
+thumbs up or so um
+
+67
+00:02:53,092 --> 00:02:58,192
+because obviously you could be quizzed
+
+68
+00:02:55,292 --> 00:03:00,492
+on everything we discuss in that course
+
+69
+00:02:58,192 --> 00:03:02,092
+once you have your seminar
+
+70
+00:03:00,492 --> 00:03:04,092
+presentation.
+
+71
+00:03:02,092 --> 00:03:05,892
+But I think also for those of you who
+
+72
+00:03:04,092 --> 00:03:07,392
+are from a discipline different than
+
+73
+00:03:05,892 --> 00:03:09,292
+computer science,
+
+74
+00:03:07,392 --> 00:03:11,792
+maybe this has
+
+75
+00:03:09,292 --> 00:03:15,692
+given you some more insights into
+
+76
+00:03:11,792 --> 00:03:17,792
+computational complexity and so forth.
+
+77
+00:03:15,692 --> 00:03:21,092
+Today we'll finish the last two
+
+78
+00:03:17,792 --> 00:03:23,492
+chapters. We will look into quantum
+
+79
+00:03:21,092 --> 00:03:25,092
+computers and programming.
+
+80
+00:03:23,492 --> 00:03:27,592
+We'll see what the goals of quantum
+
+81
+00:03:25,092 --> 00:03:30,092
+computers are. We'll see
+
+82
+00:03:27,592 --> 00:03:32,492
+some physical realizations as well as
+
+83
+00:03:30,092 --> 00:03:34,292
+decoherence as an issue.
+
+84
+00:03:32,492 --> 00:03:36,592
+We'll see different types of
+
+85
+00:03:34,292 --> 00:03:38,492
+architectures also also so-called
+
+86
+00:03:36,592 --> 00:03:41,292
+quantum annealers
+
+87
+00:03:38,492 --> 00:03:44,392
+and adiabatic quantum computing.
+
+88
+00:03:41,292 --> 00:03:46,492
+And after that we will look into some
+
+89
+00:03:44,392 --> 00:03:49,192
+applications like quantum machine
+
+90
+00:03:46,492 --> 00:03:52,692
+learning, cryptography, information
+
+91
+00:03:49,192 --> 00:03:56,492
+theory, and military.
+
+92
+00:03:52,692 --> 00:03:58,192
+So before we start this, I quickly want
+
+93
+00:03:56,492 --> 00:04:01,092
+to tell you what
+
+94
+00:03:58,192 --> 00:04:03,094
+I experienced since our last lecture.
+
+95
+00:04:01,092 --> 00:04:05,094
+Since last week we did a lecture on
+
+96
+00:04:03,094 --> 00:04:07,594
+Tuesday already because I was away on
+
+97
+00:04:05,094 --> 00:04:11,094
+Friday. And what happened in fact on
+
+98
+00:04:07,594 --> 00:04:13,694
+Friday was I was in Berlin last Friday
+
+99
+00:04:11,094 --> 00:04:16,294
+and there was a hearing on AI and the
+
+100
+00:04:13,694 --> 00:04:18,194
+impact on the jobs market.
+
+101
+00:04:16,294 --> 00:04:21,194
+Uh the hearing took place in the federal
+
+102
+00:04:18,194 --> 00:04:24,194
+parliament and I was invited there as an
+
+103
+00:04:21,194 --> 00:04:26,594
+expert witness and spoke there. Um you
+
+104
+00:04:24,194 --> 00:04:29,494
+can find this on the website of the
+
+105
+00:04:26,594 --> 00:04:32,294
+parliament. So this took place in the uh
+
+106
+00:04:29,494 --> 00:04:35,594
+research committee and they have a
+
+107
+00:04:32,294 --> 00:04:37,394
+subcommittee on technology assessment
+
+108
+00:04:35,594 --> 00:04:39,594
+and uh
+
+109
+00:04:37,394 --> 00:04:41,294
+there were uh three other expert
+
+110
+00:04:39,594 --> 00:04:44,094
+witnesses. And then
+
+111
+00:04:41,294 --> 00:04:47,294
+um somehow last week and this week
+
+112
+00:04:44,094 --> 00:04:49,794
+parliaments are very interested in AI. I
+
+113
+00:04:47,294 --> 00:04:52,394
+was on Wednesday in Munich in the state
+
+114
+00:04:49,794 --> 00:04:56,794
+parliament and in the state parliament
+
+115
+00:04:52,394 --> 00:05:00,694
+was a hearing on AI in uh university
+
+116
+00:04:56,794 --> 00:05:03,694
+education um and I was also there as one
+
+117
+00:05:00,694 --> 00:05:07,194
+of the expert witnesses. I think we were
+
+118
+00:05:03,694 --> 00:05:10,794
+nine expert witnesses in total who spoke
+
+119
+00:05:07,194 --> 00:05:13,294
+there. So that was quite interesting and
+
+120
+00:05:10,794 --> 00:05:15,794
+um so I had a busy week
+
+121
+00:05:13,294 --> 00:05:18,094
+since our lecture last week and feel
+
+122
+00:05:15,794 --> 00:05:21,608
+free to watch these
+
+123
+00:05:18,094 --> 00:05:22,794
+uh recordings. Now um we'll now look
+
+124
+00:05:21,608 --> 00:05:25,594
+[clears throat] into the quantum
+
+125
+00:05:22,794 --> 00:05:27,094
+computers and programming chapter
+
+126
+00:05:25,594 --> 00:05:30,394
+and
+
+127
+00:05:27,094 --> 00:05:33,594
+um what we want is
+
+128
+00:05:30,394 --> 00:05:36,594
+our goal is so we now have studied in
+
+129
+00:05:33,594 --> 00:05:39,594
+this course um some quantum mechanics.
+
+130
+00:05:36,594 --> 00:05:41,994
+We have seen potential algorithms. We've
+
+131
+00:05:39,594 --> 00:05:43,894
+also seen the challenge of describing
+
+132
+00:05:41,994 --> 00:05:45,994
+new algorithms.
+
+133
+00:05:43,894 --> 00:05:48,694
+We've seen theoretical limitations, but
+
+134
+00:05:45,994 --> 00:05:50,494
+now ultimately we need quantum computers
+
+135
+00:05:48,694 --> 00:05:53,494
+to run all of this.
+
+136
+00:05:50,494 --> 00:05:57,094
+So um what we want to demonstrate
+
+137
+00:05:53,494 --> 00:06:00,894
+ultimately is a quantum advantage so
+
+138
+00:05:57,094 --> 00:06:04,094
+that we can actually solve real problems
+
+139
+00:06:00,894 --> 00:06:04,894
+faster than on a classical computer.
+
+140
+00:06:04,094 --> 00:06:06,795
+Uh
+
+141
+00:06:04,894 --> 00:06:09,195
+I prefer to speak about quantum
+
+142
+00:06:06,795 --> 00:06:11,695
+advantage. Sometimes you hear this word
+
+143
+00:06:09,195 --> 00:06:12,895
+quantum supremacy, but overall, I think
+
+144
+00:06:11,695 --> 00:06:16,295
+that
+
+145
+00:06:12,895 --> 00:06:18,895
+quantum advantage sounds nicer.
+
+146
+00:06:16,295 --> 00:06:22,195
+So, what we need for that is
+
+147
+00:06:18,895 --> 00:06:25,495
+possibly we need lots of qubits
+
+148
+00:06:22,195 --> 00:06:28,795
+um to run these algorithms on real-world
+
+149
+00:06:25,495 --> 00:06:31,395
+problems, for real-world data sets.
+
+150
+00:06:28,795 --> 00:06:33,895
+Then um we want these quantum algorithms
+
+151
+00:06:31,395 --> 00:06:36,695
+to run reliably
+
+152
+00:06:33,895 --> 00:06:40,095
+and ultimately this really needs to
+
+153
+00:06:36,695 --> 00:06:42,495
+outperform classical super computers in
+
+154
+00:06:40,095 --> 00:06:45,895
+specific tasks, not in all, that will
+
+155
+00:06:42,495 --> 00:06:48,095
+not happen, but for specific problems
+
+156
+00:06:45,895 --> 00:06:49,395
+because we need to make a big investment
+
+157
+00:06:48,095 --> 00:06:51,395
+in quantum computers and their
+
+158
+00:06:49,395 --> 00:06:53,695
+companies, so ultimately we also have to
+
+159
+00:06:51,395 --> 00:06:55,795
+get something out of it.
+
+160
+00:06:53,695 --> 00:06:58,995
+And in order to reach that, there are
+
+161
+00:06:55,795 --> 00:07:00,595
+challenges. Uh, for example, decoherence
+
+162
+00:06:58,995 --> 00:07:02,995
+and noise. So, we've talked about
+
+163
+00:07:00,595 --> 00:07:04,995
+decoherence already in this course.
+
+164
+00:07:02,995 --> 00:07:08,395
+We'll come to that in a moment.
+
+165
+00:07:04,995 --> 00:07:10,895
+Um, then how can we address decoherence?
+
+166
+00:07:08,395 --> 00:07:12,695
+We need some kind of error correction or
+
+167
+00:07:10,895 --> 00:07:15,495
+fault tolerance.
+
+168
+00:07:12,695 --> 00:07:18,595
+And we want to scale to a lot of qubits.
+
+169
+00:07:15,495 --> 00:07:20,695
+So, in for really all of this to run for
+
+170
+00:07:18,595 --> 00:07:24,195
+real-world problems, we probably need
+
+171
+00:07:20,695 --> 00:07:26,595
+thousands or rather millions of qubits.
+
+172
+00:07:24,195 --> 00:07:29,895
+And we'll see um some architectures
+
+173
+00:07:26,595 --> 00:07:31,595
+today and that they have considerably
+
+174
+00:07:29,895 --> 00:07:33,695
+less qubits.
+
+175
+00:07:31,595 --> 00:07:37,095
+Um,
+
+176
+00:07:33,695 --> 00:07:40,995
+there are the so-called DiVincenzo
+
+177
+00:07:37,095 --> 00:07:44,295
+criteria that were proposed in 1996
+
+178
+00:07:40,995 --> 00:07:46,695
+that you would need to fulfill to really
+
+179
+00:07:44,295 --> 00:07:49,295
+have this quantum advantage. So, we
+
+180
+00:07:46,695 --> 00:07:50,695
+would need a scalable physical system.
+
+181
+00:07:49,295 --> 00:07:54,595
+That means
+
+182
+00:07:50,695 --> 00:07:56,295
+we would need plenty of qubits. Um, we
+
+183
+00:07:54,595 --> 00:08:00,695
+would also need the ability to
+
+184
+00:07:56,295 --> 00:08:03,395
+initialize uh the state of qubits easily
+
+185
+00:08:00,695 --> 00:08:05,595
+because somehow from outside, from the
+
+186
+00:08:03,395 --> 00:08:07,697
+classical world, we need to access such
+
+187
+00:08:05,595 --> 00:08:09,497
+a quantum computer and somehow we to be
+
+188
+00:08:07,697 --> 00:08:12,097
+able to
+
+189
+00:08:09,497 --> 00:08:14,397
+initialize the state of the qubits. Uh
+
+190
+00:08:12,097 --> 00:08:18,597
+we want long decoherence times. That
+
+191
+00:08:14,397 --> 00:08:21,697
+means um decoherence is a problem and we
+
+192
+00:08:18,597 --> 00:08:23,897
+want to be able to run computational
+
+193
+00:08:21,697 --> 00:08:27,697
+computations for a sufficiently long
+
+194
+00:08:23,897 --> 00:08:31,397
+time without the decoherence hurting us.
+
+195
+00:08:27,697 --> 00:08:33,897
+Um we also need a set of um a universal
+
+196
+00:08:31,397 --> 00:08:36,297
+set of quantum gates. We've seen last
+
+197
+00:08:33,897 --> 00:08:38,897
+week quantum gates. We've seen
+
+198
+00:08:36,297 --> 00:08:41,797
+reversible gates. We also saw different
+
+199
+00:08:38,897 --> 00:08:44,197
+sets of universal or different universal
+
+200
+00:08:41,797 --> 00:08:46,397
+sets of quantum gates.
+
+201
+00:08:44,197 --> 00:08:50,297
+And ultimately we also somehow need to
+
+202
+00:08:46,397 --> 00:08:53,697
+be able to measure the individual
+
+203
+00:08:50,297 --> 00:08:54,997
+qubits so we get a classical value out
+
+204
+00:08:53,697 --> 00:08:57,397
+at the end.
+
+205
+00:08:54,997 --> 00:08:59,197
+And all of this needs to be fulfilled so
+
+206
+00:08:57,397 --> 00:09:04,697
+we can really have this quantum
+
+207
+00:08:59,197 --> 00:09:07,497
+advantage. Um this I think works for
+
+208
+00:09:04,697 --> 00:09:10,097
+existing algorithms.
+
+209
+00:09:07,497 --> 00:09:12,697
+When we want to build our own algorithms
+
+210
+00:09:10,097 --> 00:09:15,097
+we possibly need something else that
+
+211
+00:09:12,697 --> 00:09:17,797
+means we need to be able to describe new
+
+212
+00:09:15,097 --> 00:09:21,497
+algorithms efficiently but I'll speak
+
+213
+00:09:17,797 --> 00:09:23,897
+more about that later. So decoherence is
+
+214
+00:09:21,497 --> 00:09:27,197
+a term we had already mentioned a few
+
+215
+00:09:23,897 --> 00:09:29,797
+times and now we'll revise this and
+
+216
+00:09:27,197 --> 00:09:35,097
+provide some additional inputs.
+
+217
+00:09:29,797 --> 00:09:37,897
+So um decoherence means that we lose
+
+218
+00:09:35,097 --> 00:09:39,697
+information of our quantum system
+
+219
+00:09:37,897 --> 00:09:41,897
+because of interactions with the
+
+220
+00:09:39,697 --> 00:09:45,097
+environment. Uh what can these
+
+221
+00:09:41,897 --> 00:09:48,297
+interactions be? For example cosmic rays
+
+222
+00:09:45,097 --> 00:09:50,697
+can uh affect our quantum system. There
+
+223
+00:09:48,297 --> 00:09:53,897
+can be thermal effects, crosstalk,
+
+224
+00:09:50,697 --> 00:09:58,397
+material imperfections and so forth.
+
+225
+00:09:53,897 --> 00:09:59,897
+And then we we lose the purity of our um
+
+226
+00:09:58,397 --> 00:10:01,897
+quantum system.
+
+227
+00:09:59,897 --> 00:10:05,497
+And that will lead to noise
+
+228
+00:10:01,897 --> 00:10:08,697
+and um what we want is
+
+229
+00:10:05,497 --> 00:10:11,998
+we want longer coherence meaning um
+
+230
+00:10:08,697 --> 00:10:14,298
+coherence. We want to keep the coherence
+
+231
+00:10:11,998 --> 00:10:17,298
+and only have the decoherence kick in
+
+232
+00:10:14,298 --> 00:10:19,798
+slowly, so our qubits would keep their
+
+233
+00:10:17,298 --> 00:10:21,798
+pure quantum state longer.
+
+234
+00:10:19,798 --> 00:10:25,198
+We need to be able to finish our
+
+235
+00:10:21,798 --> 00:10:28,298
+computations before the decoherence sets
+
+236
+00:10:25,198 --> 00:10:31,698
+in, and we want to be able to scale all
+
+237
+00:10:28,298 --> 00:10:34,698
+of this to many qubits that we can
+
+238
+00:10:31,698 --> 00:10:35,798
+interact with through some controlled
+
+239
+00:10:34,698 --> 00:10:38,398
+way.
+
+240
+00:10:35,798 --> 00:10:38,398
+Now,
+
+241
+00:10:39,298 --> 00:10:42,898
+when we have decoherence,
+
+242
+00:10:41,798 --> 00:10:45,398
+we
+
+243
+00:10:42,898 --> 00:10:48,298
+we want to reduce it. We could try to
+
+244
+00:10:45,398 --> 00:10:50,598
+isolate a quantum system extremely well
+
+245
+00:10:48,298 --> 00:10:52,598
+from the outside world.
+
+246
+00:10:50,598 --> 00:10:54,698
+It's not fully possible, but maybe we
+
+247
+00:10:52,598 --> 00:10:57,498
+can find some really good way to shield
+
+248
+00:10:54,698 --> 00:11:01,398
+off our quantum system from the outside
+
+249
+00:10:57,498 --> 00:11:03,498
+world, so we have little decoherence.
+
+250
+00:11:01,398 --> 00:11:06,698
+The problem of that is even if that was
+
+251
+00:11:03,498 --> 00:11:08,998
+possible, we would struggle to
+
+252
+00:11:06,698 --> 00:11:12,098
+ultimately run
+
+253
+00:11:08,998 --> 00:11:13,347
+operations or from outside somehow to
+
+254
+00:11:12,098 --> 00:11:14,198
+interact with that because
+
+255
+00:11:13,347 --> 00:11:15,698
+[clears throat] we need to put in
+
+256
+00:11:14,198 --> 00:11:16,898
+something, we need to read out
+
+257
+00:11:15,698 --> 00:11:18,898
+something,
+
+258
+00:11:16,898 --> 00:11:21,198
+and there will be multiple operations
+
+259
+00:11:18,898 --> 00:11:22,398
+running, so manipulation
+
+260
+00:11:21,198 --> 00:11:24,498
+would [clears throat] be difficult too
+
+261
+00:11:22,398 --> 00:11:26,298
+if we could really well shield that
+
+262
+00:11:24,498 --> 00:11:29,598
+quantum system off
+
+263
+00:11:26,298 --> 00:11:30,798
+from from the outside world.
+
+264
+00:11:29,598 --> 00:11:32,498
+Now,
+
+265
+00:11:30,798 --> 00:11:34,798
+there are
+
+266
+00:11:32,498 --> 00:11:36,898
+at least today today's architectures or
+
+267
+00:11:34,798 --> 00:11:37,998
+most of today architectures that we will
+
+268
+00:11:36,898 --> 00:11:40,798
+see,
+
+269
+00:11:37,998 --> 00:11:42,998
+they are quite prone to decoherence, and
+
+270
+00:11:40,798 --> 00:11:44,998
+there are other proposals for the future
+
+271
+00:11:42,998 --> 00:11:48,698
+to build quantum computers in some other
+
+272
+00:11:44,998 --> 00:11:51,498
+way, so they are not affected by
+
+273
+00:11:48,698 --> 00:11:53,798
+decoherence, but that's
+
+274
+00:11:51,498 --> 00:11:56,198
+maybe more like a look into the future.
+
+275
+00:11:53,798 --> 00:11:58,698
+If that happened, if we had such quantum
+
+276
+00:11:56,198 --> 00:12:00,398
+computers that were not affected by
+
+277
+00:11:58,698 --> 00:12:02,298
+decoherence,
+
+278
+00:12:00,398 --> 00:12:05,098
+that would be really cool
+
+279
+00:12:02,298 --> 00:12:06,598
+because decoherence adds noise, and that
+
+280
+00:12:05,098 --> 00:12:08,998
+means
+
+281
+00:12:06,598 --> 00:12:11,498
+I get possibly wrong results, especially
+
+282
+00:12:08,998 --> 00:12:13,098
+the longer the operations run, the more
+
+283
+00:12:11,498 --> 00:12:14,099
+decoherence.
+
+284
+00:12:13,098 --> 00:12:17,099
+So
+
+285
+00:12:14,099 --> 00:12:18,899
+shielding it off or building it in some
+
+286
+00:12:17,099 --> 00:12:21,299
+architecture that we don't have
+
+287
+00:12:18,899 --> 00:12:22,999
+decoherence would be good.
+
+288
+00:12:21,299 --> 00:12:25,299
+But we don't have that at the moment
+
+289
+00:12:22,999 --> 00:12:28,099
+really yet. So, what we need is we need
+
+290
+00:12:25,299 --> 00:12:31,499
+to handle the decoherence and the noise.
+
+291
+00:12:28,099 --> 00:12:35,899
+So, we could use error correction codes
+
+292
+00:12:31,499 --> 00:12:38,599
+in order to address the decoherence.
+
+293
+00:12:35,899 --> 00:12:41,299
+And if there are errors in the qubits,
+
+294
+00:12:38,599 --> 00:12:43,299
+we could correct them automatically to
+
+295
+00:12:41,299 --> 00:12:45,699
+some degree.
+
+296
+00:12:43,299 --> 00:12:47,599
+And there are such approaches
+
+297
+00:12:45,699 --> 00:12:49,499
+implemented by some vendors. The
+
+298
+00:12:47,599 --> 00:12:52,899
+problem, however, is
+
+299
+00:12:49,499 --> 00:12:54,999
+when you implement the error correction,
+
+300
+00:12:52,899 --> 00:12:57,399
+you need some of your qubits for that
+
+301
+00:12:54,999 --> 00:12:59,899
+error correction.
+
+302
+00:12:57,399 --> 00:13:02,599
+Now, we want to be able to use all of
+
+303
+00:12:59,899 --> 00:13:05,199
+these qubits for real computations. So,
+
+304
+00:13:02,599 --> 00:13:07,299
+we want to use them um
+
+305
+00:13:05,199 --> 00:13:10,799
+realistically. That means we need to add
+
+306
+00:13:07,299 --> 00:13:14,799
+extra qubits for the error correction.
+
+307
+00:13:10,799 --> 00:13:16,899
+But when we add more qubits, we also add
+
+308
+00:13:14,799 --> 00:13:18,899
+more decoherence.
+
+309
+00:13:16,899 --> 00:13:21,099
+So, this is sort of
+
+310
+00:13:18,899 --> 00:13:23,099
+a challenge because I need extra qubits
+
+311
+00:13:21,099 --> 00:13:28,099
+for error correction,
+
+312
+00:13:23,099 --> 00:13:33,399
+but then I have even more decoherence.
+
+313
+00:13:28,099 --> 00:13:36,099
+And that's why some vendors they um they
+
+314
+00:13:33,399 --> 00:13:39,699
+use a a term that is called a quantum
+
+315
+00:13:36,099 --> 00:13:42,799
+volume. So, rather than referring to the
+
+316
+00:13:39,699 --> 00:13:44,899
+actual amount of qubits that my system
+
+317
+00:13:42,799 --> 00:13:47,799
+or that my computer has,
+
+318
+00:13:44,899 --> 00:13:50,999
+the quantum volume refers to the ones
+
+319
+00:13:47,799 --> 00:13:54,899
+that are actually usable or effectively
+
+320
+00:13:50,999 --> 00:13:57,099
+usable. And then just adding more qubits
+
+321
+00:13:54,899 --> 00:13:58,999
+but adding more decoherence will not
+
+322
+00:13:57,099 --> 00:14:01,199
+solve anything. It will just create more
+
+323
+00:13:58,999 --> 00:14:03,699
+cost and complexity.
+
+324
+00:14:01,199 --> 00:14:06,799
+What I want in fact is to increase the
+
+325
+00:14:03,699 --> 00:14:08,699
+quantum volume, meaning that I have
+
+326
+00:14:06,799 --> 00:14:11,099
+qubits available that I can
+
+327
+00:14:08,699 --> 00:14:14,099
+realistically use for my computations
+
+328
+00:14:11,099 --> 00:14:17,201
+and not just for auxiliary work
+
+329
+00:14:14,099 --> 00:14:19,401
+like error correction. So, that's the
+
+330
+00:14:17,201 --> 00:14:21,601
+the quantum volume.
+
+331
+00:14:19,401 --> 00:14:24,201
+And the quantum volume is a term used
+
+332
+00:14:21,601 --> 00:14:25,201
+for example by IBM, possibly some others
+
+333
+00:14:24,201 --> 00:14:27,501
+too.
+
+334
+00:14:25,201 --> 00:14:31,501
+And here there was some figure from the
+
+335
+00:14:27,501 --> 00:14:34,801
+past how they have started to
+
+336
+00:14:31,501 --> 00:14:37,601
+effectively increase the quantum volume.
+
+337
+00:14:34,801 --> 00:14:40,901
+You see this is 10 to the power of 1 10
+
+338
+00:14:37,601 --> 00:14:42,401
+to the power of 2. So it's growing very
+
+339
+00:14:40,901 --> 00:14:44,901
+very slowly
+
+340
+00:14:42,401 --> 00:14:46,801
+the quantum volume, but remember this is
+
+341
+00:14:44,901 --> 00:14:49,101
+a logarithm scale.
+
+342
+00:14:46,801 --> 00:14:51,201
+But just adding more qubits will not fix
+
+343
+00:14:49,101 --> 00:14:54,401
+it because I need to be able to
+
+344
+00:14:51,201 --> 00:14:57,201
+effectively use more qubits.
+
+345
+00:14:54,401 --> 00:14:58,401
+Then in recent years what we have seen
+
+346
+00:14:57,201 --> 00:15:01,601
+is
+
+347
+00:14:58,401 --> 00:15:03,201
+because decoherence can could be reduced
+
+348
+00:15:01,601 --> 00:15:05,701
+to some extent
+
+349
+00:15:03,201 --> 00:15:08,001
+these algorithms also run more
+
+350
+00:15:05,701 --> 00:15:11,201
+efficiently. What we see here was some
+
+351
+00:15:08,001 --> 00:15:13,701
+news about Grover's algorithm. However,
+
+352
+00:15:11,201 --> 00:15:15,501
+this was largely run in simulations
+
+353
+00:15:13,701 --> 00:15:19,501
+because the quantum computers we have
+
+354
+00:15:15,501 --> 00:15:21,701
+nowadays with maybe one or 200 qubits
+
+355
+00:15:19,501 --> 00:15:24,901
+they don't allow to run Grover's
+
+356
+00:15:21,701 --> 00:15:27,901
+algorithm yet on large data sets. So we
+
+357
+00:15:24,901 --> 00:15:29,701
+would need substantially more qubits.
+
+358
+00:15:27,901 --> 00:15:31,601
+And that's why this course also looks a
+
+359
+00:15:29,701 --> 00:15:33,601
+little bit into the future or wants to
+
+360
+00:15:31,601 --> 00:15:35,601
+prepare you for the future once such
+
+361
+00:15:33,601 --> 00:15:38,901
+bigger quantum computers
+
+362
+00:15:35,601 --> 00:15:42,001
+are ultimately available. But
+
+363
+00:15:38,901 --> 00:15:44,301
+in simulations, so this article I think
+
+364
+00:15:42,001 --> 00:15:45,901
+was largely about simulations actually
+
+365
+00:15:44,301 --> 00:15:48,301
+showed
+
+366
+00:15:45,901 --> 00:15:49,901
+that Grover's algorithm can be
+
+367
+00:15:48,301 --> 00:15:53,101
+implemented better. There were some
+
+368
+00:15:49,901 --> 00:15:55,601
+proposals to even do this without error
+
+369
+00:15:53,101 --> 00:15:58,501
+correction, but I'll leave it up to you
+
+370
+00:15:55,601 --> 00:16:00,201
+to read that article in case
+
+371
+00:15:58,501 --> 00:16:04,401
+you're curious.
+
+372
+00:16:00,201 --> 00:16:07,101
+Now in this quantum world there are
+
+373
+00:16:04,401 --> 00:16:08,401
+in this ecosystem there are a lot of
+
+374
+00:16:07,101 --> 00:16:10,701
+vendors.
+
+375
+00:16:08,401 --> 00:16:12,301
+This figure is from from a few years
+
+376
+00:16:10,701 --> 00:16:15,601
+old, but I just find it very
+
+377
+00:16:12,301 --> 00:16:18,002
+comprehensive because what it shows is
+
+378
+00:16:15,601 --> 00:16:19,802
+the whole stack. We need
+
+379
+00:16:18,002 --> 00:16:24,102
+and components.
+
+380
+00:16:19,802 --> 00:16:27,502
+Um and maybe you recognize some of the
+
+381
+00:16:24,102 --> 00:16:29,902
+companies in here. We need a QPU, so
+
+382
+00:16:27,502 --> 00:16:34,002
+quantum processing units.
+
+383
+00:16:29,902 --> 00:16:36,802
+Uh for example, IBM works on this, AWS,
+
+384
+00:16:34,002 --> 00:16:39,002
+D-Wave. We mentioned D-Wave already at
+
+385
+00:16:36,802 --> 00:16:42,302
+the very beginning of the course
+
+386
+00:16:39,002 --> 00:16:44,502
+in in early October. And there are
+
+387
+00:16:42,302 --> 00:16:46,702
+Rigetti and others.
+
+388
+00:16:44,502 --> 00:16:50,002
+Um they use
+
+389
+00:16:46,702 --> 00:16:53,302
+some lower level hardware that comes
+
+390
+00:16:50,002 --> 00:16:56,402
+from possibly these vendors here.
+
+391
+00:16:53,302 --> 00:16:59,002
+Then QPUs are built.
+
+392
+00:16:56,402 --> 00:17:02,202
+And ultimately, we want people to use
+
+393
+00:16:59,002 --> 00:17:05,302
+all of this. For example, AstraZeneca
+
+394
+00:17:02,202 --> 00:17:08,502
+for life sciences, JP Morgan for
+
+395
+00:17:05,302 --> 00:17:09,902
+finance, Airbus for aeronautical
+
+396
+00:17:08,502 --> 00:17:12,102
+engineering.
+
+397
+00:17:09,902 --> 00:17:15,002
+But in between, we need some other
+
+398
+00:17:12,102 --> 00:17:18,902
+abstraction. So we need some kind of
+
+399
+00:17:15,002 --> 00:17:23,402
+software layer in between. Um and we
+
+400
+00:17:18,902 --> 00:17:25,702
+will see some of them today. Um and then
+
+401
+00:17:23,402 --> 00:17:28,902
+there are possibly some application
+
+402
+00:17:25,702 --> 00:17:30,302
+providers that offer access to QPUs and
+
+403
+00:17:28,902 --> 00:17:34,602
+some software.
+
+404
+00:17:30,302 --> 00:17:36,002
+And then users can ultimately use this.
+
+405
+00:17:34,602 --> 00:17:38,502
+And
+
+406
+00:17:36,002 --> 00:17:41,802
+your seminar presentations, they could
+
+407
+00:17:38,502 --> 00:17:44,502
+cover whatever from in here, not just
+
+408
+00:17:41,802 --> 00:17:46,502
+vendors obviously, but methodology.
+
+409
+00:17:44,502 --> 00:17:49,902
+We've seen plenty of methodology. We've
+
+410
+00:17:46,502 --> 00:17:52,302
+seen how operations can run in a quantum
+
+411
+00:17:49,902 --> 00:17:54,902
+computer. Today, we're discussing
+
+412
+00:17:52,302 --> 00:17:57,902
+possible architectures. And then there
+
+413
+00:17:54,902 --> 00:18:01,502
+are possible applications and algorithms
+
+414
+00:17:57,902 --> 00:18:03,402
+and all of this in between. So um I
+
+415
+00:18:01,502 --> 00:18:06,402
+think there are plenty of opportunities
+
+416
+00:18:03,402 --> 00:18:08,902
+for you and your seminar presentations
+
+417
+00:18:06,402 --> 00:18:11,302
+just coming from from this figure here
+
+418
+00:18:08,902 --> 00:18:12,802
+to show the big picture of quantum
+
+419
+00:18:11,302 --> 00:18:15,902
+computing.
+
+420
+00:18:12,802 --> 00:18:18,402
+Now, there are numerous
+
+421
+00:18:15,902 --> 00:18:19,702
+possible architectures to build quantum
+
+422
+00:18:18,402 --> 00:18:22,503
+computers.
+
+423
+00:18:19,702 --> 00:18:25,403
+So what we need in a quantum computer is
+
+424
+00:18:22,503 --> 00:18:28,503
+some piece of hardware that can allow us
+
+425
+00:18:25,403 --> 00:18:31,503
+to realize these superpositions.
+
+426
+00:18:28,503 --> 00:18:35,003
+And they need to be run natively. So, we
+
+427
+00:18:31,503 --> 00:18:37,203
+cannot just simulate all of that because
+
+428
+00:18:35,003 --> 00:18:39,403
+with a classical computer we could only
+
+429
+00:18:37,203 --> 00:18:42,103
+simulate small quantum systems with a
+
+430
+00:18:39,403 --> 00:18:45,803
+few qubits, not with a lot of them. We
+
+431
+00:18:42,103 --> 00:18:47,003
+would just run out of um space very
+
+432
+00:18:45,803 --> 00:18:49,703
+quickly
+
+433
+00:18:47,003 --> 00:18:52,103
+as we saw in one of the past lectures.
+
+434
+00:18:49,703 --> 00:18:55,603
+So, I need some hardware device that can
+
+435
+00:18:52,103 --> 00:18:57,803
+natively realize these superpositions
+
+436
+00:18:55,603 --> 00:19:00,103
+and other effects. And there are, for
+
+437
+00:18:57,803 --> 00:19:03,403
+example, photonic qubits, diamond
+
+438
+00:19:00,103 --> 00:19:07,903
+qubits, ion traps, superconducting
+
+439
+00:19:03,403 --> 00:19:10,203
+circuits, cold neutral atoms, and also
+
+440
+00:19:07,903 --> 00:19:12,103
+so-called nuclear magnetic resonance
+
+441
+00:19:10,203 --> 00:19:14,803
+quantum computing
+
+442
+00:19:12,103 --> 00:19:16,103
+and many, many more architectures. So,
+
+443
+00:19:14,803 --> 00:19:17,303
+again
+
+444
+00:19:16,103 --> 00:19:20,403
+um
+
+445
+00:19:17,303 --> 00:19:22,403
+this is again something that
+
+446
+00:19:20,403 --> 00:19:23,703
+um provides sort of
+
+447
+00:19:22,403 --> 00:19:25,303
+a reference to your seminar
+
+448
+00:19:23,703 --> 00:19:28,403
+presentations because you need to be
+
+449
+00:19:25,303 --> 00:19:30,703
+thinking about your topic slowly. Maybe
+
+450
+00:19:28,403 --> 00:19:32,903
+one group of you would be interested in
+
+451
+00:19:30,703 --> 00:19:35,603
+presenting ion traps while a different
+
+452
+00:19:32,903 --> 00:19:38,503
+one maybe some cold neutral atoms and
+
+453
+00:19:35,603 --> 00:19:41,503
+how they can be used to ultimately
+
+454
+00:19:38,503 --> 00:19:43,403
+implement qubits. So, that's why we'll
+
+455
+00:19:41,503 --> 00:19:45,003
+see more of this also in the seminar
+
+456
+00:19:43,403 --> 00:19:48,103
+presentations.
+
+457
+00:19:45,003 --> 00:19:50,703
+Um in here uh this figure provides a
+
+458
+00:19:48,103 --> 00:19:54,003
+little bit of an overview about
+
+459
+00:19:50,703 --> 00:19:58,103
+different vendors. Um the IBM world, for
+
+460
+00:19:54,003 --> 00:20:00,503
+example, um uses superconducting ones
+
+461
+00:19:58,103 --> 00:20:02,903
+which has certain pros and cons. Other
+
+462
+00:20:00,503 --> 00:20:05,503
+vendors use other approaches.
+
+463
+00:20:02,903 --> 00:20:08,303
+Um so, that's something um you could
+
+464
+00:20:05,503 --> 00:20:10,603
+also review with regards to your seminar
+
+465
+00:20:08,303 --> 00:20:14,103
+presentation and maybe identify one of
+
+466
+00:20:10,603 --> 00:20:15,403
+the topics you wish to present or just
+
+467
+00:20:14,103 --> 00:20:18,703
+follow this
+
+468
+00:20:15,403 --> 00:20:22,003
+for further reading. Now, what is the
+
+469
+00:20:18,703 --> 00:20:24,705
+architecture of a quantum computer? Um
+
+470
+00:20:22,003 --> 00:20:27,305
+so, at the very low level, we have some
+
+471
+00:20:24,705 --> 00:20:31,005
+physical quantum processor, which comes
+
+472
+00:20:27,305 --> 00:20:34,205
+from one of these realizations.
+
+473
+00:20:31,005 --> 00:20:38,905
+And at the very top, we want to run
+
+474
+00:20:34,205 --> 00:20:38,905
+algorithms. And in between, we
+
+475
+00:20:39,405 --> 00:20:43,405
+need typically some error correction
+
+476
+00:20:41,405 --> 00:20:45,205
+because of the decoherence.
+
+477
+00:20:43,405 --> 00:20:46,905
+And we would have some level of
+
+478
+00:20:45,205 --> 00:20:49,805
+abstraction, which is the logical
+
+479
+00:20:46,905 --> 00:20:52,305
+quantum processor, meaning logical
+
+480
+00:20:49,805 --> 00:20:55,105
+qubits, actual qubit or qubits that we
+
+481
+00:20:52,305 --> 00:20:57,005
+can use for the computation. But we
+
+482
+00:20:55,105 --> 00:20:58,605
+don't want to deal directly ourselves
+
+483
+00:20:57,005 --> 00:21:00,805
+with the error correction. This would
+
+484
+00:20:58,605 --> 00:21:03,505
+rather be done by the hardware on its
+
+485
+00:21:00,805 --> 00:21:05,305
+own. And this is visualized here.
+
+486
+00:21:03,505 --> 00:21:07,405
+Uh the figure is from my former
+
+487
+00:21:05,305 --> 00:21:09,005
+colleague Horst Kunhardt,
+
+488
+00:21:07,405 --> 00:21:11,305
+uh who taught this course together with
+
+489
+00:21:09,005 --> 00:21:13,305
+me until two years ago.
+
+490
+00:21:11,305 --> 00:21:15,705
+Um Horst retired
+
+491
+00:21:13,305 --> 00:21:18,305
+almost a year and a half ago, and he
+
+492
+00:21:15,705 --> 00:21:20,905
+taught every year at this chapter on
+
+493
+00:21:18,305 --> 00:21:23,305
+quantum computers and programming, while
+
+494
+00:21:20,905 --> 00:21:26,805
+I taught all the other chapters.
+
+495
+00:21:23,305 --> 00:21:28,905
+Um I have built my own chapter since he
+
+496
+00:21:26,805 --> 00:21:30,905
+retired, but in case you're curious
+
+497
+00:21:28,905 --> 00:21:34,305
+about his slides, you still find them in
+
+498
+00:21:30,905 --> 00:21:37,305
+our Nextcloud directory of this course.
+
+499
+00:21:34,305 --> 00:21:39,305
+Um and he also did part of the intro.
+
+500
+00:21:37,305 --> 00:21:40,605
+And in case you're curious to see his
+
+501
+00:21:39,305 --> 00:21:43,905
+slides,
+
+502
+00:21:40,605 --> 00:21:46,005
+uh just look them up in Nextcloud. But
+
+503
+00:21:43,905 --> 00:21:48,705
+this was one of the the key
+
+504
+00:21:46,005 --> 00:21:50,505
+visualizations from his slides, so I I
+
+505
+00:21:48,705 --> 00:21:53,205
+put this here,
+
+506
+00:21:50,505 --> 00:21:54,605
+obviously with his agreement.
+
+507
+00:21:53,205 --> 00:21:56,705
+Now,
+
+508
+00:21:54,605 --> 00:21:58,305
+who are the concrete vendors building
+
+509
+00:21:56,705 --> 00:22:00,805
+all of this?
+
+510
+00:21:58,305 --> 00:22:02,905
+Um there are, as we saw, plenty of
+
+511
+00:22:00,805 --> 00:22:05,105
+vendors. And one of them is, for
+
+512
+00:22:02,905 --> 00:22:09,105
+example, IBM.
+
+513
+00:22:05,105 --> 00:22:12,305
+IBM started with this quantum computer
+
+514
+00:22:09,105 --> 00:22:16,005
+roadmap around 2016.
+
+515
+00:22:12,305 --> 00:22:18,005
+And they keep updating this roadmap
+
+516
+00:22:16,005 --> 00:22:19,905
+every now and then.
+
+517
+00:22:18,005 --> 00:22:23,705
+And
+
+518
+00:22:19,905 --> 00:22:27,106
+what we saw in the past is they
+
+519
+00:22:23,705 --> 00:22:29,106
+um advanced with the number of qubits.
+
+520
+00:22:27,106 --> 00:22:33,706
+So the number of qubits here is a little
+
+521
+00:22:29,106 --> 00:22:35,306
+bit small, but we can obviously try to
+
+522
+00:22:33,706 --> 00:22:37,306
+zoom in
+
+523
+00:22:35,306 --> 00:22:40,506
+to see it a bit better.
+
+524
+00:22:37,306 --> 00:22:44,506
+So they made quite some progress from
+
+525
+00:22:40,506 --> 00:22:47,206
+like 2019 to 2022 because they first had
+
+526
+00:22:44,506 --> 00:22:48,506
+early versions with five qubits, 50
+
+527
+00:22:47,206 --> 00:22:50,406
+qubits,
+
+528
+00:22:48,506 --> 00:22:52,606
+27 qubits,
+
+529
+00:22:50,406 --> 00:22:54,606
+and then about four years ago they
+
+530
+00:22:52,606 --> 00:22:57,406
+already reached more than 100 qubits
+
+531
+00:22:54,606 --> 00:22:58,606
+with this eagle architecture, 127
+
+532
+00:22:57,406 --> 00:23:01,506
+qubits.
+
+533
+00:22:58,606 --> 00:23:04,506
+And since then they have progressed
+
+534
+00:23:01,506 --> 00:23:06,806
+with the number of qubits
+
+535
+00:23:04,506 --> 00:23:09,806
+a little bit. They made it bit more to
+
+536
+00:23:06,806 --> 00:23:12,906
+133. The next architecture, however,
+
+537
+00:23:09,806 --> 00:23:16,206
+only had 120 but some other
+
+538
+00:23:12,906 --> 00:23:19,206
+advantages and they have some agenda of
+
+539
+00:23:16,206 --> 00:23:22,306
+how they want to reach like
+
+540
+00:23:19,206 --> 00:23:24,906
+200 qubits in 2029
+
+541
+00:23:22,306 --> 00:23:28,106
+and in 2033
+
+542
+00:23:24,906 --> 00:23:30,106
+or later they want to be able to reach
+
+543
+00:23:28,106 --> 00:23:33,006
+2,000 qubits.
+
+544
+00:23:30,106 --> 00:23:35,806
+But making it from 200
+
+545
+00:23:33,006 --> 00:23:38,306
+to like one or 2,000 you already see
+
+546
+00:23:35,806 --> 00:23:41,206
+they have some suggestions here for 27
+
+547
+00:23:38,306 --> 00:23:43,506
+and 28 to reach possibly a thousand
+
+548
+00:23:41,206 --> 00:23:46,806
+qubits. It's still a bit vague whether
+
+549
+00:23:43,506 --> 00:23:50,006
+they will ultimately achieve that.
+
+550
+00:23:46,806 --> 00:23:53,106
+And I know they keep updating
+
+551
+00:23:50,006 --> 00:23:55,106
+this roadmap every now and then. And my
+
+552
+00:23:53,106 --> 00:23:58,006
+advice is to you,
+
+553
+00:23:55,106 --> 00:24:01,506
+look into it what it looks now, but also
+
+554
+00:23:58,006 --> 00:24:03,606
+go back to this recording or this slide
+
+555
+00:24:01,506 --> 00:24:06,306
+maybe in three years from now because
+
+556
+00:24:03,606 --> 00:24:08,306
+then they will be somewhere around here
+
+557
+00:24:06,306 --> 00:24:10,406
+and you can ultimately see whether they
+
+558
+00:24:08,306 --> 00:24:12,906
+have achieved all of this or whether
+
+559
+00:24:10,406 --> 00:24:15,206
+they have updated their roadmap
+
+560
+00:24:12,906 --> 00:24:17,506
+either in some more optimistic or in
+
+561
+00:24:15,206 --> 00:24:20,206
+some more pessimistic way because a lot
+
+562
+00:24:17,506 --> 00:24:23,806
+of their journey for the coming years
+
+563
+00:24:20,206 --> 00:24:26,706
+sounds great, but my personal impression
+
+564
+00:24:23,806 --> 00:24:29,607
+is if you talk to them in private they
+
+565
+00:24:26,706 --> 00:24:31,908
+are far less confident about all of this
+
+566
+00:24:29,607 --> 00:24:33,107
+than what they put publicly on their
+
+567
+00:24:31,908 --> 00:24:35,707
+website.
+
+568
+00:24:33,107 --> 00:24:38,007
+Um, obviously we wish them all the best
+
+569
+00:24:35,707 --> 00:24:40,908
+and the other vendors too to progress
+
+570
+00:24:38,007 --> 00:24:43,707
+with that, but it's not as easy as it
+
+571
+00:24:40,908 --> 00:24:44,902
+looks. And they have a couple of other
+
+572
+00:24:43,707 --> 00:24:46,307
+um
+
+573
+00:24:44,902 --> 00:24:47,607
+[clears throat] other goals they want to
+
+574
+00:24:46,307 --> 00:24:48,807
+achieve
+
+575
+00:24:47,607 --> 00:24:51,307
+um
+
+576
+00:24:48,807 --> 00:24:55,007
+as they write down here. Some stuff they
+
+577
+00:24:51,307 --> 00:24:57,507
+had already built like error correction,
+
+578
+00:24:55,007 --> 00:25:00,007
+which was one of their um
+
+579
+00:24:57,507 --> 00:25:01,607
+goals for last year and this year and
+
+580
+00:25:00,007 --> 00:25:02,607
+they've made quite some progress with
+
+581
+00:25:01,607 --> 00:25:04,707
+that.
+
+582
+00:25:02,607 --> 00:25:07,207
+Um, one of the earlier steps was Kiss
+
+583
+00:25:04,707 --> 00:25:10,207
+Kit. Kiss Kit is a library that they
+
+584
+00:25:07,207 --> 00:25:12,707
+built some years ago and I think it's
+
+585
+00:25:10,207 --> 00:25:15,507
+well adopted by the community. You will
+
+586
+00:25:12,707 --> 00:25:18,307
+see Kiss Kit later today.
+
+587
+00:25:15,507 --> 00:25:20,408
+So what I can advise you, come back to
+
+588
+00:25:18,307 --> 00:25:22,408
+this slide in one or two years and see
+
+589
+00:25:20,408 --> 00:25:24,607
+how it has progressed. Also if they have
+
+590
+00:25:22,408 --> 00:25:26,207
+changed some of these things they had
+
+591
+00:25:24,607 --> 00:25:27,507
+not achieved or they have added more
+
+592
+00:25:26,207 --> 00:25:29,307
+stuff,
+
+593
+00:25:27,507 --> 00:25:32,307
+uh we will see. But step by step they
+
+594
+00:25:29,307 --> 00:25:34,207
+are advancing, which is positive. And
+
+595
+00:25:32,307 --> 00:25:35,908
+it's not just the number of qubits that
+
+596
+00:25:34,207 --> 00:25:38,807
+they put in there, also the number of
+
+597
+00:25:35,908 --> 00:25:41,307
+gates, so the actual operations.
+
+598
+00:25:38,807 --> 00:25:43,707
+Uh we have seen gates uh last week like
+
+599
+00:25:41,307 --> 00:25:45,607
+the Toffoli gate, the harder mod gate
+
+600
+00:25:43,707 --> 00:25:48,507
+and this kind of stuff.
+
+601
+00:25:45,607 --> 00:25:51,307
+Um and they want to be able to run not
+
+602
+00:25:48,507 --> 00:25:53,908
+just thousands of gates, but possibly
+
+603
+00:25:51,307 --> 00:25:56,707
+even millions or billion of gates on
+
+604
+00:25:53,908 --> 00:25:59,507
+these thousands of qubits. So they're
+
+605
+00:25:56,707 --> 00:26:03,307
+very ambitious and that's good. Um there
+
+606
+00:25:59,507 --> 00:26:07,107
+are other vendors too and um there's a
+
+607
+00:26:03,307 --> 00:26:10,307
+Chinese vendor that is called SpinQ.
+
+608
+00:26:07,107 --> 00:26:13,007
+Um what they offer a very small quantum
+
+609
+00:26:10,307 --> 00:26:15,908
+computers with just two or three qubits
+
+610
+00:26:13,007 --> 00:26:18,207
+or possibly a few more now and what they
+
+611
+00:26:15,908 --> 00:26:20,507
+have is they put this quantum computer
+
+612
+00:26:18,207 --> 00:26:21,807
+in sort of a box. You can carry it
+
+613
+00:26:20,507 --> 00:26:24,207
+around
+
+614
+00:26:21,807 --> 00:26:27,007
+as a demo and it runs at room
+
+615
+00:26:24,207 --> 00:26:29,908
+temperature. So if you look at the IBM
+
+616
+00:26:27,007 --> 00:26:31,909
+architectures or D-Wave from the first
+
+617
+00:26:29,908 --> 00:26:33,309
+lecture and we'll come to D-wave again
+
+618
+00:26:31,909 --> 00:26:35,409
+very soon.
+
+619
+00:26:33,309 --> 00:26:38,809
+A lot of that needs to be
+
+620
+00:26:35,409 --> 00:26:42,209
+cooled down to close to absolute zero,
+
+621
+00:26:38,809 --> 00:26:44,109
+while the spin queue architecture runs
+
+622
+00:26:42,209 --> 00:26:45,609
+at room temperature.
+
+623
+00:26:44,109 --> 00:26:47,609
+And they sell
+
+624
+00:26:45,609 --> 00:26:51,309
+a quantum computer with maybe three
+
+625
+00:26:47,609 --> 00:26:54,009
+qubits for some $80,000
+
+626
+00:26:51,309 --> 00:26:56,609
+approximately. And
+
+627
+00:26:54,009 --> 00:26:59,809
+with three qubits, you can already run
+
+628
+00:26:56,609 --> 00:27:01,909
+at least some easy computations. It's
+
+629
+00:26:59,809 --> 00:27:03,909
+still obviously
+
+630
+00:27:01,909 --> 00:27:05,809
+for demonstrations, not really for
+
+631
+00:27:03,909 --> 00:27:08,609
+real-world problems.
+
+632
+00:27:05,809 --> 00:27:10,709
+But I think for education and
+
+633
+00:27:08,609 --> 00:27:12,709
+showcasing, this is something quite
+
+634
+00:27:10,709 --> 00:27:14,509
+cool.
+
+635
+00:27:12,709 --> 00:27:15,909
+I was in touch with them a few years
+
+636
+00:27:14,509 --> 00:27:18,009
+ago,
+
+637
+00:27:15,909 --> 00:27:21,909
+but unfortunately
+
+638
+00:27:18,009 --> 00:27:23,809
+our university was unwilling to sponsor
+
+639
+00:27:21,909 --> 00:27:25,709
+one of these
+
+640
+00:27:23,809 --> 00:27:27,209
+demonstrations here.
+
+641
+00:27:25,709 --> 00:27:31,109
+Otherwise, I would have been very happy
+
+642
+00:27:27,209 --> 00:27:33,709
+to buy one as as a demo, but we were
+
+643
+00:27:31,109 --> 00:27:36,209
+unable to do that because the
+
+644
+00:27:33,709 --> 00:27:37,909
+leadership of the university decided to
+
+645
+00:27:36,209 --> 00:27:39,609
+allocate the funding
+
+646
+00:27:37,909 --> 00:27:41,109
+for something different.
+
+647
+00:27:39,609 --> 00:27:43,109
+But this startup, they still keep
+
+648
+00:27:41,109 --> 00:27:45,009
+writing me, I don't know, every three
+
+649
+00:27:43,109 --> 00:27:47,709
+months if I still want to buy one of
+
+650
+00:27:45,009 --> 00:27:50,609
+their machines or whatever, but
+
+651
+00:27:47,709 --> 00:27:52,709
+at some point I just gave up. But I
+
+652
+00:27:50,609 --> 00:27:54,609
+think it's overall still a helpful
+
+653
+00:27:52,709 --> 00:27:56,909
+approach because you can take this to
+
+654
+00:27:54,609 --> 00:27:59,409
+companies, to schools, you can carry
+
+655
+00:27:56,909 --> 00:28:01,609
+your quantum computer around, you can
+
+656
+00:27:59,409 --> 00:28:03,109
+run at least some simple quantum
+
+657
+00:28:01,609 --> 00:28:05,009
+experiments.
+
+658
+00:28:03,109 --> 00:28:07,009
+And possibly in the coming years, they
+
+659
+00:28:05,009 --> 00:28:10,209
+will have more architectures with ever
+
+660
+00:28:07,009 --> 00:28:11,509
+more qubits. And if this runs at room
+
+661
+00:28:10,209 --> 00:28:13,709
+temperature,
+
+662
+00:28:11,509 --> 00:28:16,809
+it will certainly make operations much
+
+663
+00:28:13,709 --> 00:28:18,109
+easier and much cheaper.
+
+664
+00:28:16,809 --> 00:28:20,909
+There are,
+
+665
+00:28:18,109 --> 00:28:22,509
+as we saw, a lot of different ways how
+
+666
+00:28:20,909 --> 00:28:25,109
+to implement
+
+667
+00:28:22,509 --> 00:28:27,009
+quantum computers.
+
+668
+00:28:25,109 --> 00:28:30,509
+Most what we have seen so far is
+
+669
+00:28:27,009 --> 00:28:33,710
+universal quantum computing, and
+
+670
+00:28:30,509 --> 00:28:36,410
+there are other approaches to quantum
+
+671
+00:28:33,710 --> 00:28:39,010
+computing as well. Um, for example,
+
+672
+00:28:36,410 --> 00:28:41,710
+so-called quantum annealers.
+
+673
+00:28:39,010 --> 00:28:45,010
+So what is a quantum annealer? Uh,
+
+674
+00:28:41,710 --> 00:28:47,310
+quantum annealer is very importantly not
+
+675
+00:28:45,010 --> 00:28:49,710
+a universal quantum computer, so not
+
+676
+00:28:47,310 --> 00:28:50,910
+universal like the IBM approach, for
+
+677
+00:28:49,710 --> 00:28:53,610
+example,
+
+678
+00:28:50,910 --> 00:28:55,110
+but rather the idea of these quantum
+
+679
+00:28:53,610 --> 00:28:57,410
+annealers is
+
+680
+00:28:55,110 --> 00:29:00,210
+that they can be used for a specific
+
+681
+00:28:57,410 --> 00:29:02,510
+optimization problems, combinatorial
+
+682
+00:29:00,210 --> 00:29:04,810
+optimization problems,
+
+683
+00:29:02,510 --> 00:29:07,710
+and we can solve these problems by doing
+
+684
+00:29:04,810 --> 00:29:09,110
+a so-called energy minimization. So what
+
+685
+00:29:07,710 --> 00:29:12,510
+we have is
+
+686
+00:29:09,110 --> 00:29:15,310
+we can um it's particularly suited for
+
+687
+00:29:12,510 --> 00:29:17,910
+combinatorial optimization problems
+
+688
+00:29:15,310 --> 00:29:21,610
+where we minimize a cost function
+
+689
+00:29:17,910 --> 00:29:23,110
+or solve so-called Ising model problems.
+
+690
+00:29:21,610 --> 00:29:25,710
+And in
+
+691
+00:29:23,110 --> 00:29:28,110
+this relates to classical annealing in
+
+692
+00:29:25,710 --> 00:29:30,510
+engineering. So in classical annealing
+
+693
+00:29:28,110 --> 00:29:32,110
+we use thermal fluctuations to escape
+
+694
+00:29:30,510 --> 00:29:36,410
+local minima,
+
+695
+00:29:32,110 --> 00:29:39,110
+while in quantum annealing we use a
+
+696
+00:29:36,410 --> 00:29:41,810
+quantum tunneling instead.
+
+697
+00:29:39,110 --> 00:29:44,310
+And a so-called quantum annealer
+
+698
+00:29:41,810 --> 00:29:47,110
+starts in in a
+
+699
+00:29:44,310 --> 00:29:50,010
+in an easily prepared ground state
+
+700
+00:29:47,110 --> 00:29:53,210
+and slowly evolves or anneals to the
+
+701
+00:29:50,010 --> 00:29:55,710
+so-called Hamiltonian, which represents
+
+702
+00:29:53,210 --> 00:29:58,110
+this optimization problem.
+
+703
+00:29:55,710 --> 00:30:01,110
+And the hope of this approach is that
+
+704
+00:29:58,110 --> 00:30:03,510
+quantum tunneling would help us escape
+
+705
+00:30:01,110 --> 00:30:05,410
+local minima better than classical
+
+706
+00:30:03,510 --> 00:30:07,210
+thermal annealing.
+
+707
+00:30:05,410 --> 00:30:09,810
+I don't know, has anyone of you ever
+
+708
+00:30:07,210 --> 00:30:12,010
+come across such annealing algorithms?
+
+709
+00:30:09,810 --> 00:30:14,310
+So without quantum, just classical
+
+710
+00:30:12,010 --> 00:30:15,910
+annealing algorithms. Some of them are
+
+711
+00:30:14,310 --> 00:30:17,510
+used in machine learning or
+
+712
+00:30:15,910 --> 00:30:19,310
+optimization.
+
+713
+00:30:17,510 --> 00:30:22,110
+If you have ever come across such
+
+714
+00:30:19,310 --> 00:30:24,410
+algorithms, maybe just a thumbs up
+
+715
+00:30:22,110 --> 00:30:27,310
+or thumbs down in case you have never
+
+716
+00:30:24,410 --> 00:30:27,310
+heard about this.
+
+717
+00:30:32,310 --> 00:30:39,212
+Yeah, I guess it doesn't play a big role
+
+718
+00:30:35,210 --> 00:30:41,412
+in this AI program. It's more sort of a
+
+719
+00:30:39,212 --> 00:30:44,312
+separate discipline,
+
+720
+00:30:41,412 --> 00:30:46,312
+um but maybe again, this is something
+
+721
+00:30:44,312 --> 00:30:48,112
+that could be interesting for a seminar
+
+722
+00:30:46,312 --> 00:30:51,112
+presentation.
+
+723
+00:30:48,112 --> 00:30:53,712
+Um there were some groups in the past
+
+724
+00:30:51,112 --> 00:30:56,112
+that chose quantum annealing and compare
+
+725
+00:30:53,712 --> 00:30:58,112
+it to classical annealing.
+
+726
+00:30:56,112 --> 00:31:00,212
+Um so that could could be opportunities
+
+727
+00:30:58,112 --> 00:31:02,112
+for the seminar as well.
+
+728
+00:31:00,212 --> 00:31:04,912
+And uh
+
+729
+00:31:02,112 --> 00:31:08,412
+I have some examples here to visualize
+
+730
+00:31:04,912 --> 00:31:12,612
+the quantum annealing. So what we want
+
+731
+00:31:08,412 --> 00:31:15,012
+is to go from high energy to low energy
+
+732
+00:31:12,612 --> 00:31:16,412
+and the quantum annealing's energy
+
+733
+00:31:15,012 --> 00:31:19,512
+diagram,
+
+734
+00:31:16,412 --> 00:31:22,112
+it shows we rise the
+
+735
+00:31:19,512 --> 00:31:23,312
+um the energy barrier for a single
+
+736
+00:31:22,112 --> 00:31:25,912
+qubit.
+
+737
+00:31:23,312 --> 00:31:28,812
+And we create the superposition
+
+738
+00:31:25,912 --> 00:31:31,412
+um and then through this annealing, we
+
+739
+00:31:28,812 --> 00:31:34,612
+have a 50/50 chance of ending in a
+
+740
+00:31:31,412 --> 00:31:38,612
+classical state of a zero or one.
+
+741
+00:31:34,612 --> 00:31:41,112
+Um by using the external magnetic field,
+
+742
+00:31:38,612 --> 00:31:43,912
+however, we can create other
+
+743
+00:31:41,112 --> 00:31:46,712
+superpositions as well and this would
+
+744
+00:31:43,912 --> 00:31:49,312
+result in a higher probability of ending
+
+745
+00:31:46,712 --> 00:31:50,812
+in a classical state of one after
+
+746
+00:31:49,312 --> 00:31:54,212
+measurement.
+
+747
+00:31:50,812 --> 00:31:55,212
+Um these quantum annealers,
+
+748
+00:31:54,212 --> 00:31:58,512
+they
+
+749
+00:31:55,212 --> 00:32:01,212
+were probably some of the early
+
+750
+00:31:58,512 --> 00:32:02,912
+approaches of how to implement quantum
+
+751
+00:32:01,212 --> 00:32:07,912
+computers.
+
+752
+00:32:02,912 --> 00:32:09,312
+Um they were one of the early um actors
+
+753
+00:32:07,912 --> 00:32:11,012
+and
+
+754
+00:32:09,312 --> 00:32:13,312
+as I said, they are not universal
+
+755
+00:32:11,012 --> 00:32:16,212
+quantum computers, but they are helpful
+
+756
+00:32:13,312 --> 00:32:19,512
+for solving specific
+
+757
+00:32:16,212 --> 00:32:22,612
+combinatorial optimization problems.
+
+758
+00:32:19,512 --> 00:32:25,312
+And there are different vendors.
+
+759
+00:32:22,612 --> 00:32:27,412
+In particular, D-Wave D-Wave was
+
+760
+00:32:25,312 --> 00:32:28,712
+probably the first quantum computer
+
+761
+00:32:27,412 --> 00:32:30,812
+vendor
+
+762
+00:32:28,712 --> 00:32:33,912
+and they saw quantum annealing as an
+
+763
+00:32:30,812 --> 00:32:36,912
+opportunity early on rather than waiting
+
+764
+00:32:33,912 --> 00:32:39,313
+for your universal quantum computers.
+
+765
+00:32:36,912 --> 00:32:41,913
+And that D-Wave approach is typically
+
+766
+00:32:39,313 --> 00:32:45,813
+used for problems in logistic,
+
+767
+00:32:41,913 --> 00:32:48,913
+logistics, finance, or material science.
+
+768
+00:32:45,813 --> 00:32:52,213
+But it's a very problem-specific machine
+
+769
+00:32:48,913 --> 00:32:54,713
+and it's no universal or general purpose
+
+770
+00:32:52,213 --> 00:32:57,813
+quantum computing.
+
+771
+00:32:54,713 --> 00:33:00,913
+Some people criticized this whole D-Wave
+
+772
+00:32:57,813 --> 00:33:03,713
+world and some
+
+773
+00:33:00,913 --> 00:33:07,213
+competitors even claimed that
+
+774
+00:33:03,713 --> 00:33:09,313
+D-Wave was not quantum computing at all.
+
+775
+00:33:07,213 --> 00:33:11,713
+I personally disagree with that. I think
+
+776
+00:33:09,313 --> 00:33:14,313
+it is quantum computing what they do,
+
+777
+00:33:11,713 --> 00:33:17,013
+but with a certain niche.
+
+778
+00:33:14,313 --> 00:33:19,113
+And over the years they have built
+
+779
+00:33:17,013 --> 00:33:20,813
+different architectures.
+
+780
+00:33:19,113 --> 00:33:24,013
+When we started this course, I had
+
+781
+00:33:20,813 --> 00:33:26,213
+visualized a big quantum computer in one
+
+782
+00:33:24,013 --> 00:33:29,713
+of the early slides, which was the
+
+783
+00:33:26,213 --> 00:33:31,913
+D-Wave 2000Q QPU.
+
+784
+00:33:29,713 --> 00:33:34,213
+What they already had was more than 2000
+
+785
+00:33:31,913 --> 00:33:36,113
+qubits, but I also I think I said this
+
+786
+00:33:34,213 --> 00:33:38,413
+when we started the course,
+
+787
+00:33:36,113 --> 00:33:40,313
+the actual number of qubits cannot be
+
+788
+00:33:38,413 --> 00:33:43,013
+compared between the different
+
+789
+00:33:40,313 --> 00:33:46,613
+architectures. So you can't just say
+
+790
+00:33:43,013 --> 00:33:47,513
+that the D-Wave 2000Q has 2000 qubits
+
+791
+00:33:46,613 --> 00:33:50,413
+and
+
+792
+00:33:47,513 --> 00:33:52,313
+IBM only has 133.
+
+793
+00:33:50,413 --> 00:33:54,213
+You cannot compare that. It's totally
+
+794
+00:33:52,313 --> 00:33:57,213
+different approaches.
+
+795
+00:33:54,213 --> 00:33:57,213
+Over the time
+
+796
+00:33:57,513 --> 00:34:03,913
+built other quantum computers like the
+
+797
+00:34:00,413 --> 00:34:08,113
+Advantage QPU. This one had more than
+
+798
+00:34:03,913 --> 00:34:11,713
+5000 qubits. And they said it could be
+
+799
+00:34:08,113 --> 00:34:14,513
+10 times faster than the previous one.
+
+800
+00:34:11,713 --> 00:34:16,313
+Obviously such claims of how much faster
+
+801
+00:34:14,513 --> 00:34:18,113
+they have to be taken with a grain of
+
+802
+00:34:16,313 --> 00:34:19,713
+salt, but they had a different
+
+803
+00:34:18,113 --> 00:34:22,613
+architecture
+
+804
+00:34:19,713 --> 00:34:24,813
+and they increased the connectivity
+
+805
+00:34:22,613 --> 00:34:27,913
+between the qubits. It's very important
+
+806
+00:34:24,813 --> 00:34:30,113
+that not all qubits in such a machine
+
+807
+00:34:27,913 --> 00:34:32,713
+are interconnected, but rather a group
+
+808
+00:34:30,113 --> 00:34:35,113
+of them, like for example, six of them
+
+809
+00:34:32,713 --> 00:34:38,513
+are interconnected,
+
+810
+00:34:35,113 --> 00:34:41,413
+while then with the Advantage QB QPU,
+
+811
+00:34:38,513 --> 00:34:43,914
+they had a different one, 5000 qubits,
+
+812
+00:34:41,413 --> 00:34:45,014
+but connectivity as well.
+
+813
+00:34:43,914 --> 00:34:47,914
+And then
+
+814
+00:34:45,014 --> 00:34:50,114
+um the Advantage two that appeared later
+
+815
+00:34:47,914 --> 00:34:52,514
+had suddenly less qubits
+
+816
+00:34:50,114 --> 00:34:55,914
+um but better connections and better
+
+817
+00:34:52,514 --> 00:34:58,614
+connections actually helped to build um
+
+818
+00:34:55,914 --> 00:35:01,514
+or to more easily implement algorithms
+
+819
+00:34:58,614 --> 00:35:03,214
+and run them on larger problems.
+
+820
+00:35:01,514 --> 00:35:06,014
+But you cannot compare the number of
+
+821
+00:35:03,214 --> 00:35:08,314
+qubits between this one and this one and
+
+822
+00:35:06,014 --> 00:35:09,514
+you can't compare this to all the other
+
+823
+00:35:08,314 --> 00:35:10,914
+vendors.
+
+824
+00:35:09,514 --> 00:35:13,114
+So it's just totally different
+
+825
+00:35:10,914 --> 00:35:15,114
+architectures. Maybe some of you are
+
+826
+00:35:13,114 --> 00:35:17,914
+interested for the seminar to tell us
+
+827
+00:35:15,114 --> 00:35:20,014
+more about how quantum annealing works.
+
+828
+00:35:17,914 --> 00:35:22,414
+That's why I left this here on purpose
+
+829
+00:35:20,014 --> 00:35:23,914
+um for open for the seminar
+
+830
+00:35:22,414 --> 00:35:27,714
+presentations.
+
+831
+00:35:23,914 --> 00:35:29,214
+I've mentioned all the decoherence uh
+
+832
+00:35:27,714 --> 00:35:30,714
+sorry not deco I've mentioned all the
+
+833
+00:35:29,214 --> 00:35:34,514
+criticism
+
+834
+00:35:30,714 --> 00:35:37,714
+that D-Wave uh faces criticism. There
+
+835
+00:35:34,514 --> 00:35:40,714
+are also some claims um that there was a
+
+836
+00:35:37,714 --> 00:35:41,714
+lack of clear evidence of quantum speed
+
+837
+00:35:40,714 --> 00:35:43,514
+up,
+
+838
+00:35:41,714 --> 00:35:46,114
+meaning some people claim they have not
+
+839
+00:35:43,514 --> 00:35:48,614
+seen that this D-Wave stuff has actually
+
+840
+00:35:46,114 --> 00:35:50,714
+led to any significant kind of
+
+841
+00:35:48,614 --> 00:35:52,014
+improvement.
+
+842
+00:35:50,714 --> 00:35:54,114
+Um
+
+843
+00:35:52,014 --> 00:35:55,914
+the claims on this they vary and they
+
+844
+00:35:54,114 --> 00:35:58,814
+are contradictory
+
+845
+00:35:55,914 --> 00:36:01,314
+and D-Wave was able to find a couple of
+
+846
+00:35:58,814 --> 00:36:02,414
+vendors that buy this stuff that assess
+
+847
+00:36:01,314 --> 00:36:05,714
+this
+
+848
+00:36:02,414 --> 00:36:08,214
+and try to integrate it into their R&D
+
+849
+00:36:05,714 --> 00:36:10,214
+um processes.
+
+850
+00:36:08,214 --> 00:36:12,214
+I think overall there are some success
+
+851
+00:36:10,214 --> 00:36:13,514
+stories, but the D-Wave thing will
+
+852
+00:36:12,214 --> 00:36:15,014
+probably
+
+853
+00:36:13,514 --> 00:36:18,714
+um
+
+854
+00:36:15,014 --> 00:36:21,114
+it probably it's hyped to some extent,
+
+855
+00:36:18,714 --> 00:36:23,914
+but even though it's not general purpose
+
+856
+00:36:21,114 --> 00:36:26,114
+or universal, it's probably the most
+
+857
+00:36:23,914 --> 00:36:27,414
+tangible kind of quantum computing
+
+858
+00:36:26,114 --> 00:36:29,914
+approach
+
+859
+00:36:27,414 --> 00:36:32,814
+we have available at the moment.
+
+860
+00:36:29,914 --> 00:36:37,714
+In maybe the future there could be
+
+861
+00:36:32,814 --> 00:36:39,714
+little um little need for this here as
+
+862
+00:36:37,714 --> 00:36:40,814
+general purpose quantum computers
+
+863
+00:36:39,714 --> 00:36:43,014
+evolve.
+
+864
+00:36:40,814 --> 00:36:44,514
+That could be a a
+
+865
+00:36:43,014 --> 00:36:46,516
+but it's something
+
+866
+00:36:44,514 --> 00:36:48,916
+we don't know yet, and that's why we
+
+867
+00:36:46,516 --> 00:36:50,316
+need to keep monitoring the different
+
+868
+00:36:48,916 --> 00:36:52,316
+architectures.
+
+869
+00:36:50,316 --> 00:36:55,216
+If you're curious about how quantum
+
+870
+00:36:52,316 --> 00:36:57,616
+annealing works or how the D-Wave
+
+871
+00:36:55,216 --> 00:36:59,516
+approach works, they have a couple of
+
+872
+00:36:57,616 --> 00:37:02,616
+fantastic videos
+
+873
+00:36:59,516 --> 00:37:04,316
+and other resources on the internet.
+
+874
+00:37:02,616 --> 00:37:07,216
+And
+
+875
+00:37:04,316 --> 00:37:09,516
+uh closely related to quantum annealers
+
+876
+00:37:07,216 --> 00:37:10,816
+is so-called adiabatic quantum
+
+877
+00:37:09,516 --> 00:37:13,416
+computing.
+
+878
+00:37:10,816 --> 00:37:15,716
+Um adiabatic quantum computing is
+
+879
+00:37:13,416 --> 00:37:18,116
+actually a theoretical framework that
+
+880
+00:37:15,716 --> 00:37:21,316
+underlies quantum annealing.
+
+881
+00:37:18,116 --> 00:37:24,116
+And um based on this adiabatic theorem,
+
+882
+00:37:21,316 --> 00:37:25,716
+we can say if a quantum system evolves
+
+883
+00:37:24,116 --> 00:37:27,516
+slowly enough,
+
+884
+00:37:25,716 --> 00:37:29,716
+it remains in the ground state
+
+885
+00:37:27,516 --> 00:37:33,016
+throughout the evolution. And if the
+
+886
+00:37:29,716 --> 00:37:35,016
+final Hamiltonian encodes the solution,
+
+887
+00:37:33,016 --> 00:37:37,116
+measuring that final state gives the
+
+888
+00:37:35,016 --> 00:37:40,616
+optimal answer.
+
+889
+00:37:37,116 --> 00:37:43,816
+Uh this adiabatic evolution can also be
+
+890
+00:37:40,616 --> 00:37:47,316
+described um mathematically. So we have
+
+891
+00:37:43,816 --> 00:37:49,916
+the ground state and we have the problem
+
+892
+00:37:47,316 --> 00:37:52,316
+Hamiltonian HP, and we have this
+
+893
+00:37:49,916 --> 00:37:57,116
+time-dependent evolution.
+
+894
+00:37:52,316 --> 00:38:00,616
+So um we're starting at um time zero,
+
+895
+00:37:57,116 --> 00:38:05,716
+um then this function S is zero, and at
+
+896
+00:38:00,616 --> 00:38:09,916
+the end at time T, it's one. So um we
+
+897
+00:38:05,716 --> 00:38:12,616
+say 1 - S of T. At the beginning, S of
+
+898
+00:38:09,916 --> 00:38:16,516
+T, so S of zero is zero, so it's just
+
+899
+00:38:12,616 --> 00:38:20,016
+one times H zero
+
+900
+00:38:16,516 --> 00:38:22,516
+plus ST times HP.
+
+901
+00:38:20,016 --> 00:38:25,016
+ST will be very slow at the beginning or
+
+902
+00:38:22,516 --> 00:38:27,916
+just zero, and towards the end, it will
+
+903
+00:38:25,016 --> 00:38:31,516
+be one. So we're starting with H zero
+
+904
+00:38:27,916 --> 00:38:32,916
+and we make it all the way to HP as HT
+
+905
+00:38:31,516 --> 00:38:35,716
+evolves.
+
+906
+00:38:32,916 --> 00:38:38,216
+And the adiabatic um theoretical
+
+907
+00:38:35,716 --> 00:38:41,816
+framework says that if that evolution is
+
+908
+00:38:38,216 --> 00:38:44,716
+slow, which we say adiabatic, the system
+
+909
+00:38:41,816 --> 00:38:48,017
+stays in the ground state.
+
+910
+00:38:44,716 --> 00:38:50,417
+Again, maybe someone would be interested
+
+911
+00:38:48,017 --> 00:38:52,717
+in presenting this in detail for the
+
+912
+00:38:50,417 --> 00:38:55,117
+seminar presentations and show how we
+
+913
+00:38:52,717 --> 00:38:58,217
+can use this for algorithms.
+
+914
+00:38:55,117 --> 00:39:00,717
+Um over the years I have reduced the
+
+915
+00:38:58,217 --> 00:39:02,417
+adiabatic quantum approach a little bit
+
+916
+00:39:00,717 --> 00:39:04,417
+in this course because we've seen the
+
+917
+00:39:02,417 --> 00:39:06,217
+other architectures
+
+918
+00:39:04,417 --> 00:39:08,417
+probably have made more progress and
+
+919
+00:39:06,217 --> 00:39:10,117
+they are more general purpose.
+
+920
+00:39:08,417 --> 00:39:11,617
+But I still think that for the coming
+
+921
+00:39:10,117 --> 00:39:14,317
+years
+
+922
+00:39:11,617 --> 00:39:15,717
+quantum annealing and adiabatic quantum
+
+923
+00:39:14,317 --> 00:39:17,417
+computing
+
+924
+00:39:15,717 --> 00:39:19,117
+will keep some relevance and it's
+
+925
+00:39:17,417 --> 00:39:21,517
+probably one of the most tangible
+
+926
+00:39:19,117 --> 00:39:23,617
+approaches still today.
+
+927
+00:39:21,517 --> 00:39:26,117
+And how do these two relate? Well,
+
+928
+00:39:23,617 --> 00:39:28,117
+quantum annealing, so the D-Wave
+
+929
+00:39:26,117 --> 00:39:31,017
+approach is just a practical
+
+930
+00:39:28,117 --> 00:39:33,717
+implementation or special case
+
+931
+00:39:31,017 --> 00:39:36,217
+of the adiabatic quantum computing that
+
+932
+00:39:33,717 --> 00:39:40,117
+we use this
+
+933
+00:39:36,217 --> 00:39:42,617
+for optimization while the adiabatic
+
+934
+00:39:40,117 --> 00:39:46,017
+quantum computing could be used for a
+
+935
+00:39:42,617 --> 00:39:47,317
+more general or more universal approach
+
+936
+00:39:46,017 --> 00:39:49,417
+as well.
+
+937
+00:39:47,317 --> 00:39:53,717
+The one that is probably working out the
+
+938
+00:39:49,417 --> 00:39:57,017
+most is the quantum annealing
+
+939
+00:39:53,717 --> 00:39:59,517
+at the moment. And that's what D-Wave
+
+940
+00:39:57,017 --> 00:40:00,917
+has focused on. The adiabatic quantum
+
+941
+00:39:59,517 --> 00:40:04,017
+computing
+
+942
+00:40:00,917 --> 00:40:06,617
+theorem theorem is not of importance to
+
+943
+00:40:04,017 --> 00:40:08,017
+approaches like IBM or so forth forth.
+
+944
+00:40:06,617 --> 00:40:09,717
+They use something
+
+945
+00:40:08,017 --> 00:40:13,317
+totally different.
+
+946
+00:40:09,717 --> 00:40:17,717
+Now, when we want to implement
+
+947
+00:40:13,317 --> 00:40:19,517
+code on a quantum computer and run this
+
+948
+00:40:17,717 --> 00:40:21,517
+and solve real problems, there are a
+
+949
+00:40:19,517 --> 00:40:23,117
+couple of challenges.
+
+950
+00:40:21,517 --> 00:40:26,117
+We have seen many throughout this
+
+951
+00:40:23,117 --> 00:40:28,517
+course. One challenge is decoherence.
+
+952
+00:40:26,117 --> 00:40:30,617
+One challenge is measurement. Both leads
+
+953
+00:40:28,517 --> 00:40:33,717
+to uncertainties and we need to run the
+
+954
+00:40:30,617 --> 00:40:37,517
+same experiment many many times.
+
+955
+00:40:33,717 --> 00:40:40,117
+We have seen another challenge which is
+
+956
+00:40:37,517 --> 00:40:42,017
+that quantum algorithms
+
+957
+00:40:40,117 --> 00:40:46,917
+there are not that many available. We've
+
+958
+00:40:42,017 --> 00:40:46,917
+seen that last week. The literature only
+
+959
+00:40:47,017 --> 00:40:52,418
+only reports or describes a few hundred
+
+960
+00:40:50,318 --> 00:40:55,418
+at the very most,
+
+961
+00:40:52,418 --> 00:40:58,218
+while a professional software engineer
+
+962
+00:40:55,418 --> 00:41:01,618
+will implement hundreds or thousands of
+
+963
+00:40:58,218 --> 00:41:04,118
+new algorithms throughout their career.
+
+964
+00:41:01,618 --> 00:41:07,218
+And all the quantum computing world has
+
+965
+00:41:04,118 --> 00:41:10,018
+delivered so far is at the most a few
+
+966
+00:41:07,218 --> 00:41:11,918
+hundred algorithms, and most of them are
+
+967
+00:41:10,018 --> 00:41:13,918
+purely theoretical
+
+968
+00:41:11,918 --> 00:41:17,318
+and just maybe
+
+969
+00:41:13,918 --> 00:41:20,118
+two hands of algorithms are actually
+
+970
+00:41:17,318 --> 00:41:22,218
+important for real world problems.
+
+971
+00:41:20,118 --> 00:41:24,718
+That's a challenge, but then there are
+
+972
+00:41:22,218 --> 00:41:28,718
+more challenges. And just a few months
+
+973
+00:41:24,718 --> 00:41:31,118
+ago, I gave a talk at a tech conference
+
+974
+00:41:28,718 --> 00:41:33,418
+um and the talk was called the Future of
+
+975
+00:41:31,118 --> 00:41:36,118
+Quantum Computing and the challenges you
+
+976
+00:41:33,418 --> 00:41:38,118
+really you rarely hear about
+
+977
+00:41:36,118 --> 00:41:40,618
+because the most typical challenges that
+
+978
+00:41:38,118 --> 00:41:42,318
+you hear is the number of qubits and the
+
+979
+00:41:40,618 --> 00:41:45,418
+decoherence,
+
+980
+00:41:42,318 --> 00:41:48,018
+but writing new algorithms is a
+
+981
+00:41:45,418 --> 00:41:50,118
+big challenge as well. And a lot of the
+
+982
+00:41:48,018 --> 00:41:51,518
+literature, a lot of the news don't
+
+983
+00:41:50,118 --> 00:41:53,818
+cover that.
+
+984
+00:41:51,518 --> 00:41:55,618
+I will talk about a solution in a moment
+
+985
+00:41:53,818 --> 00:41:57,718
+or possible solution,
+
+986
+00:41:55,618 --> 00:41:59,718
+but there are other problems.
+
+987
+00:41:57,718 --> 00:42:02,118
+For example,
+
+988
+00:41:59,718 --> 00:42:05,218
+when you even have an algorithm and you
+
+989
+00:42:02,118 --> 00:42:07,718
+implement it in a classical computer
+
+990
+00:42:05,218 --> 00:42:09,818
+and the algorithm does not run the way
+
+991
+00:42:07,718 --> 00:42:11,818
+you wanted to run,
+
+992
+00:42:09,818 --> 00:42:13,518
+there's some bug in it, what you do is
+
+993
+00:42:11,818 --> 00:42:16,618
+debugging.
+
+994
+00:42:13,518 --> 00:42:18,918
+You use debugging all the time
+
+995
+00:42:16,618 --> 00:42:22,418
+in classical computing.
+
+996
+00:42:18,918 --> 00:42:25,818
+But in a quantum computer, we are unable
+
+997
+00:42:22,418 --> 00:42:27,818
+to use debugging, and I'll tell you why.
+
+998
+00:42:25,818 --> 00:42:30,018
+When you use a debugger in a classical
+
+999
+00:42:27,818 --> 00:42:31,418
+computer,
+
+1000
+00:42:30,018 --> 00:42:34,218
+you just
+
+1001
+00:42:31,418 --> 00:42:36,818
+you just stop the program or interrupt
+
+1002
+00:42:34,218 --> 00:42:38,618
+the exec or just hold it, you look into
+
+1003
+00:42:36,818 --> 00:42:41,818
+the variables
+
+1004
+00:42:38,618 --> 00:42:44,418
+and then you continue running either
+
+1005
+00:42:41,818 --> 00:42:46,718
+statement by statement or until the next
+
+1006
+00:42:44,418 --> 00:42:48,518
+breakpoint or whatever.
+
+1007
+00:42:46,718 --> 00:42:51,020
+And that's fine, but with a quantum
+
+1008
+00:42:48,518 --> 00:42:53,320
+computer, remember we don't have bits,
+
+1009
+00:42:51,020 --> 00:42:57,120
+we have qubits.
+
+1010
+00:42:53,320 --> 00:42:59,520
+And a qubit is in a superposition.
+
+1011
+00:42:57,120 --> 00:43:01,120
+And in order for me to look into it, I
+
+1012
+00:42:59,520 --> 00:43:03,420
+need to measure.
+
+1013
+00:43:01,120 --> 00:43:05,720
+And measuring means
+
+1014
+00:43:03,420 --> 00:43:07,820
+the qubit will collapse, so the
+
+1015
+00:43:05,720 --> 00:43:10,920
+superposition will collapse into a
+
+1016
+00:43:07,820 --> 00:43:13,420
+classical state.
+
+1017
+00:43:10,920 --> 00:43:15,120
+And then you're done. You cannot
+
+1018
+00:43:13,420 --> 00:43:16,620
+recreate
+
+1019
+00:43:15,120 --> 00:43:20,720
+your
+
+1020
+00:43:16,620 --> 00:43:20,720
+superposition after you have measured.
+
+1021
+00:43:21,120 --> 00:43:25,020
+So what you have to do is you have to
+
+1022
+00:43:22,620 --> 00:43:27,620
+run the experiment from the beginning
+
+1023
+00:43:25,020 --> 00:43:29,520
+and because of that uncertainty most
+
+1024
+00:43:27,620 --> 00:43:33,220
+likely your superposition will be
+
+1025
+00:43:29,520 --> 00:43:35,620
+somewhat different to the one you had.
+
+1026
+00:43:33,220 --> 00:43:37,120
+So we cannot do debugging in a quantum
+
+1027
+00:43:35,620 --> 00:43:39,820
+computer.
+
+1028
+00:43:37,120 --> 00:43:41,920
+There are some simulation
+
+1029
+00:43:39,820 --> 00:43:44,720
+obviously if if we don't use a real
+
+1030
+00:43:41,920 --> 00:43:47,020
+quantum computer, if we use a simulation
+
+1031
+00:43:44,720 --> 00:43:48,820
+in a classical computer for small
+
+1032
+00:43:47,020 --> 00:43:50,620
+quantum systems
+
+1033
+00:43:48,820 --> 00:43:53,620
+we can debug
+
+1034
+00:43:50,620 --> 00:43:56,520
+because it's just a simulation. So we
+
+1035
+00:43:53,620 --> 00:43:58,120
+could just peek into the
+
+1036
+00:43:56,520 --> 00:43:59,820
+superposition
+
+1037
+00:43:58,120 --> 00:44:01,920
+because it's not a real superposition
+
+1038
+00:43:59,820 --> 00:44:03,920
+but just simulated.
+
+1039
+00:44:01,920 --> 00:44:05,820
+But we are unable to really do this with
+
+1040
+00:44:03,920 --> 00:44:08,720
+a real quantum computer because it's a
+
+1041
+00:44:05,820 --> 00:44:10,320
+real superposition not simulated
+
+1042
+00:44:08,720 --> 00:44:12,420
+and measuring
+
+1043
+00:44:10,320 --> 00:44:15,620
+will lead to a collapse.
+
+1044
+00:44:12,420 --> 00:44:18,120
+So that's another challenge.
+
+1045
+00:44:15,620 --> 00:44:20,820
+We saw one more challenge
+
+1046
+00:44:18,120 --> 00:44:23,120
+last week.
+
+1047
+00:44:20,820 --> 00:44:26,120
+I think last week or no I think two
+
+1048
+00:44:23,120 --> 00:44:27,920
+weeks ago we saw the no cloning theorem.
+
+1049
+00:44:26,120 --> 00:44:32,420
+Who of you remembers the no cloning
+
+1050
+00:44:27,920 --> 00:44:32,420
+theorem? If so maybe raise your hand.
+
+1051
+00:44:34,820 --> 00:44:38,720
+If you don't remember it
+
+1052
+00:44:36,720 --> 00:44:43,320
+or send a thumbs up if you remember it.
+
+1053
+00:44:38,720 --> 00:44:43,320
+If you don't remember it thumbs down.
+
+1054
+00:44:43,920 --> 00:44:48,920
+So some don't remember, some do.
+
+1055
+00:44:47,820 --> 00:44:50,820
+So
+
+1056
+00:44:48,920 --> 00:44:54,021
+we discussed the no cloning theorem and
+
+1057
+00:44:50,820 --> 00:44:55,321
+that meant we cannot just copy a quantum
+
+1058
+00:44:54,021 --> 00:44:57,421
+state.
+
+1059
+00:44:55,321 --> 00:45:00,021
+We cannot perfectly copy it. That's a
+
+1060
+00:44:57,421 --> 00:45:04,021
+physical limitation,
+
+1061
+00:45:00,021 --> 00:45:04,021
+not imposed by us, but by nature.
+
+1062
+00:45:04,621 --> 00:45:09,021
+And when you implement algorithms, often
+
+1063
+00:45:06,721 --> 00:45:10,621
+times you just copy variables, copy
+
+1064
+00:45:09,021 --> 00:45:12,821
+paste them.
+
+1065
+00:45:10,621 --> 00:45:14,121
+But in a quantum algorithm, we cannot do
+
+1066
+00:45:12,821 --> 00:45:15,621
+that.
+
+1067
+00:45:14,121 --> 00:45:17,521
+It's a limitation that comes from
+
+1068
+00:45:15,621 --> 00:45:20,321
+quantum mechanics.
+
+1069
+00:45:17,521 --> 00:45:21,721
+So copying superpositions perfectly is
+
+1070
+00:45:20,321 --> 00:45:24,121
+impossible.
+
+1071
+00:45:21,721 --> 00:45:26,921
+And that again will complicate how we
+
+1072
+00:45:24,121 --> 00:45:29,621
+build new quantum algorithms. So there
+
+1073
+00:45:26,921 --> 00:45:31,921
+are a lot of challenges and for some of
+
+1074
+00:45:29,621 --> 00:45:33,621
+them, there are solutions.
+
+1075
+00:45:31,921 --> 00:45:36,421
+Maybe some architectures have more
+
+1076
+00:45:33,621 --> 00:45:36,421
+qubits.
+
+1077
+00:45:36,521 --> 00:45:41,621
+Maybe we can add some abstraction
+
+1078
+00:45:38,721 --> 00:45:43,521
+levels, but some things cannot be solved
+
+1079
+00:45:41,621 --> 00:45:47,221
+even with technological advances
+
+1080
+00:45:43,521 --> 00:45:49,021
+advances like debugging quantum programs
+
+1081
+00:45:47,221 --> 00:45:52,921
+or copying
+
+1082
+00:45:49,021 --> 00:45:52,921
+superpositions. It's not possible
+
+1083
+00:45:53,021 --> 00:45:57,121
+because of quantum mechanics that limits
+
+1084
+00:45:55,321 --> 00:45:58,721
+us here. And I think this is these are
+
+1085
+00:45:57,121 --> 00:46:00,621
+some of the challenges that a lot of
+
+1086
+00:45:58,721 --> 00:46:03,521
+people don't talk about.
+
+1087
+00:46:00,621 --> 00:46:05,521
+And that 's why I gave a keynote on this
+
+1088
+00:46:03,521 --> 00:46:07,721
+at a big tech conference a few months
+
+1089
+00:46:05,521 --> 00:46:11,021
+ago. Feel free to watch
+
+1090
+00:46:07,721 --> 00:46:13,721
+the recording if you wish.
+
+1091
+00:46:11,021 --> 00:46:15,621
+Now one of the challenges is, we
+
+1092
+00:46:13,721 --> 00:46:18,121
+discussed that a lot in the last weeks,
+
+1093
+00:46:15,621 --> 00:46:20,621
+is the low level of abstraction
+
+1094
+00:46:18,121 --> 00:46:23,021
+because in order to build a new quantum
+
+1095
+00:46:20,621 --> 00:46:25,021
+algorithm, you have to think in terms of
+
+1096
+00:46:23,021 --> 00:46:27,721
+all these low level operations and
+
+1097
+00:46:25,021 --> 00:46:30,121
+somehow put them into some way
+
+1098
+00:46:27,721 --> 00:46:31,521
+that it solves a problem and not just
+
+1099
+00:46:30,121 --> 00:46:34,021
+solves the problem, but in a better
+
+1100
+00:46:31,521 --> 00:46:36,421
+complexity class.
+
+1101
+00:46:34,021 --> 00:46:38,921
+And that super low level of abstraction
+
+1102
+00:46:36,421 --> 00:46:41,421
+slows us down
+
+1103
+00:46:38,921 --> 00:46:44,721
+and reduces us in innovation.
+
+1104
+00:46:41,421 --> 00:46:47,321
+Next week, we will have a guest lecture.
+
+1105
+00:46:44,721 --> 00:46:51,021
+And the guest lecture comes from a
+
+1106
+00:46:47,321 --> 00:46:53,321
+company that is called Rhyme Q. And
+
+1107
+00:46:51,021 --> 00:46:55,721
+that's why next week
+
+1108
+00:46:53,321 --> 00:46:57,723
+mandatory there's mandatory attendance
+
+1109
+00:46:55,721 --> 00:46:59,922
+in this course because uh we're very
+
+1110
+00:46:57,723 --> 00:47:02,422
+happy that a company
+
+1111
+00:46:59,922 --> 00:47:05,023
+is giving a guest lecture.
+
+1112
+00:47:02,422 --> 00:47:08,223
+And uh Ryan Q is a startup that
+
+1113
+00:47:05,023 --> 00:47:11,223
+addresses this abstraction issue.
+
+1114
+00:47:08,223 --> 00:47:12,323
+Um I just will quickly do
+
+1115
+00:47:11,223 --> 00:47:15,323
+um
+
+1116
+00:47:12,323 --> 00:47:15,323
+a screen share.
+
+1117
+00:47:16,023 --> 00:47:21,122
+So um they will present themselves next
+
+1118
+00:47:18,622 --> 00:47:24,223
+week and they have an approach. So this
+
+1119
+00:47:21,122 --> 00:47:26,122
+was this website Quantum for Programmers
+
+1120
+00:47:24,223 --> 00:47:28,223
+or Quantum Computing for Programmers
+
+1121
+00:47:26,122 --> 00:47:32,622
+where I asked you to sign up a few weeks
+
+1122
+00:47:28,223 --> 00:47:34,922
+ago. Now Ryan Q left left a stealth mode
+
+1123
+00:47:32,622 --> 00:47:37,122
+and uh they will present uh their
+
+1124
+00:47:34,922 --> 00:47:38,922
+approach to a higher level of
+
+1125
+00:47:37,122 --> 00:47:40,823
+abstraction so that you don't need to
+
+1126
+00:47:38,922 --> 00:47:42,523
+think in terms of all these low-level
+
+1127
+00:47:40,823 --> 00:47:44,622
+operations, but rather have more
+
+1128
+00:47:42,523 --> 00:47:47,023
+high-level operations
+
+1129
+00:47:44,622 --> 00:47:50,223
+to describe your algorithms and then run
+
+1130
+00:47:47,023 --> 00:47:52,323
+them on a quantum computer. So uh they
+
+1131
+00:47:50,223 --> 00:47:53,523
+will present that next week. They also
+
+1132
+00:47:52,323 --> 00:47:54,622
+will
+
+1133
+00:47:53,523 --> 00:47:56,622
+um
+
+1134
+00:47:54,622 --> 00:47:58,922
+they will have a few proposals for
+
+1135
+00:47:56,622 --> 00:48:02,122
+possible projects because with regards
+
+1136
+00:47:58,922 --> 00:48:04,622
+to your presentation in January
+
+1137
+00:48:02,122 --> 00:48:07,223
+you can do a seminar presentation,
+
+1138
+00:48:04,622 --> 00:48:09,622
+meaning you read some paper or something
+
+1139
+00:48:07,223 --> 00:48:12,223
+and speak on that, but you can also do a
+
+1140
+00:48:09,622 --> 00:48:14,323
+project and present the project.
+
+1141
+00:48:12,223 --> 00:48:16,622
+And Ryan Q they will present some
+
+1142
+00:48:14,323 --> 00:48:19,823
+possible minor projects that you could
+
+1143
+00:48:16,622 --> 00:48:22,422
+do between next week and then in January
+
+1144
+00:48:19,823 --> 00:48:24,523
+for the seminar for the presentations
+
+1145
+00:48:22,422 --> 00:48:27,223
+and they will um make a couple of
+
+1146
+00:48:24,523 --> 00:48:29,223
+proposals what you could do as a project
+
+1147
+00:48:27,223 --> 00:48:31,323
+using their technology. I spoke with
+
+1148
+00:48:29,223 --> 00:48:34,223
+them yesterday.
+
+1149
+00:48:31,323 --> 00:48:37,422
+Um so Daniel is the CEO. He was in
+
+1150
+00:48:34,223 --> 00:48:40,323
+charge of quantum at BASF before
+
+1151
+00:48:37,422 --> 00:48:43,622
+um and his co-founders are terrific
+
+1152
+00:48:40,323 --> 00:48:46,122
+people too and they will uh present uh
+
+1153
+00:48:43,622 --> 00:48:48,223
+their approach next week.
+
+1154
+00:48:46,122 --> 00:48:51,323
+And that's one approach to addressing
+
+1155
+00:48:48,223 --> 00:48:54,323
+the um one of these challenges here
+
+1156
+00:48:51,323 --> 00:48:56,922
+which is abstraction. So we hope
+
+1157
+00:48:54,323 --> 00:48:59,824
+as their approach evolves we can solve
+
+1158
+00:48:56,922 --> 00:49:02,224
+more quantum problems in a more
+
+1159
+00:48:59,824 --> 00:49:04,724
+intuitive way.
+
+1160
+00:49:02,224 --> 00:49:07,324
+Now there will be
+
+1161
+00:49:04,724 --> 00:49:10,524
+there's also some lab problems and what
+
+1162
+00:49:07,324 --> 00:49:12,324
+I what I'm saying is
+
+1163
+00:49:10,524 --> 00:49:14,624
+it's optional but
+
+1164
+00:49:12,324 --> 00:49:17,324
+we've had a lot of theory so far and in
+
+1165
+00:49:14,624 --> 00:49:19,624
+case you're curious to run a couple of
+
+1166
+00:49:17,324 --> 00:49:22,324
+quantum experiments
+
+1167
+00:49:19,624 --> 00:49:25,424
+please check our next cloud directory
+
+1168
+00:49:22,324 --> 00:49:27,124
+and in the next cloud directory
+
+1169
+00:49:25,424 --> 00:49:29,424
+you will find something in there you
+
+1170
+00:49:27,124 --> 00:49:31,124
+will find concretely
+
+1171
+00:49:29,424 --> 00:49:35,124
+different
+
+1172
+00:49:31,124 --> 00:49:36,524
+Jupiter notebooks in or one Jupiter
+
+1173
+00:49:35,124 --> 00:49:39,024
+notebook
+
+1174
+00:49:36,524 --> 00:49:39,024
+in
+
+1175
+00:49:39,424 --> 00:49:42,824
+in this coursework
+
+1176
+00:49:41,524 --> 00:49:44,824
+folder
+
+1177
+00:49:42,824 --> 00:49:46,524
+and in there
+
+1178
+00:49:44,824 --> 00:49:49,224
+are
+
+1179
+00:49:46,524 --> 00:49:49,224
+different
+
+1180
+00:49:49,624 --> 00:49:54,224
+things you can try out.
+
+1181
+00:49:52,024 --> 00:49:56,024
+You can try out
+
+1182
+00:49:54,224 --> 00:49:58,424
+there's a Jupiter notebook which was
+
+1183
+00:49:56,024 --> 00:50:01,424
+written by Thomas Mueller who was one of
+
+1184
+00:49:58,424 --> 00:50:03,324
+the students in the first batch of this
+
+1185
+00:50:01,424 --> 00:50:04,924
+course when we started offering for the
+
+1186
+00:50:03,324 --> 00:50:08,224
+first time
+
+1187
+00:50:04,924 --> 00:50:10,724
+and he implemented a couple of
+
+1188
+00:50:08,224 --> 00:50:12,024
+experiments with
+
+1189
+00:50:10,724 --> 00:50:14,224
+Qiskit
+
+1190
+00:50:12,024 --> 00:50:16,124
+and Qiskit is
+
+1191
+00:50:14,224 --> 00:50:18,224
+the library that I mentioned before
+
+1192
+00:50:16,124 --> 00:50:20,324
+which comes from IBM
+
+1193
+00:50:18,224 --> 00:50:23,024
+and with Qiskit you can implement
+
+1194
+00:50:20,324 --> 00:50:27,124
+quantum experiments you can run them in
+
+1195
+00:50:23,024 --> 00:50:29,024
+your simulator so on your local machine
+
+1196
+00:50:27,124 --> 00:50:31,224
+which will not provide any speed up
+
+1197
+00:50:29,024 --> 00:50:34,024
+because it's a simulation
+
+1198
+00:50:31,224 --> 00:50:37,024
+but you can actually run this on a real
+
+1199
+00:50:34,024 --> 00:50:39,924
+quantum computer as well.
+
+1200
+00:50:37,024 --> 00:50:39,924
+One that is
+
+1201
+00:50:40,024 --> 00:50:46,424
+run by IBM so what you need to do is you
+
+1202
+00:50:43,124 --> 00:50:48,624
+need to sign up with IBM Quantum
+
+1203
+00:50:46,424 --> 00:50:51,224
+and you need to create an account there
+
+1204
+00:50:48,624 --> 00:50:54,024
+and you get an API token which you would
+
+1205
+00:50:51,224 --> 00:50:55,124
+paste into this Jupiter notebook
+
+1206
+00:50:54,024 --> 00:50:58,924
+and
+
+1207
+00:50:55,124 --> 00:51:00,324
+and I have obviously cut out my API
+
+1208
+00:50:58,924 --> 00:51:02,424
+token
+
+1209
+00:51:00,324 --> 00:51:03,925
+but you would create your own one once
+
+1210
+00:51:02,424 --> 00:51:05,225
+you have an account there. It's all free
+
+1211
+00:51:03,925 --> 00:51:06,725
+of charge
+
+1212
+00:51:05,225 --> 00:51:08,525
+and you can run these quantum
+
+1213
+00:51:06,725 --> 00:51:11,325
+experiments then through your Jupiter
+
+1214
+00:51:08,525 --> 00:51:13,525
+notebook on a real quantum computer that
+
+1215
+00:51:11,325 --> 00:51:15,225
+is hosted by IBM
+
+1216
+00:51:13,525 --> 00:51:19,125
+and you would get the result and it gets
+
+1217
+00:51:15,225 --> 00:51:20,425
+processed here in your Jupiter notebook.
+
+1218
+00:51:19,125 --> 00:51:22,425
+That's
+
+1219
+00:51:20,425 --> 00:51:26,125
+the Jupiter notebook you find in the
+
+1220
+00:51:22,425 --> 00:51:27,825
+coursework folder of
+
+1221
+00:51:26,125 --> 00:51:29,025
+our
+
+1222
+00:51:27,825 --> 00:51:31,425
+in our
+
+1223
+00:51:29,025 --> 00:51:33,925
+in our next cloud course.
+
+1224
+00:51:31,425 --> 00:51:36,325
+So you need to install Qiskit and have
+
+1225
+00:51:33,925 --> 00:51:38,825
+Python available, but all of you use
+
+1226
+00:51:36,325 --> 00:51:40,225
+Python all the time. So just install
+
+1227
+00:51:38,825 --> 00:51:41,325
+Qiskit
+
+1228
+00:51:40,225 --> 00:51:43,725
+and
+
+1229
+00:51:41,325 --> 00:51:46,125
+create an account with IBM and you can
+
+1230
+00:51:43,725 --> 00:51:47,325
+actually run this on a real quantum
+
+1231
+00:51:46,125 --> 00:51:49,925
+computer.
+
+1232
+00:51:47,325 --> 00:51:54,325
+There's another coursework problem that
+
+1233
+00:51:49,925 --> 00:51:57,325
+I have added this year.
+
+1234
+00:51:54,325 --> 00:52:00,225
+With Qiskit there is
+
+1235
+00:51:57,325 --> 00:52:04,325
+on the GitHub page of Qiskit there are
+
+1236
+00:52:00,225 --> 00:52:06,225
+plenty of further code examples.
+
+1237
+00:52:04,325 --> 00:52:08,525
+Maybe some of those problems could be
+
+1238
+00:52:06,225 --> 00:52:11,625
+interesting also again with regards to
+
+1239
+00:52:08,525 --> 00:52:15,525
+your seminar or project presentation
+
+1240
+00:52:11,625 --> 00:52:19,125
+and there is also the quantum coin game
+
+1241
+00:52:15,525 --> 00:52:21,625
+and the Jupiter notebook is already
+
+1242
+00:52:19,125 --> 00:52:24,625
+available for you. You can find this on
+
+1243
+00:52:21,625 --> 00:52:26,925
+the GitHub page and then you can run it
+
+1244
+00:52:24,625 --> 00:52:29,525
+and understand the experiment. You can
+
+1245
+00:52:26,925 --> 00:52:31,325
+simulate it or run it again on the real
+
+1246
+00:52:29,525 --> 00:52:32,725
+quantum computer
+
+1247
+00:52:31,325 --> 00:52:35,125
+and
+
+1248
+00:52:32,725 --> 00:52:38,125
+there's a question if this if Qiskit is
+
+1249
+00:52:35,125 --> 00:52:40,525
+Linux compatible should be fine. So I'm
+
+1250
+00:52:38,125 --> 00:52:43,225
+using a Mac that [clears throat]
+
+1251
+00:52:40,525 --> 00:52:45,925
+runs on Mac run I don't see any reason
+
+1252
+00:52:43,225 --> 00:52:48,025
+why it should not run on Linux because
+
+1253
+00:52:45,925 --> 00:52:49,925
+it's just a Python package.
+
+1254
+00:52:48,025 --> 00:52:53,125
+And since you have
+
+1255
+00:52:49,925 --> 00:52:54,525
+Python on your Linux machine Qiskit
+
+1256
+00:52:53,125 --> 00:52:57,025
+should run
+
+1257
+00:52:54,525 --> 00:52:58,925
+very well on what it
+
+1258
+00:52:57,025 --> 00:53:01,125
+at least on the most common Linux
+
+1259
+00:52:58,925 --> 00:53:03,425
+distribution. So I don't This is my
+
+1260
+00:53:01,125 --> 00:53:04,827
+answer to the question in the chat, so I
+
+1261
+00:53:03,425 --> 00:53:07,027
+don't
+
+1262
+00:53:04,827 --> 00:53:09,727
+there's a problem like that.
+
+1263
+00:53:07,027 --> 00:53:12,227
+Um, so feel free to check this um
+
+1264
+00:53:09,727 --> 00:53:14,827
+Jupiter notebook. Uh, there are more
+
+1265
+00:53:12,227 --> 00:53:19,327
+Jupiter notebooks available
+
+1266
+00:53:14,827 --> 00:53:21,127
+um in with Qiskit in GitHub
+
+1267
+00:53:19,327 --> 00:53:23,727
+and maybe there could be some additional
+
+1268
+00:53:21,127 --> 00:53:26,027
+inspiration for you and your seminar
+
+1269
+00:53:23,727 --> 00:53:28,227
+presentations.
+
+1270
+00:53:26,027 --> 00:53:30,127
+Um, we will not have a lecture in two
+
+1271
+00:53:28,227 --> 00:53:32,827
+weeks time, so just a bit about the
+
+1272
+00:53:30,127 --> 00:53:34,927
+agenda um and you know the agenda in
+
+1273
+00:53:32,827 --> 00:53:38,027
+this course. So next week we have the
+
+1274
+00:53:34,927 --> 00:53:39,827
+guest lecture of Ryan Q, which is
+
+1275
+00:53:38,027 --> 00:53:41,427
+mandatory.
+
+1276
+00:53:39,827 --> 00:53:44,627
+In two weeks time we don't have a
+
+1277
+00:53:41,427 --> 00:53:46,527
+lecture, so in in two weeks time you
+
+1278
+00:53:44,627 --> 00:53:49,827
+would have some time
+
+1279
+00:53:46,527 --> 00:53:51,627
+to go through these experiments
+
+1280
+00:53:49,827 --> 00:53:53,527
+and in three weeks time we have two
+
+1281
+00:53:51,627 --> 00:53:55,727
+guest lectures that
+
+1282
+00:53:53,527 --> 00:53:58,027
+I had asked you to already block. So on
+
+1283
+00:53:55,727 --> 00:53:59,727
+the 4th of December, meaning in three
+
+1284
+00:53:58,027 --> 00:54:02,727
+weeks from now
+
+1285
+00:53:59,727 --> 00:54:05,027
+um you also have to attend the live
+
+1286
+00:54:02,727 --> 00:54:07,427
+session for the two guest lectures of
+
+1287
+00:54:05,027 --> 00:54:09,827
+two other speakers
+
+1288
+00:54:07,427 --> 00:54:12,327
+and then you should have plenty of ideas
+
+1289
+00:54:09,827 --> 00:54:14,827
+for your seminar presentations.
+
+1290
+00:54:12,327 --> 00:54:17,627
+And as I said last week um already
+
+1291
+00:54:14,827 --> 00:54:19,827
+starting next week Friday, you can start
+
+1292
+00:54:17,627 --> 00:54:21,227
+submitting your seminar presentation
+
+1293
+00:54:19,827 --> 00:54:23,027
+topic,
+
+1294
+00:54:21,227 --> 00:54:24,327
+but there's plenty of you plenty of time
+
+1295
+00:54:23,027 --> 00:54:27,427
+for you
+
+1296
+00:54:24,327 --> 00:54:30,027
+to submit until
+
+1297
+00:54:27,427 --> 00:54:31,027
+uh the end of December the 6th. So we
+
+1298
+00:54:30,027 --> 00:54:33,227
+have
+
+1299
+00:54:31,027 --> 00:54:36,127
+guest lecture next week on the 20th. You
+
+1300
+00:54:33,227 --> 00:54:38,027
+have time on the 27th for your for these
+
+1301
+00:54:36,127 --> 00:54:40,327
+coursework problems.
+
+1302
+00:54:38,027 --> 00:54:42,327
+We have guest lectures on the 4th and
+
+1303
+00:54:40,327 --> 00:54:44,727
+then you need to submit by the end of
+
+1304
+00:54:42,327 --> 00:54:47,127
+the 6th what your seminar or
+
+1305
+00:54:44,727 --> 00:54:48,327
+presentation or or project topic would
+
+1306
+00:54:47,127 --> 00:54:50,027
+be.
+
+1307
+00:54:48,327 --> 00:54:52,927
+Um and then
+
+1308
+00:54:50,027 --> 00:54:55,327
+in four weeks time, meaning on the 11th,
+
+1309
+00:54:52,927 --> 00:54:57,727
+you will um give your proposal
+
+1310
+00:54:55,327 --> 00:54:59,527
+presentations, as I said last week,
+
+1311
+00:54:57,727 --> 00:55:02,327
+which is just one or two minutes and one
+
+1312
+00:54:59,527 --> 00:55:04,727
+or two slides of what you want to do for
+
+1313
+00:55:02,327 --> 00:55:07,727
+your project or your seminar
+
+1314
+00:55:04,727 --> 00:55:09,928
+and uh then I will approve it or make
+
+1315
+00:55:07,727 --> 00:55:12,328
+any kind of comments on it and that one
+
+1316
+00:55:09,928 --> 00:55:14,328
+is is mandatory too, but all of that was
+
+1317
+00:55:12,328 --> 00:55:16,128
+discussed last week
+
+1318
+00:55:14,328 --> 00:55:17,628
+and I sent it
+
+1319
+00:55:16,128 --> 00:55:19,428
+in
+
+1320
+00:55:17,628 --> 00:55:21,928
+I learn.
+
+1321
+00:55:19,428 --> 00:55:24,228
+Yeah. So these are some practical
+
+1322
+00:55:21,928 --> 00:55:27,128
+experiments you can run as I said in a
+
+1323
+00:55:24,228 --> 00:55:30,328
+simulator or on a real quantum computer,
+
+1324
+00:55:27,128 --> 00:55:31,928
+which is quite an interesting experience
+
+1325
+00:55:30,328 --> 00:55:34,928
+and next week the guest lecture will
+
+1326
+00:55:31,928 --> 00:55:36,928
+address the abstraction problem.
+
+1327
+00:55:34,928 --> 00:55:41,328
+So we've made it quite far now from the
+
+1328
+00:55:36,928 --> 00:55:43,528
+foundations through quantum theory,
+
+1329
+00:55:41,328 --> 00:55:46,028
+gates for computing algorithms,
+
+1330
+00:55:43,528 --> 00:55:48,228
+theoretical foundations
+
+1331
+00:55:46,028 --> 00:55:50,528
+and we've seen how we can program a
+
+1332
+00:55:48,228 --> 00:55:52,028
+quantum computer and which architectures
+
+1333
+00:55:50,528 --> 00:55:53,828
+are available
+
+1334
+00:55:52,028 --> 00:55:55,628
+and that brings us directly to the last
+
+1335
+00:55:53,828 --> 00:55:57,428
+chapter of this course, concrete
+
+1336
+00:55:55,628 --> 00:55:59,828
+applications
+
+1337
+00:55:57,428 --> 00:56:02,428
+because ultimately we want to solve real
+
+1338
+00:55:59,828 --> 00:56:02,428
+problems
+
+1339
+00:56:02,828 --> 00:56:06,828
+and some typical
+
+1340
+00:56:04,628 --> 00:56:09,828
+applications of quantum computing could
+
+1341
+00:56:06,828 --> 00:56:12,228
+be in machine learning, certain
+
+1342
+00:56:09,828 --> 00:56:15,828
+cryptography problems, information
+
+1343
+00:56:12,228 --> 00:56:18,028
+theory problems or military problems.
+
+1344
+00:56:15,828 --> 00:56:20,128
+And obviously you could you could also
+
+1345
+00:56:18,028 --> 00:56:22,228
+look into a concrete application, a
+
+1346
+00:56:20,128 --> 00:56:24,428
+concrete problem and how to apply
+
+1347
+00:56:22,228 --> 00:56:26,928
+quantum computing to that
+
+1348
+00:56:24,428 --> 00:56:28,428
+for your seminar or project presentation
+
+1349
+00:56:26,928 --> 00:56:32,028
+in January.
+
+1350
+00:56:28,428 --> 00:56:34,228
+The book provides plenty of possible
+
+1351
+00:56:32,028 --> 00:56:36,728
+applications of quantum computing, so
+
+1352
+00:56:34,228 --> 00:56:40,828
+there's a whole separate chapter,
+
+1353
+00:56:36,728 --> 00:56:43,828
+but the book is from 2008. So in the
+
+1354
+00:56:40,828 --> 00:56:45,328
+meantime more applications have come up
+
+1355
+00:56:43,828 --> 00:56:47,728
+obviously.
+
+1356
+00:56:45,328 --> 00:56:49,728
+We also discussed this book here
+
+1357
+00:56:47,728 --> 00:56:51,228
+briefly, Quantum Computing since
+
+1358
+00:56:49,728 --> 00:56:53,528
+Democritus,
+
+1359
+00:56:51,228 --> 00:56:55,128
+which I said is a great reference to
+
+1360
+00:56:53,528 --> 00:56:57,428
+learn more about the theory of
+
+1361
+00:56:55,128 --> 00:56:59,228
+computation and
+
+1362
+00:56:57,428 --> 00:57:01,928
+quantum.
+
+1363
+00:56:59,228 --> 00:57:04,728
+And one of the most tangible
+
+1364
+00:57:01,928 --> 00:57:06,628
+applications of quantum computing is
+
+1365
+00:57:04,728 --> 00:57:08,828
+machine learning.
+
+1366
+00:57:06,628 --> 00:57:11,729
+And many of you who are taking this
+
+1367
+00:57:08,828 --> 00:57:13,829
+course you are from the AI
+
+1368
+00:57:11,729 --> 00:57:16,529
+programs.
+
+1369
+00:57:13,829 --> 00:57:19,329
+And when you look into the literature on
+
+1370
+00:57:16,529 --> 00:57:21,729
+quantum machine learning,
+
+1371
+00:57:19,329 --> 00:57:25,129
+there are various opportunities. One of
+
+1372
+00:57:21,729 --> 00:57:27,929
+them the hope could be that we train
+
+1373
+00:57:25,129 --> 00:57:29,929
+machine learning models much faster on a
+
+1374
+00:57:27,929 --> 00:57:31,129
+quantum computer than a classical
+
+1375
+00:57:29,929 --> 00:57:33,829
+computer.
+
+1376
+00:57:31,129 --> 00:57:36,529
+That could be one opportunity. The other
+
+1377
+00:57:33,829 --> 00:57:38,729
+opportunity could be to generalize
+
+1378
+00:57:36,529 --> 00:57:40,629
+better from less data.
+
+1379
+00:57:38,729 --> 00:57:42,229
+Because generalization is the goal of
+
+1380
+00:57:40,629 --> 00:57:44,729
+machine learning, but with a lot of
+
+1381
+00:57:42,229 --> 00:57:47,429
+models, we need a lot of data and maybe
+
+1382
+00:57:44,729 --> 00:57:49,929
+the data is not very representative, so
+
+1383
+00:57:47,429 --> 00:57:52,129
+generalizing is challenging.
+
+1384
+00:57:49,929 --> 00:57:54,229
+And that could be some other hope where
+
+1385
+00:57:52,129 --> 00:57:56,629
+machine where quantum machine learning
+
+1386
+00:57:54,229 --> 00:57:59,729
+could help. It's not just faster, but
+
+1387
+00:57:56,629 --> 00:58:02,729
+maybe also learn better models.
+
+1388
+00:57:59,729 --> 00:58:06,229
+And there are actually
+
+1389
+00:58:02,729 --> 00:58:09,929
+four different approaches to combine
+
+1390
+00:58:06,229 --> 00:58:14,129
+quantum computing and machine learning,
+
+1391
+00:58:09,929 --> 00:58:16,129
+which is visualized here in this figure.
+
+1392
+00:58:14,129 --> 00:58:18,629
+We could think about
+
+1393
+00:58:16,129 --> 00:58:21,429
+that we have classical data and
+
+1394
+00:58:18,629 --> 00:58:25,329
+classical machine learning. So this is
+
+1395
+00:58:21,429 --> 00:58:28,229
+the CC is the kind of world you have
+
+1396
+00:58:25,329 --> 00:58:30,829
+dealt with so far. You have classical
+
+1397
+00:58:28,229 --> 00:58:32,929
+data and classical machine learning like
+
+1398
+00:58:30,829 --> 00:58:34,529
+neural networks, support vector
+
+1399
+00:58:32,929 --> 00:58:36,529
+machines,
+
+1400
+00:58:34,529 --> 00:58:40,529
+decision trees, whatever.
+
+1401
+00:58:36,529 --> 00:58:43,229
+We could use classical data as well
+
+1402
+00:58:40,529 --> 00:58:45,529
+for and then use quantum machine
+
+1403
+00:58:43,229 --> 00:58:48,329
+learning algorithms.
+
+1404
+00:58:45,529 --> 00:58:51,329
+We could use quantum data but use
+
+1405
+00:58:48,329 --> 00:58:54,629
+classical algorithms for that or quantum
+
+1406
+00:58:51,329 --> 00:58:56,829
+data and quantum algorithms.
+
+1407
+00:58:54,629 --> 00:58:56,829
+>> Hello.
+
+1408
+00:58:58,929 --> 00:59:04,029
+>> If you unmute your mic, you can always
+
+1409
+00:59:01,829 --> 00:59:06,529
+ask a question, but if you unmute and
+
+1410
+00:59:04,029 --> 00:59:10,029
+there is some background chatter,
+
+1411
+00:59:06,529 --> 00:59:13,629
+just disable your mic please because
+
+1412
+00:59:10,029 --> 00:59:13,629
+it's being recorded, okay?
+
+1413
+00:59:14,129 --> 00:59:18,731
+One book that I find
+
+1414
+00:59:16,231 --> 00:59:21,431
+excellent is called Machine Learning
+
+1415
+00:59:18,731 --> 00:59:24,031
+with Quantum Computers. The book
+
+1416
+00:59:21,431 --> 00:59:28,131
+is that's the second edition. It's
+
+1417
+00:59:24,031 --> 00:59:30,731
+called from Maria Schuld and Francesco
+
+1418
+00:59:28,131 --> 00:59:33,031
+Petruccione.
+
+1419
+00:59:30,731 --> 00:59:34,131
+I hope the pronunciation is
+
+1420
+00:59:33,031 --> 00:59:35,431
+correct.
+
+1421
+00:59:34,131 --> 00:59:37,731
+And this is probably the most
+
+1422
+00:59:35,431 --> 00:59:39,731
+comprehensive book on quantum machine
+
+1423
+00:59:37,731 --> 00:59:42,431
+learning or on machine learning using
+
+1424
+00:59:39,731 --> 00:59:44,431
+quantum computers. The first edition of
+
+1425
+00:59:42,431 --> 00:59:46,931
+that book was called slightly different.
+
+1426
+00:59:44,431 --> 00:59:50,131
+I think something like supervised
+
+1427
+00:59:46,931 --> 00:59:52,531
+machine learning with quantum computers,
+
+1428
+00:59:50,131 --> 00:59:54,731
+but the second edition
+
+1429
+00:59:52,531 --> 00:59:57,331
+became much more comprehensive and not
+
+1430
+00:59:54,731 --> 00:59:59,431
+just covered supervised learning, but
+
+1431
+00:59:57,331 --> 01:00:01,731
+machine learning from a broader
+
+1432
+00:59:59,431 --> 01:00:03,931
+perspective. So feel free to look into
+
+1433
+01:00:01,731 --> 01:00:05,731
+that book. Maybe it provides you with
+
+1434
+01:00:03,931 --> 01:00:08,031
+some interesting topics also for your
+
+1435
+01:00:05,731 --> 01:00:10,331
+seminar or your project.
+
+1436
+01:00:08,031 --> 01:00:14,431
+A lot of the things that they write
+
+1437
+01:00:10,331 --> 01:00:17,231
+about here is from numerous papers.
+
+1438
+01:00:14,431 --> 01:00:20,831
+And a lot of that, however, today or to
+
+1439
+01:00:17,231 --> 01:00:23,731
+date is largely theoretical
+
+1440
+01:00:20,831 --> 01:00:26,931
+because we don't have large-scale
+
+1441
+01:00:23,731 --> 01:00:28,931
+quantum computers yet to see if this
+
+1442
+01:00:26,931 --> 01:00:30,131
+ultimately really works and leads to a
+
+1443
+01:00:28,931 --> 01:00:31,931
+speed up.
+
+1444
+01:00:30,131 --> 01:00:33,631
+So a lot of these concepts are highly
+
+1445
+01:00:31,931 --> 01:00:34,731
+theoretical.
+
+1446
+01:00:33,631 --> 01:00:38,831
+And that's what I said from the
+
+1447
+01:00:34,731 --> 01:00:38,831
+beginning when we started that course.
+
+1448
+01:00:39,631 --> 01:00:43,531
+Today's applications of quantum
+
+1449
+01:00:41,431 --> 01:00:45,931
+computers are limited, but you're
+
+1450
+01:00:43,531 --> 01:00:48,731
+studying today and you'll be working for
+
+1451
+01:00:45,931 --> 01:00:50,831
+the next 40 or 50 years.
+
+1452
+01:00:48,731 --> 01:00:53,031
+And obviously we expect quantum
+
+1453
+01:00:50,831 --> 01:00:54,731
+computers to make progress in the coming
+
+1454
+01:00:53,031 --> 01:00:56,931
+years and decades.
+
+1455
+01:00:54,731 --> 01:01:00,131
+So
+
+1456
+01:00:56,931 --> 01:01:01,831
+we will see if these benefits of quantum
+
+1457
+01:01:00,131 --> 01:01:05,331
+machine learning will ultimately
+
+1458
+01:01:01,831 --> 01:01:07,631
+materialize. A lot of that again so far
+
+1459
+01:01:05,331 --> 01:01:10,331
+is theoretical, and I hope we can see
+
+1460
+01:01:07,631 --> 01:01:12,431
+more of this in the coming years.
+
+1461
+01:01:10,331 --> 01:01:15,532
+There was a very good quantum machine
+
+1462
+01:01:12,431 --> 01:01:16,632
+learning course on edX in the past.
+
+1463
+01:01:15,532 --> 01:01:19,932
+Um,
+
+1464
+01:01:16,632 --> 01:01:23,632
+they um removed it. So, this is only
+
+1465
+01:01:19,932 --> 01:01:25,132
+left here for my as an archive to refer
+
+1466
+01:01:23,632 --> 01:01:27,732
+to this course.
+
+1467
+01:01:25,132 --> 01:01:29,932
+Um, this course Quantum Machine Learning
+
+1468
+01:01:27,732 --> 01:01:31,432
+was probably the first online course on
+
+1469
+01:01:29,932 --> 01:01:35,432
+on that topic
+
+1470
+01:01:31,432 --> 01:01:37,932
+um by a professor named Peter Wittek.
+
+1471
+01:01:35,432 --> 01:01:39,932
+And he also wrote uh one of the early
+
+1472
+01:01:37,932 --> 01:01:43,032
+books on Quantum Machine Learning and
+
+1473
+01:01:39,932 --> 01:01:45,132
+then offered this course on edX.
+
+1474
+01:01:43,032 --> 01:01:47,632
+And the good thing was that this
+
+1475
+01:01:45,132 --> 01:01:50,432
+addressed at that time
+
+1476
+01:01:47,632 --> 01:01:52,732
+um Quantum Annealers, so the D-Wave
+
+1477
+01:01:50,432 --> 01:01:56,332
+approach, and you could actually run
+
+1478
+01:01:52,732 --> 01:01:59,332
+this in a simulator or even on a real uh
+
+1479
+01:01:56,332 --> 01:02:00,932
+D-Wave machine some of these uh things
+
+1480
+01:01:59,332 --> 01:02:02,032
+that were taught in that course and the
+
+1481
+01:02:00,932 --> 01:02:04,432
+book.
+
+1482
+01:02:02,032 --> 01:02:07,532
+So, why has that course disappeared? Uh
+
+1483
+01:02:04,432 --> 01:02:09,932
+the instructor and book author Peter
+
+1484
+01:02:07,532 --> 01:02:12,732
+Wittek, he died a few years ago,
+
+1485
+01:02:09,932 --> 01:02:15,532
+unfortunately, from an avalanche while
+
+1486
+01:02:12,732 --> 01:02:18,532
+hiking or skiing or whatever.
+
+1487
+01:02:15,532 --> 01:02:20,932
+And that's I I think was a very big loss
+
+1488
+01:02:18,532 --> 01:02:23,432
+to the community since he was one of the
+
+1489
+01:02:20,932 --> 01:02:24,632
+early pioneers in Quantum Machine
+
+1490
+01:02:23,432 --> 01:02:27,132
+Learning.
+
+1491
+01:02:24,632 --> 01:02:29,432
+So, uh the course
+
+1492
+01:02:27,132 --> 01:02:32,232
+is not available on edX any longer. You
+
+1493
+01:02:29,432 --> 01:02:34,832
+can still find the book somewhere on
+
+1494
+01:02:32,232 --> 01:02:35,932
+Amazon, I guess. I also have one copy
+
+1495
+01:02:34,832 --> 01:02:39,532
+here
+
+1496
+01:02:35,932 --> 01:02:40,732
+at home in my personal library.
+
+1497
+01:02:39,532 --> 01:02:42,632
+Um,
+
+1498
+01:02:40,732 --> 01:02:45,532
+the newer book is certainly this one
+
+1499
+01:02:42,632 --> 01:02:47,432
+here. Um, but I still wanted to mention
+
+1500
+01:02:45,532 --> 01:02:49,532
+it or if you come across any of the
+
+1501
+01:02:47,432 --> 01:02:52,532
+recordings of that course at that time,
+
+1502
+01:02:49,532 --> 01:02:56,132
+I think it was a very very good course
+
+1503
+01:02:52,532 --> 01:02:58,232
+which I completed, I think, in 2019
+
+1504
+01:02:56,132 --> 01:03:01,332
+if I recall correctly.
+
+1505
+01:02:58,232 --> 01:03:03,632
+And that also sparked uh my interest in
+
+1506
+01:03:01,332 --> 01:03:06,132
+Quantum Machine Learning.
+
+1507
+01:03:03,632 --> 01:03:09,532
+Now, what are some concrete Quantum
+
+1508
+01:03:06,132 --> 01:03:12,432
+Machine Learning algorithms? Um,
+
+1509
+01:03:09,532 --> 01:03:13,732
+I think all of you or hopefully almost
+
+1510
+01:03:12,432 --> 01:03:17,332
+all of you
+
+1511
+01:03:13,732 --> 01:03:19,933
+feel confident about neural networks.
+
+1512
+01:03:17,332 --> 01:03:22,933
+And neural
+
+1513
+01:03:19,933 --> 01:03:24,533
+are extremely flexible machine learning
+
+1514
+01:03:22,933 --> 01:03:28,833
+models
+
+1515
+01:03:24,533 --> 01:03:31,533
+used in plenty of applications today.
+
+1516
+01:03:28,833 --> 01:03:34,333
+Very importantly, they are not
+
+1517
+01:03:31,533 --> 01:03:36,733
+magic and they are not better in general
+
+1518
+01:03:34,333 --> 01:03:40,533
+than other models yet. They're very
+
+1519
+01:03:36,733 --> 01:03:42,633
+fancy at the moment and they obviously
+
+1520
+01:03:40,533 --> 01:03:44,533
+are the foundation of this deep learning
+
+1521
+01:03:42,633 --> 01:03:46,633
+revolution.
+
+1522
+01:03:44,533 --> 01:03:49,133
+And when you have a neural network, a
+
+1523
+01:03:46,633 --> 01:03:51,533
+training a neural network can be very
+
+1524
+01:03:49,133 --> 01:03:53,833
+time consuming, especially when you have
+
+1525
+01:03:51,533 --> 01:03:55,133
+a lot of data and a lot of hidden
+
+1526
+01:03:53,833 --> 01:03:58,433
+layers.
+
+1527
+01:03:55,133 --> 01:04:00,833
+Now, there's a quantum inspired version
+
+1528
+01:03:58,433 --> 01:04:03,433
+of neural networks, so-called quantum
+
+1529
+01:04:00,833 --> 01:04:06,133
+neural networks, QNNs.
+
+1530
+01:04:03,433 --> 01:04:09,333
+And these quantum neural networks, these
+
+1531
+01:04:06,133 --> 01:04:13,633
+are machine learning models that use
+
+1532
+01:04:09,333 --> 01:04:13,633
+parameterized quantum circuits
+
+1533
+01:04:13,733 --> 01:04:19,333
+instead of classical neural network
+
+1534
+01:04:16,433 --> 01:04:22,533
+layers or you could even combine these
+
+1535
+01:04:19,333 --> 01:04:25,833
+two together. So some classical layers,
+
+1536
+01:04:22,533 --> 01:04:29,533
+some quantum layers. And
+
+1537
+01:04:25,833 --> 01:04:31,433
+this is quite similar to
+
+1538
+01:04:29,533 --> 01:04:32,833
+from the idea to a classical neural
+
+1539
+01:04:31,433 --> 01:04:36,833
+networks.
+
+1540
+01:04:32,833 --> 01:04:39,933
+And the parameters are optimized using a
+
+1541
+01:04:36,833 --> 01:04:42,533
+classical optimizer based on a loss
+
+1542
+01:04:39,933 --> 01:04:45,033
+function, but we now optimize not just
+
+1543
+01:04:42,533 --> 01:04:48,633
+the classical neural network layers,
+
+1544
+01:04:45,033 --> 01:04:51,133
+but parameterized quantum circuits.
+
+1545
+01:04:48,633 --> 01:04:53,933
+These quantum neural networks,
+
+1546
+01:04:51,133 --> 01:04:56,133
+they have gained some importance in
+
+1547
+01:04:53,933 --> 01:04:58,933
+recent years. People have tried to use
+
+1548
+01:04:56,133 --> 01:05:01,033
+them for classifying, for
+
+1549
+01:04:58,933 --> 01:05:04,233
+regression problems, generative
+
+1550
+01:05:01,033 --> 01:05:06,933
+problems, always with the goal of
+
+1551
+01:05:04,233 --> 01:05:08,933
+exploiting quantum effects like
+
+1552
+01:05:06,933 --> 01:05:12,233
+superposition and entanglement to
+
+1553
+01:05:08,933 --> 01:05:14,133
+improve the learning performance.
+
+1554
+01:05:12,233 --> 01:05:16,133
+However,
+
+1555
+01:05:14,133 --> 01:05:19,033
+a lot of that again is largely
+
+1556
+01:05:16,133 --> 01:05:21,635
+theoretical and there have not been much
+
+1557
+01:05:19,033 --> 01:05:24,335
+practical advantages over classical
+
+1558
+01:05:21,635 --> 01:05:26,135
+neural networks so far.
+
+1559
+01:05:24,335 --> 01:05:28,335
+Maybe as we have bigger quantum
+
+1560
+01:05:26,135 --> 01:05:30,235
+computers, we can build bigger quantum
+
+1561
+01:05:28,335 --> 01:05:31,935
+neural networks. Maybe this would
+
+1562
+01:05:30,235 --> 01:05:34,235
+materialize,
+
+1563
+01:05:31,935 --> 01:05:37,035
+but that's again something so far
+
+1564
+01:05:34,235 --> 01:05:39,035
+proposed, but has not really shown much
+
+1565
+01:05:37,035 --> 01:05:42,035
+practical advantages.
+
+1566
+01:05:39,035 --> 01:05:45,035
+Has any of you taken my computer vision
+
+1567
+01:05:42,035 --> 01:05:48,035
+course last term? If you have taken my
+
+1568
+01:05:45,035 --> 01:05:49,535
+computer vision course,
+
+1569
+01:05:48,035 --> 01:05:52,235
+maybe you just
+
+1570
+01:05:49,535 --> 01:05:52,235
+thumbs up.
+
+1571
+01:05:52,335 --> 01:05:59,335
+Especially if you took it last summer,
+
+1572
+01:05:54,535 --> 01:05:59,335
+so like four or five months ago.
+
+1573
+01:05:59,535 --> 01:06:05,735
+So some people have.
+
+1574
+01:06:02,735 --> 01:06:08,035
+We had a guest lecturer last summer,
+
+1575
+01:06:05,735 --> 01:06:12,035
+Wolfgang Reuter. Maybe you remember
+
+1576
+01:06:08,035 --> 01:06:14,935
+Wolfgang who spoke about detecting
+
+1577
+01:06:12,035 --> 01:06:18,035
+fake paintings using AI, and he had
+
+1578
+01:06:14,935 --> 01:06:19,135
+built this neural network to explore
+
+1579
+01:06:18,035 --> 01:06:21,335
+that.
+
+1580
+01:06:19,135 --> 01:06:23,635
+He also
+
+1581
+01:06:21,335 --> 01:06:26,335
+tried out to replace some of these
+
+1582
+01:06:23,635 --> 01:06:28,635
+layers in his neural network with
+
+1583
+01:06:26,335 --> 01:06:31,135
+some quantum layers.
+
+1584
+01:06:28,635 --> 01:06:34,435
+Largely ran this in a simulator, not in
+
+1585
+01:06:31,135 --> 01:06:36,635
+a real quantum computer, and that was
+
+1586
+01:06:34,435 --> 01:06:39,035
+not the focus of his guest lecture in
+
+1587
+01:06:36,635 --> 01:06:40,735
+the computer vision course, but he was
+
+1588
+01:06:39,035 --> 01:06:43,335
+able to
+
+1589
+01:06:40,735 --> 01:06:45,735
+make some findings, but ultimately for
+
+1590
+01:06:43,335 --> 01:06:48,735
+him this quantum neural network did also
+
+1591
+01:06:45,735 --> 01:06:50,135
+not result in any noticeable
+
+1592
+01:06:48,735 --> 01:06:51,935
+improvement.
+
+1593
+01:06:50,135 --> 01:06:54,235
+So
+
+1594
+01:06:51,935 --> 01:06:56,135
+it's so far an interesting concept.
+
+1595
+01:06:54,235 --> 01:06:59,135
+We'll have to see if it leads to
+
+1596
+01:06:56,135 --> 01:07:02,235
+practical advantages in the future.
+
+1597
+01:06:59,135 --> 01:07:05,535
+There are other quantum machine learning
+
+1598
+01:07:02,235 --> 01:07:08,335
+models that have been proposed
+
+1599
+01:07:05,535 --> 01:07:11,835
+from that are again inspired by the
+
+1600
+01:07:08,335 --> 01:07:11,835
+classical world.
+
+1601
+01:07:11,935 --> 01:07:18,235
+If you have looked into neural networks,
+
+1602
+01:07:14,835 --> 01:07:21,035
+you have also come across autoencoders.
+
+1603
+01:07:18,235 --> 01:07:24,136
+So who of you feels comfortable with
+
+1604
+01:07:21,035 --> 01:07:27,736
+autoencoders? Maybe thumbs up or thumbs
+
+1605
+01:07:24,136 --> 01:07:27,736
+down in case you don't.
+
+1606
+01:07:36,936 --> 01:07:40,936
+So
+
+1607
+01:07:38,036 --> 01:07:43,136
+some do, some don't.
+
+1608
+01:07:40,936 --> 01:07:47,236
+So we'll quickly explain what an
+
+1609
+01:07:43,136 --> 01:07:50,536
+auto-encoder is. So an auto-encoder
+
+1610
+01:07:47,236 --> 01:07:54,636
+has input units and output units and in
+
+1611
+01:07:50,536 --> 01:07:58,036
+between we have one hidden layer.
+
+1612
+01:07:54,636 --> 01:08:01,736
+And what we want to do is
+
+1613
+01:07:58,036 --> 01:08:03,536
+we have this auto-encoder and the
+
+1614
+01:08:01,736 --> 01:08:07,236
+auto-encoder
+
+1615
+01:08:03,536 --> 01:08:08,936
+will aim to learn a compression of the
+
+1616
+01:08:07,236 --> 01:08:12,936
+input.
+
+1617
+01:08:08,936 --> 01:08:16,036
+So what we want is we have the same data
+
+1618
+01:08:12,936 --> 01:08:18,936
+in the input and output layer.
+
+1619
+01:08:16,036 --> 01:08:21,236
+And what we want is to map from the
+
+1620
+01:08:18,936 --> 01:08:23,736
+input to the output. So just from the
+
+1621
+01:08:21,236 --> 01:08:26,036
+same values to themselves
+
+1622
+01:08:23,736 --> 01:08:28,136
+through a hidden layer.
+
+1623
+01:08:26,036 --> 01:08:32,036
+And the hidden layer would typically
+
+1624
+01:08:28,136 --> 01:08:33,136
+have much less units than we have
+
+1625
+01:08:32,036 --> 01:08:35,636
+data
+
+1626
+01:08:33,136 --> 01:08:37,936
+or than we have features in the input
+
+1627
+01:08:35,636 --> 01:08:41,236
+and output unit layers.
+
+1628
+01:08:37,936 --> 01:08:43,736
+So we have a larger number of
+
+1629
+01:08:41,236 --> 01:08:46,336
+units, which is the same number of units
+
+1630
+01:08:43,736 --> 01:08:48,336
+in the input and output and in between
+
+1631
+01:08:46,336 --> 01:08:50,436
+we have less
+
+1632
+01:08:48,336 --> 01:08:53,236
+units in the hidden layer.
+
+1633
+01:08:50,436 --> 01:08:54,836
+And we still want to map from the input
+
+1634
+01:08:53,236 --> 01:08:57,836
+to the output.
+
+1635
+01:08:54,836 --> 01:09:00,736
+So we just want this identity function
+
+1636
+01:08:57,836 --> 01:09:01,936
+ultimately, but in between we have less
+
+1637
+01:09:00,736 --> 01:09:03,236
+units.
+
+1638
+01:09:01,936 --> 01:09:05,036
+And these
+
+1639
+01:09:03,236 --> 01:09:07,636
+smaller number of units in the hidden
+
+1640
+01:09:05,036 --> 01:09:09,236
+layer will ultimately lead
+
+1641
+01:09:07,636 --> 01:09:13,236
+to a compression.
+
+1642
+01:09:09,236 --> 01:09:16,136
+So we learn a lower dimensional
+
+1643
+01:09:13,236 --> 01:09:19,136
+so-called latent representation
+
+1644
+01:09:16,136 --> 01:09:21,036
+by mapping from the input to the output.
+
+1645
+01:09:19,136 --> 01:09:23,436
+So this can be used for dimensionality
+
+1646
+01:09:21,036 --> 01:09:25,737
+reduction, for example. It can be used
+
+1647
+01:09:23,436 --> 01:09:28,637
+for pre-training of a neural network. It
+
+1648
+01:09:25,737 --> 01:09:30,737
+can be used for lots of different stuff.
+
+1649
+01:09:28,637 --> 01:09:33,637
+And in fact, such an auto encoder is
+
+1650
+01:09:30,737 --> 01:09:36,637
+quite related to what PCA, so the
+
+1651
+01:09:33,637 --> 01:09:40,938
+principal component analysis analysis
+
+1652
+01:09:36,637 --> 01:09:44,137
+does, learning um a lower represent or
+
+1653
+01:09:40,938 --> 01:09:47,538
+lower dimensional representation.
+
+1654
+01:09:44,137 --> 01:09:50,338
+These auto encoders are super popular in
+
+1655
+01:09:47,538 --> 01:09:53,038
+the classic machine learning world.
+
+1656
+01:09:50,338 --> 01:09:57,338
+And there are lots of variations of auto
+
+1657
+01:09:53,038 --> 01:10:00,338
+encoders including such variational auto
+
+1658
+01:09:57,338 --> 01:10:01,938
+encoders, which are again classic ones.
+
+1659
+01:10:00,338 --> 01:10:03,338
+I'll come to the quantum version in a
+
+1660
+01:10:01,938 --> 01:10:05,538
+moment.
+
+1661
+01:10:03,338 --> 01:10:07,238
+And these variational auto encoders,
+
+1662
+01:10:05,538 --> 01:10:10,438
+they extend
+
+1663
+01:10:07,238 --> 01:10:13,038
+the classical auto encoders. Uh we learn
+
+1664
+01:10:10,438 --> 01:10:14,637
+a probability distribution over the
+
+1665
+01:10:13,038 --> 01:10:17,637
+latent space
+
+1666
+01:10:14,637 --> 01:10:21,137
+instead of a single latent vector.
+
+1667
+01:10:17,637 --> 01:10:23,538
+And the encoder outputs the parameters
+
+1668
+01:10:21,137 --> 01:10:25,438
+of a probability distribution, which are
+
+1669
+01:10:23,538 --> 01:10:28,137
+typically Gaussian,
+
+1670
+01:10:25,438 --> 01:10:31,738
+from which latent vectors are sampled
+
+1671
+01:10:28,137 --> 01:10:32,938
+before being passed to the auto encoder.
+
+1672
+01:10:31,738 --> 01:10:35,738
+Um
+
+1673
+01:10:32,938 --> 01:10:39,438
+what is that helpful for? Uh these
+
+1674
+01:10:35,738 --> 01:10:42,338
+variational auto encoders, they enable
+
+1675
+01:10:39,438 --> 01:10:44,438
+the model to generate new, previously
+
+1676
+01:10:42,338 --> 01:10:46,538
+unseen samples
+
+1677
+01:10:44,438 --> 01:10:48,238
+by drawing random points from the latent
+
+1678
+01:10:46,538 --> 01:10:51,137
+space.
+
+1679
+01:10:48,238 --> 01:10:52,438
+So we can use this for generation
+
+1680
+01:10:51,137 --> 01:10:55,338
+and
+
+1681
+01:10:52,438 --> 01:10:58,838
+when we compare this to a classical auto
+
+1682
+01:10:55,338 --> 01:11:01,738
+encoder, this variational auto encoder
+
+1683
+01:10:58,838 --> 01:11:03,038
+produces a smooth and continuous latent
+
+1684
+01:11:01,738 --> 01:11:04,738
+space.
+
+1685
+01:11:03,038 --> 01:11:07,738
+And this allows more meaningful
+
+1686
+01:11:04,738 --> 01:11:09,738
+interpolation between samples.
+
+1687
+01:11:07,738 --> 01:11:12,038
+And that's why these variational auto
+
+1688
+01:11:09,738 --> 01:11:14,538
+encoders are, for example, well suited
+
+1689
+01:11:12,038 --> 01:11:17,338
+for image generation. We can also use
+
+1690
+01:11:14,538 --> 01:11:19,137
+them for anomaly detection, data
+
+1691
+01:11:17,338 --> 01:11:21,938
+compression,
+
+1692
+01:11:19,137 --> 01:11:25,338
+representation learning, and so forth.
+
+1693
+01:11:21,938 --> 01:11:27,938
+And these variational auto encoders are
+
+1694
+01:11:25,338 --> 01:11:29,039
+one of the foundational architectures
+
+1695
+01:11:27,938 --> 01:11:31,739
+for
+
+1696
+01:11:29,039 --> 01:11:34,639
+generative AI.
+
+1697
+01:11:31,739 --> 01:11:37,239
+Um, so ultimately just a more
+
+1698
+01:11:34,639 --> 01:11:38,339
+um enhanced auto encoder.
+
+1699
+01:11:37,239 --> 01:11:40,339
+And
+
+1700
+01:11:38,339 --> 01:11:41,339
+um now there's a quantum version for
+
+1701
+01:11:40,339 --> 01:11:45,439
+this.
+
+1702
+01:11:41,339 --> 01:11:47,539
+And the quantum variational auto encoder
+
+1703
+01:11:45,439 --> 01:11:49,739
+uh replaces part of the classical
+
+1704
+01:11:47,539 --> 01:11:51,739
+encoder decoder
+
+1705
+01:11:49,739 --> 01:11:55,239
+uh with quantum circuits that have
+
+1706
+01:11:51,739 --> 01:11:58,739
+parameters. And this again results in a
+
+1707
+01:11:55,239 --> 01:12:00,939
+hybrid quantum classical uh generative
+
+1708
+01:11:58,739 --> 01:12:03,439
+models a model.
+
+1709
+01:12:00,939 --> 01:12:06,039
+And we can again train this together
+
+1710
+01:12:03,439 --> 01:12:09,439
+with a classical optimizer much in the
+
+1711
+01:12:06,039 --> 01:12:11,539
+same way as we train variational
+
+1712
+01:12:09,439 --> 01:12:16,239
+uh quantum algorithms.
+
+1713
+01:12:11,539 --> 01:12:19,239
+And um what are now the advantages of
+
+1714
+01:12:16,239 --> 01:12:21,339
+the quantum variational auto encoder?
+
+1715
+01:12:19,239 --> 01:12:24,039
+The belief is that this
+
+1716
+01:12:21,339 --> 01:12:26,739
+um ability or has the ability to
+
+1717
+01:12:24,039 --> 01:12:30,639
+represent highly complex probability
+
+1718
+01:12:26,739 --> 01:12:33,639
+distributions using quantum states.
+
+1719
+01:12:30,639 --> 01:12:36,639
+Um, and we would take advantage of
+
+1720
+01:12:33,639 --> 01:12:39,639
+superpositions and entanglement to learn
+
+1721
+01:12:36,639 --> 01:12:41,339
+richer latent representations.
+
+1722
+01:12:39,639 --> 01:12:43,539
+With the hope that we would have for
+
+1723
+01:12:41,339 --> 01:12:45,139
+example less parameters than in a
+
+1724
+01:12:43,539 --> 01:12:48,339
+complex
+
+1725
+01:12:45,139 --> 01:12:51,539
+uh classical model for certain problems.
+
+1726
+01:12:48,339 --> 01:12:54,339
+So um here we don't aim at doing
+
+1727
+01:12:51,539 --> 01:12:56,039
+something faster, but rather we aim at
+
+1728
+01:12:54,339 --> 01:12:58,739
+doing something with much less
+
+1729
+01:12:56,039 --> 01:13:01,139
+parameters cuz we would take advantage
+
+1730
+01:12:58,739 --> 01:13:02,939
+of the superposition.
+
+1731
+01:13:01,139 --> 01:13:05,139
+Um,
+
+1732
+01:13:02,939 --> 01:13:07,439
+there are other approaches what to use
+
+1733
+01:13:05,139 --> 01:13:10,639
+these quantum variational auto encoders
+
+1734
+01:13:07,439 --> 01:13:13,139
+for. For example um that we could have
+
+1735
+01:13:10,639 --> 01:13:17,139
+better generative models
+
+1736
+01:13:13,139 --> 01:13:18,239
+um for example for high dimensional data
+
+1737
+01:13:17,139 --> 01:13:19,439
+sets.
+
+1738
+01:13:18,239 --> 01:13:21,439
+So
+
+1739
+01:13:19,439 --> 01:13:23,739
+a lot of that again is proposed in the
+
+1740
+01:13:21,439 --> 01:13:26,839
+literature. We would need to see in the
+
+1741
+01:13:23,739 --> 01:13:28,739
+coming years how this ultimately works
+
+1742
+01:13:26,839 --> 01:13:30,540
+once we have larger quantum computers
+
+1743
+01:13:28,739 --> 01:13:32,840
+available, but I think there is quite
+
+1744
+01:13:30,540 --> 01:13:35,740
+some potential behind this quantum
+
+1745
+01:13:32,840 --> 01:13:40,340
+variational autoencoders. Maybe this is
+
+1746
+01:13:35,740 --> 01:13:43,240
+an approach of not needing ever larger
+
+1747
+01:13:40,340 --> 01:13:45,240
+GPU farms, which address a lot of
+
+1748
+01:13:43,240 --> 01:13:47,340
+parameters in the models. Maybe we could
+
+1749
+01:13:45,240 --> 01:13:49,040
+have much less models, but use a quantum
+
+1750
+01:13:47,340 --> 01:13:53,140
+computer instead.
+
+1751
+01:13:49,040 --> 01:13:55,940
+And as we miniaturize quantum computers,
+
+1752
+01:13:53,140 --> 01:13:58,040
+because the hope is and it's absolutely
+
+1753
+01:13:55,940 --> 01:14:00,640
+necessary that quantum computers also
+
+1754
+01:13:58,040 --> 01:14:03,440
+get smaller and cheaper, cooling becomes
+
+1755
+01:14:00,640 --> 01:14:06,640
+easier, otherwise this will just not
+
+1756
+01:14:03,440 --> 01:14:09,340
+scale. And if we achieve that, maybe we
+
+1757
+01:14:06,640 --> 01:14:12,040
+can use in the future quantum computers
+
+1758
+01:14:09,340 --> 01:14:15,140
+for certain generative AI problems
+
+1759
+01:14:12,040 --> 01:14:17,840
+rather than ever larger GPUs. If this
+
+1760
+01:14:15,140 --> 01:14:20,640
+materializes, we will see.
+
+1761
+01:14:17,840 --> 01:14:22,940
+Um but again, maybe these topics are
+
+1762
+01:14:20,640 --> 01:14:25,140
+interesting for seminar presentations,
+
+1763
+01:14:22,940 --> 01:14:27,040
+so you can tell us more
+
+1764
+01:14:25,140 --> 01:14:30,540
+about how such a quantum variational
+
+1765
+01:14:27,040 --> 01:14:33,940
+autoencoder really works.
+
+1766
+01:14:30,540 --> 01:14:37,140
+With regards to encryption or cracking
+
+1767
+01:14:33,940 --> 01:14:41,040
+encryption, quantum computers are more
+
+1768
+01:14:37,140 --> 01:14:43,440
+tangible now if you just look back
+
+1769
+01:14:41,040 --> 01:14:46,640
+to the very beginning of this course a
+
+1770
+01:14:43,440 --> 01:14:49,040
+month and a half ago. We talked also
+
+1771
+01:14:46,640 --> 01:14:50,540
+about exactly this slide, and I just put
+
+1772
+01:14:49,040 --> 01:14:53,340
+it here again.
+
+1773
+01:14:50,540 --> 01:14:56,340
+And as you know, because of Shor's
+
+1774
+01:14:53,340 --> 01:14:59,140
+algorithm, we could crack today's or
+
+1775
+01:14:56,340 --> 01:15:02,440
+most of today's encryption methods
+
+1776
+01:14:59,140 --> 01:15:05,740
+much faster using quantum computers once
+
+1777
+01:15:02,440 --> 01:15:07,340
+they have more qubits and run reliably.
+
+1778
+01:15:05,740 --> 01:15:10,540
+So what we need to do is we need to be
+
+1779
+01:15:07,340 --> 01:15:13,640
+thinking about new encryption methods.
+
+1780
+01:15:10,540 --> 01:15:18,840
+And this is something that
+
+1781
+01:15:13,640 --> 01:15:20,840
+was an active or very active topic
+
+1782
+01:15:18,840 --> 01:15:22,240
+in the last few years. And two years
+
+1783
+01:15:20,840 --> 01:15:24,440
+ago,
+
+1784
+01:15:22,240 --> 01:15:26,640
+a number of post-quantum encryption
+
+1785
+01:15:24,440 --> 01:15:28,740
+standards are available, so not just
+
+1786
+01:15:26,640 --> 01:15:31,240
+algorithms, but they have undergone a
+
+1787
+01:15:28,740 --> 01:15:32,940
+standardization process
+
+1788
+01:15:31,240 --> 01:15:35,242
+with NIST, which is the National
+
+1789
+01:15:32,940 --> 01:15:36,942
+Institute of Standards and Technologies
+
+1790
+01:15:35,242 --> 01:15:38,942
+in the US,
+
+1791
+01:15:36,942 --> 01:15:41,042
+and they had released uh three
+
+1792
+01:15:38,942 --> 01:15:42,342
+post-quantum encryption standards at
+
+1793
+01:15:41,042 --> 01:15:45,042
+that time,
+
+1794
+01:15:42,342 --> 01:15:46,642
+and uh they are believed to be quantum
+
+1795
+01:15:45,042 --> 01:15:49,542
+safe.
+
+1796
+01:15:46,642 --> 01:15:51,542
+Numerous experts have reviewed them,
+
+1797
+01:15:49,542 --> 01:15:53,942
+and it appears that the kind of
+
+1798
+01:15:51,542 --> 01:15:56,642
+computations that these post-quantum
+
+1799
+01:15:53,942 --> 01:15:58,942
+encryption methods need
+
+1800
+01:15:56,642 --> 01:16:01,142
+are some are methods that we could not
+
+1801
+01:15:58,942 --> 01:16:03,042
+substantially speed up with a quantum
+
+1802
+01:16:01,142 --> 01:16:05,942
+computer.
+
+1803
+01:16:03,042 --> 01:16:08,842
+Now, how do these how do these three
+
+1804
+01:16:05,942 --> 01:16:11,342
+algorithms work? You could also pick one
+
+1805
+01:16:08,842 --> 01:16:13,542
+of them for your seminar presentation.
+
+1806
+01:16:11,342 --> 01:16:15,442
+You can look up the standards that are
+
+1807
+01:16:13,542 --> 01:16:18,642
+available now
+
+1808
+01:16:15,442 --> 01:16:21,042
+and uh present us how these algorithms
+
+1809
+01:16:18,642 --> 01:16:23,942
+work. This is a very popular topic every
+
+1810
+01:16:21,042 --> 01:16:25,842
+year among the cybersecurity students
+
+1811
+01:16:23,942 --> 01:16:26,842
+who take this course.
+
+1812
+01:16:25,842 --> 01:16:31,142
+Um
+
+1813
+01:16:26,842 --> 01:16:33,842
+and we need to migrate now step by step
+
+1814
+01:16:31,142 --> 01:16:36,742
+to safer encryption methods
+
+1815
+01:16:33,842 --> 01:16:39,142
+because we don't know when larger
+
+1816
+01:16:36,742 --> 01:16:41,442
+quantum computers become available.
+
+1817
+01:16:39,142 --> 01:16:43,742
+Could be in 10 years, could be in 5
+
+1818
+01:16:41,442 --> 01:16:45,342
+years, could be in 20 years.
+
+1819
+01:16:43,742 --> 01:16:47,842
+We don't know.
+
+1820
+01:16:45,342 --> 01:16:50,642
+But what we do know is we need to make
+
+1821
+01:16:47,842 --> 01:16:52,142
+preparations for that quantum future
+
+1822
+01:16:50,642 --> 01:16:55,242
+already now
+
+1823
+01:16:52,142 --> 01:16:58,342
+cuz we it takes time to migrate computer
+
+1824
+01:16:55,242 --> 01:16:59,942
+systems and their encryption methods.
+
+1825
+01:16:58,342 --> 01:17:03,042
+And
+
+1826
+01:16:59,942 --> 01:17:05,042
+even if migration still takes a bit, and
+
+1827
+01:17:03,042 --> 01:17:08,242
+even if quantum computers were at a
+
+1828
+01:17:05,042 --> 01:17:10,242
+larger scale, say 20 years away,
+
+1829
+01:17:08,242 --> 01:17:13,342
+something that is the reality now that
+
+1830
+01:17:10,242 --> 01:17:15,942
+is done is called harvest now, decrypt
+
+1831
+01:17:13,342 --> 01:17:19,142
+later. So intelligence, but also
+
+1832
+01:17:15,942 --> 01:17:21,942
+possibly bad actors, they collect
+
+1833
+01:17:19,142 --> 01:17:24,842
+encrypted data, even though they cannot
+
+1834
+01:17:21,942 --> 01:17:26,542
+decrypt it at the moment.
+
+1835
+01:17:24,842 --> 01:17:29,442
+They can do this when larger quantum
+
+1836
+01:17:26,542 --> 01:17:32,642
+computers are available, maybe only in
+
+1837
+01:17:29,442 --> 01:17:35,442
+15 years, but they have time, and they
+
+1838
+01:17:32,642 --> 01:17:38,343
+just keep storing that encrypted data.
+
+1839
+01:17:35,442 --> 01:17:40,343
+So they harvest now and they hope to
+
+1840
+01:17:38,343 --> 01:17:42,343
+decrypt it later.
+
+1841
+01:17:40,343 --> 01:17:44,943
+And as soon as we migrate to new
+
+1842
+01:17:42,343 --> 01:17:46,443
+encryption standards, the less this will
+
+1843
+01:17:44,943 --> 01:17:48,943
+happen.
+
+1844
+01:17:46,443 --> 01:17:48,943
+And
+
+1845
+01:17:49,843 --> 01:17:53,443
+also,
+
+1846
+01:17:51,243 --> 01:17:58,543
+now here's an article in German that I
+
+1847
+01:17:53,443 --> 01:17:58,543
+wrote in Germany's leading newspaper
+
+1848
+01:17:58,943 --> 01:18:04,443
+The article is available as a PDF in our
+
+1849
+01:18:02,243 --> 01:18:07,643
+Nextcloud directory.
+
+1850
+01:18:04,443 --> 01:18:08,743
+Um even though um
+
+1851
+01:18:07,643 --> 01:18:10,943
+the day [clears throat]
+
+1852
+01:18:08,743 --> 01:18:13,343
+when quantum computers become more
+
+1853
+01:18:10,943 --> 01:18:15,043
+powerful is
+
+1854
+01:18:13,343 --> 01:18:17,243
+a bit away,
+
+1855
+01:18:15,043 --> 01:18:20,043
+if you build a new computer system
+
+1856
+01:18:17,243 --> 01:18:24,143
+today, say an embedded system that you
+
+1857
+01:18:20,043 --> 01:18:26,543
+can't easily just update all the time,
+
+1858
+01:18:24,143 --> 01:18:30,343
+and you build it and deploy it now, it
+
+1859
+01:18:26,543 --> 01:18:32,543
+may be running for 30 or 40 years.
+
+1860
+01:18:30,343 --> 01:18:34,343
+And quite likely in 30 years we have
+
+1861
+01:18:32,543 --> 01:18:38,843
+much better quantum computers than
+
+1862
+01:18:34,343 --> 01:18:40,343
+today, maybe already in 10 or 20 years.
+
+1863
+01:18:38,843 --> 01:18:42,743
+But we need to be thinking about the
+
+1864
+01:18:40,343 --> 01:18:45,243
+whole product life cycle, and we also
+
+1865
+01:18:42,743 --> 01:18:47,543
+need to be thinking about liability.
+
+1866
+01:18:45,243 --> 01:18:49,743
+So the best thing we can do is for new
+
+1867
+01:18:47,543 --> 01:18:52,143
+computer systems that we build now, that
+
+1868
+01:18:49,743 --> 01:18:54,043
+we already use new encryption methods
+
+1869
+01:18:52,143 --> 01:18:56,143
+that are post-quantum.
+
+1870
+01:18:54,043 --> 01:18:57,743
+Because maybe these systems are more
+
+1871
+01:18:56,143 --> 01:19:00,243
+difficult to update once they are
+
+1872
+01:18:57,743 --> 01:19:01,943
+deployed, and we have to update them
+
+1873
+01:19:00,243 --> 01:19:04,643
+with the new encryption methods if we
+
+1874
+01:19:01,943 --> 01:19:06,343
+don't put them in from the beginning.
+
+1875
+01:19:04,643 --> 01:19:08,743
+So that's something you need to be
+
+1876
+01:19:06,343 --> 01:19:11,643
+thinking about, about new systems, make
+
+1877
+01:19:08,743 --> 01:19:13,843
+them quantum safe already. The standards
+
+1878
+01:19:11,643 --> 01:19:16,043
+are available, vendors have started to
+
+1879
+01:19:13,843 --> 01:19:18,243
+implement these algorithms.
+
+1880
+01:19:16,043 --> 01:19:21,143
+So step by step we can make that
+
+1881
+01:19:18,243 --> 01:19:25,543
+transition, and some vendors have, for
+
+1882
+01:19:21,143 --> 01:19:27,043
+example, already done that migration. Um
+
+1883
+01:19:25,543 --> 01:19:29,543
+for example,
+
+1884
+01:19:27,043 --> 01:19:32,943
+it was reported a few already two years
+
+1885
+01:19:29,543 --> 01:19:35,743
+ago that Apple migrated their iMessage
+
+1886
+01:19:32,943 --> 01:19:38,644
+to a quantum or post-quantum encryption
+
+1887
+01:19:35,743 --> 01:19:41,244
+method. So if you use iMessage that's
+
+1888
+01:19:38,644 --> 01:19:43,445
+already post quantum, so that
+
+1889
+01:19:41,244 --> 01:19:45,644
+transformation can be done and it is
+
+1890
+01:19:43,445 --> 01:19:47,945
+being done. It's nothing
+
+1891
+01:19:45,644 --> 01:19:50,545
+that is only available in the future.
+
+1892
+01:19:47,945 --> 01:19:53,445
+It's available now and I've argued for
+
+1893
+01:19:50,545 --> 01:19:56,344
+that in my article in Frankfurter
+
+1894
+01:19:53,445 --> 01:19:57,744
+Allgemeine Zeitung earlier this year, so
+
+1895
+01:19:56,344 --> 01:20:00,045
+in February.
+
+1896
+01:19:57,744 --> 01:20:03,045
+And the PDF is in Nextcloud. You can
+
+1897
+01:20:00,045 --> 01:20:05,945
+download it, either read it in German or
+
+1898
+01:20:03,045 --> 01:20:07,844
+use machine translation to translate the
+
+1899
+01:20:05,945 --> 01:20:10,045
+article.
+
+1900
+01:20:07,844 --> 01:20:13,744
+There are also numerous quantum
+
+1901
+01:20:10,045 --> 01:20:18,045
+information theoretical problems
+
+1902
+01:20:13,744 --> 01:20:20,144
+and it's also a field that has enormous
+
+1903
+01:20:18,045 --> 01:20:21,945
+long-term potential
+
+1904
+01:20:20,144 --> 01:20:25,445
+but
+
+1905
+01:20:21,945 --> 01:20:28,144
+many practical applications
+
+1906
+01:20:25,445 --> 01:20:29,744
+so far are largely in the research
+
+1907
+01:20:28,144 --> 01:20:33,644
+community,
+
+1908
+01:20:29,744 --> 01:20:35,844
+less in in practical applications. For
+
+1909
+01:20:33,644 --> 01:20:38,445
+example, there's a whole research field
+
+1910
+01:20:35,844 --> 01:20:41,445
+on so-called quantum sensors that
+
+1911
+01:20:38,445 --> 01:20:43,844
+promise extremely precise measurements
+
+1912
+01:20:41,445 --> 01:20:45,945
+for applications such as navigation and
+
+1913
+01:20:43,844 --> 01:20:47,744
+detection.
+
+1914
+01:20:45,945 --> 01:20:50,344
+Also
+
+1915
+01:20:47,744 --> 01:20:52,644
+other things like
+
+1916
+01:20:50,344 --> 01:20:55,445
+transmitting data using quantum
+
+1917
+01:20:52,644 --> 01:20:57,844
+mechanical principles and so forth.
+
+1918
+01:20:55,445 --> 01:21:00,744
+Maybe some of you are interested to pick
+
+1919
+01:20:57,844 --> 01:21:02,644
+information theory as well for your
+
+1920
+01:21:00,744 --> 01:21:04,945
+quantum information theory for your
+
+1921
+01:21:02,644 --> 01:21:08,045
+seminar presentations.
+
+1922
+01:21:04,945 --> 01:21:10,144
+And then obviously there's one big field
+
+1923
+01:21:08,045 --> 01:21:12,744
+that has become more important in recent
+
+1924
+01:21:10,144 --> 01:21:15,244
+years and that's military
+
+1925
+01:21:12,744 --> 01:21:18,045
+because we all want to live safe and
+
+1926
+01:21:15,244 --> 01:21:20,445
+have a prosperous future, so we need
+
+1927
+01:21:18,045 --> 01:21:23,144
+also to have a strong military to keep
+
+1928
+01:21:20,445 --> 01:21:25,945
+us safe. And for the last four years
+
+1929
+01:21:23,144 --> 01:21:28,244
+we've been seeing that that topic was
+
+1930
+01:21:25,945 --> 01:21:31,344
+underestimated in the past. And the
+
+1931
+01:21:28,244 --> 01:21:33,945
+military is interested in
+
+1932
+01:21:31,344 --> 01:21:35,945
+quantum computing but also quantum
+
+1933
+01:21:33,945 --> 01:21:38,644
+communication.
+
+1934
+01:21:35,945 --> 01:21:40,045
+And also a while back, I think this was
+
+1935
+01:21:38,644 --> 01:21:43,546
+earlier
+
+1936
+01:21:40,045 --> 01:21:46,046
+this year, um I wrote an article
+
+1937
+01:21:43,546 --> 01:21:47,646
+in a German defense magazine that's
+
+1938
+01:21:46,046 --> 01:21:50,146
+called
+
+1939
+01:21:47,646 --> 01:21:51,946
+military technology
+
+1940
+01:21:50,146 --> 01:21:54,646
+which is Germany's leading defense
+
+1941
+01:21:51,946 --> 01:21:56,345
+magazine and I wrote an article in there
+
+1942
+01:21:54,646 --> 01:21:58,745
+about
+
+1943
+01:21:56,345 --> 01:22:01,345
+potentials of quantum computing but
+
+1944
+01:21:58,745 --> 01:22:03,646
+other quantum technologies again
+
+1945
+01:22:01,345 --> 01:22:06,446
+specifically for military.
+
+1946
+01:22:03,646 --> 01:22:09,245
+Feel free to read that article it should
+
+1947
+01:22:06,446 --> 01:22:12,345
+also be in
+
+1948
+01:22:09,245 --> 01:22:14,646
+the next cloud yes it's in the next
+
+1949
+01:22:12,345 --> 01:22:15,646
+cloud I've checked it feel free to read
+
+1950
+01:22:14,646 --> 01:22:17,845
+this
+
+1951
+01:22:15,646 --> 01:22:20,646
+and there's one topic that has
+
+1952
+01:22:17,845 --> 01:22:23,446
+particular popped up in the last few
+
+1953
+01:22:20,646 --> 01:22:26,245
+years every now and then that would be a
+
+1954
+01:22:23,446 --> 01:22:28,946
+so-called quantum radar.
+
+1955
+01:22:26,245 --> 01:22:33,046
+So classical radars have been used for
+
+1956
+01:22:28,946 --> 01:22:35,646
+many decades and then over time stealth
+
+1957
+01:22:33,046 --> 01:22:38,946
+airplanes have appeared that only have a
+
+1958
+01:22:35,646 --> 01:22:40,745
+very very small signature in radar
+
+1959
+01:22:38,946 --> 01:22:43,745
+and you wouldn't really be able to
+
+1960
+01:22:40,745 --> 01:22:45,745
+distinguish a bird from a fighter jet in
+
+1961
+01:22:43,745 --> 01:22:49,245
+a radar for example
+
+1962
+01:22:45,745 --> 01:22:52,446
+and that's why the topic of quantum
+
+1963
+01:22:49,245 --> 01:22:55,146
+radar has come up over the years
+
+1964
+01:22:52,446 --> 01:22:57,946
+and it's largely something that has been
+
+1965
+01:22:55,146 --> 01:23:00,546
+proposed to use quantum technologies for
+
+1966
+01:22:57,946 --> 01:23:03,046
+radar.
+
+1967
+01:23:00,546 --> 01:23:06,845
+What I feel from the reporting in the
+
+1968
+01:23:03,046 --> 01:23:09,345
+news is it's a bit unclear if all of
+
+1969
+01:23:06,845 --> 01:23:10,946
+this quantum radar stuff is only
+
+1970
+01:23:09,345 --> 01:23:12,745
+theoretical
+
+1971
+01:23:10,946 --> 01:23:15,745
+or if they have been some practical
+
+1972
+01:23:12,745 --> 01:23:17,845
+advances. Either there are not many
+
+1973
+01:23:15,745 --> 01:23:19,745
+practical advances or people don't want
+
+1974
+01:23:17,845 --> 01:23:21,146
+to be talking about it
+
+1975
+01:23:19,745 --> 01:23:23,046
+and
+
+1976
+01:23:21,146 --> 01:23:24,946
+at least that's my impression from the
+
+1977
+01:23:23,046 --> 01:23:28,546
+public
+
+1978
+01:23:24,946 --> 01:23:30,946
+perception and the quantum radar from
+
+1979
+01:23:28,546 --> 01:23:34,446
+the theory sounds super interesting
+
+1980
+01:23:30,946 --> 01:23:36,845
+because you would be able to even detect
+
+1981
+01:23:34,446 --> 01:23:39,745
+some stealth fighter jets and there
+
+1982
+01:23:36,845 --> 01:23:42,845
+would be ultimately no way to escape
+
+1983
+01:23:39,745 --> 01:23:45,147
+because the quantum radar would
+
+1984
+01:23:42,845 --> 01:23:47,147
+recognize or
+
+1985
+01:23:45,147 --> 01:23:49,947
+these stealth jets
+
+1986
+01:23:47,147 --> 01:23:52,747
+and also future generations, but it's
+
+1987
+01:23:49,947 --> 01:23:53,747
+unclear if this is purely theoretical or
+
+1988
+01:23:52,747 --> 01:23:55,647
+if it's
+
+1989
+01:23:53,747 --> 01:23:58,847
+doable.
+
+1990
+01:23:55,647 --> 01:24:01,047
+Last term or one year ago when I taught
+
+1991
+01:23:58,847 --> 01:24:05,947
+this course, there was a very smart
+
+1992
+01:24:01,047 --> 01:24:09,047
+student who had worked in the
+
+1993
+01:24:05,947 --> 01:24:11,647
+in the Egyptian military as a radar
+
+1994
+01:24:09,047 --> 01:24:13,847
+engineer for many years and then he quit
+
+1995
+01:24:11,647 --> 01:24:15,247
+and came to Deggendorf for doing a
+
+1996
+01:24:13,847 --> 01:24:17,947
+masters
+
+1997
+01:24:15,247 --> 01:24:21,847
+and he had a lot of radar experience and
+
+1998
+01:24:17,947 --> 01:24:25,347
+spoke in our quantum computing course so
+
+1999
+01:24:21,847 --> 01:24:28,247
+a year ago about quantum radars
+
+2000
+01:24:25,347 --> 01:24:30,947
+and that was quite interesting and since
+
+2001
+01:24:28,247 --> 01:24:33,347
+then I've been doing my own observations
+
+2002
+01:24:30,947 --> 01:24:36,747
+about quantum radars
+
+2003
+01:24:33,347 --> 01:24:39,147
+and talk to military. Something I often
+
+2004
+01:24:36,747 --> 01:24:41,147
+read is that the Chinese military has
+
+2005
+01:24:39,147 --> 01:24:43,047
+claimed they have made progress with
+
+2006
+01:24:41,147 --> 01:24:45,247
+quantum radars,
+
+2007
+01:24:43,047 --> 01:24:48,347
+but there's little practical evidence to
+
+2008
+01:24:45,247 --> 01:24:52,347
+back this up. Maybe it's all made up.
+
+2009
+01:24:48,347 --> 01:24:55,847
+Maybe they have made progress
+
+2010
+01:24:52,347 --> 01:24:58,047
+and don't talk much about it.
+
+2011
+01:24:55,847 --> 01:25:02,247
+Both could be true,
+
+2012
+01:24:58,047 --> 01:25:04,547
+but if quantum radars are feasible
+
+2013
+01:25:02,247 --> 01:25:07,447
+and if they can be built in the coming
+
+2014
+01:25:04,547 --> 01:25:09,147
+years and decades decades,
+
+2015
+01:25:07,447 --> 01:25:11,447
+we need to totally rethink our
+
+2016
+01:25:09,147 --> 01:25:14,447
+procurement if it makes sense for the
+
+2017
+01:25:11,447 --> 01:25:17,147
+German military to buy all these F-35
+
+2018
+01:25:14,447 --> 01:25:18,747
+fighter jets from the US
+
+2019
+01:25:17,147 --> 01:25:20,747
+because they would be
+
+2020
+01:25:18,747 --> 01:25:21,947
+not very helpful anymore once we have
+
+2021
+01:25:20,747 --> 01:25:24,247
+quantum
+
+2022
+01:25:21,947 --> 01:25:26,447
+radar available. It doesn't mean that
+
+2023
+01:25:24,247 --> 01:25:28,547
+they would be completely useless. They
+
+2024
+01:25:26,447 --> 01:25:30,547
+could still provide some stealth, but
+
+2025
+01:25:28,547 --> 01:25:32,847
+probably far less
+
+2026
+01:25:30,547 --> 01:25:36,647
+than is anticipated.
+
+2027
+01:25:32,847 --> 01:25:41,047
+And I've discussed that topic at various
+
+2028
+01:25:36,647 --> 01:25:44,347
+occasions with German military.
+
+2029
+01:25:41,047 --> 01:25:45,747
+My impression was that
+
+2030
+01:25:44,347 --> 01:25:48,049
+they were
+
+2031
+01:25:45,747 --> 01:25:50,349
+the whole topic of quantum radar was
+
+2032
+01:25:48,049 --> 01:25:52,649
+relatively new to them
+
+2033
+01:25:50,349 --> 01:25:56,149
+and that I had somehow contributed a new
+
+2034
+01:25:52,649 --> 01:25:58,448
+topic to the discussions, but I can't
+
+2035
+01:25:56,149 --> 01:26:00,049
+provide too much detail about this here
+
+2036
+01:25:58,448 --> 01:26:01,849
+today.
+
+2037
+01:26:00,049 --> 01:26:06,149
+All I have just said about quantum
+
+2038
+01:26:01,849 --> 01:26:08,749
+radars is also summarized on this slide.
+
+2039
+01:26:06,149 --> 01:26:11,149
+The interesting thing is politicians are
+
+2040
+01:26:08,749 --> 01:26:14,749
+becoming
+
+2041
+01:26:11,149 --> 01:26:17,349
+more and more interested in quantum
+
+2042
+01:26:14,749 --> 01:26:19,448
+and I, as you saw, I do plenty of
+
+2043
+01:26:17,349 --> 01:26:22,649
+political advisory and there's a very
+
+2044
+01:26:19,448 --> 01:26:25,249
+interesting organization in Geneva that
+
+2045
+01:26:22,649 --> 01:26:28,549
+has that brings politicians together.
+
+2046
+01:26:25,249 --> 01:26:31,749
+It's the Inter-Parliamentary Union.
+
+2047
+01:26:28,549 --> 01:26:34,849
+The organization, as you can see, is
+
+2048
+01:26:31,749 --> 01:26:37,049
+much older than the UN and the UN mainly
+
+2049
+01:26:34,849 --> 01:26:38,948
+brings together the executive branches
+
+2050
+01:26:37,049 --> 01:26:41,849
+of governments
+
+2051
+01:26:38,948 --> 01:26:43,549
+while the Inter-Parliamentary Union
+
+2052
+01:26:41,849 --> 01:26:46,549
+brings together
+
+2053
+01:26:43,549 --> 01:26:48,749
+parliaments and almost all parliaments
+
+2054
+01:26:46,549 --> 01:26:49,948
+are members of the Inter-Parliamentary
+
+2055
+01:26:48,749 --> 01:26:51,849
+Union
+
+2056
+01:26:49,948 --> 01:26:53,649
+and they regularly bring people
+
+2057
+01:26:51,849 --> 01:26:55,149
+together.
+
+2058
+01:26:53,649 --> 01:26:58,649
+They also have
+
+2059
+01:26:55,149 --> 01:27:01,349
+science and technology working group and
+
+2060
+01:26:58,649 --> 01:27:03,349
+they've been interested very much in AI
+
+2061
+01:27:01,349 --> 01:27:05,549
+and then also quantum in the last two
+
+2062
+01:27:03,349 --> 01:27:08,549
+years and I have advised them on
+
+2063
+01:27:05,549 --> 01:27:11,249
+numerous occasions.
+
+2064
+01:27:08,549 --> 01:27:14,349
+So just a while back they had a big
+
+2065
+01:27:11,249 --> 01:27:16,448
+bigger meeting, so in May
+
+2066
+01:27:14,349 --> 01:27:20,448
+and
+
+2067
+01:27:16,448 --> 01:27:21,948
+I gave some insights on AI and quantum
+
+2068
+01:27:20,448 --> 01:27:23,549
+computing
+
+2069
+01:27:21,948 --> 01:27:25,149
+and it's interesting as you can see you
+
+2070
+01:27:23,549 --> 01:27:27,149
+have all sorts of people in these
+
+2071
+01:27:25,149 --> 01:27:30,849
+meetings, a member of parliament from
+
+2072
+01:27:27,149 --> 01:27:33,149
+Jordan, a minister from Fiji. So this is
+
+2073
+01:27:30,849 --> 01:27:35,948
+super international, bringing together
+
+2074
+01:27:33,149 --> 01:27:38,349
+policy makers from all over the globe
+
+2075
+01:27:35,948 --> 01:27:41,049
+and I'm just very happy to regularly
+
+2076
+01:27:38,349 --> 01:27:42,948
+work with them and advise them on
+
+2077
+01:27:41,049 --> 01:27:45,249
+technologies because this will help the
+
+2078
+01:27:42,948 --> 01:27:47,349
+politicians to ultimately
+
+2079
+01:27:45,249 --> 01:27:49,349
+better understand these topics, be less
+
+2080
+01:27:47,349 --> 01:27:51,150
+driven by fears
+
+2081
+01:27:49,349 --> 01:27:53,950
+and end of the world scenarios, but
+
+2082
+01:27:51,150 --> 01:27:55,650
+rather see the positive impact of these
+
+2083
+01:27:53,950 --> 01:27:58,850
+technologies.
+
+2084
+01:27:55,650 --> 01:28:01,650
+And that's something I keep doing.
+
+2085
+01:27:58,850 --> 01:28:05,350
+Now, last year we had a very famous
+
+2086
+01:28:01,650 --> 01:28:09,150
+guest speaker in this course,
+
+2087
+01:28:05,350 --> 01:28:09,150
+but he was only available last year.
+
+2088
+01:28:10,650 --> 01:28:15,050
+All of you have heard about CERN or the
+
+2089
+01:28:13,050 --> 01:28:19,250
+European Organization for Nuclear
+
+2090
+01:28:15,050 --> 01:28:23,150
+Research based in Geneva, Switzerland.
+
+2091
+01:28:19,250 --> 01:28:25,750
+And I worked there in the past on AI. I
+
+2092
+01:28:23,150 --> 01:28:28,450
+spent three years of my career there.
+
+2093
+01:28:25,750 --> 01:28:31,750
+And last year we had a very famous guest
+
+2094
+01:28:28,450 --> 01:28:34,350
+speaker in my course, Rolf Heuer, who
+
+2095
+01:28:31,750 --> 01:28:36,350
+was the director general, so the boss of
+
+2096
+01:28:34,350 --> 01:28:39,050
+CERN in the past.
+
+2097
+01:28:36,350 --> 01:28:41,750
+He's been retired now officially, but
+
+2098
+01:28:39,050 --> 01:28:44,350
+still keeps working hard every day.
+
+2099
+01:28:41,750 --> 01:28:46,650
+And he gave a guest lecture last year in
+
+2100
+01:28:44,350 --> 01:28:48,650
+the quantum computing course. Not too
+
+2101
+01:28:46,650 --> 01:28:51,150
+much about computing, but about some of
+
+2102
+01:28:48,650 --> 01:28:52,850
+the fundamental work that CERN does in
+
+2103
+01:28:51,150 --> 01:28:54,550
+particle physics.
+
+2104
+01:28:52,850 --> 01:28:58,750
+In case you're curious about the guest
+
+2105
+01:28:54,550 --> 01:29:02,050
+lecture, just follow the URL here.
+
+2106
+01:28:58,750 --> 01:29:04,650
+And I'm just super happy we could we
+
+2107
+01:29:02,050 --> 01:29:07,050
+could have Rolf as a guest lecturer last
+
+2108
+01:29:04,650 --> 01:29:10,650
+year in this course.
+
+2109
+01:29:07,050 --> 01:29:12,650
+Yeah, more applications are something
+
+2110
+01:29:10,650 --> 01:29:14,750
+you could cover in your seminar
+
+2111
+01:29:12,650 --> 01:29:17,450
+presentations or even not just to a
+
+2112
+01:29:14,750 --> 01:29:19,250
+seminar presentation, but a more
+
+2113
+01:29:17,450 --> 01:29:21,750
+project-based
+
+2114
+01:29:19,250 --> 01:29:23,550
+presentation.
+
+2115
+01:29:21,750 --> 01:29:26,550
+You know the agenda for the coming
+
+2116
+01:29:23,550 --> 01:29:30,150
+weeks, so you know next week we have a
+
+2117
+01:29:26,550 --> 01:29:32,550
+guest lecture by Rain Q and then we have
+
+2118
+01:29:30,150 --> 01:29:34,950
+guest lectures in three weeks. And
+
+2119
+01:29:32,550 --> 01:29:36,750
+as of now you can start thinking about
+
+2120
+01:29:34,950 --> 01:29:38,150
+your seminar presentation because we
+
+2121
+01:29:36,750 --> 01:29:40,050
+have finished
+
+2122
+01:29:38,150 --> 01:29:42,150
+the lecture part of this course. So
+
+2123
+01:29:40,050 --> 01:29:44,450
+today we also
+
+2124
+01:29:42,150 --> 01:29:46,550
+can finish after an hour and a half. We
+
+2125
+01:29:44,450 --> 01:29:49,050
+don't need three hours.
+
+2126
+01:29:46,550 --> 01:29:51,150
+And you should start looking for group
+
+2127
+01:29:49,050 --> 01:29:53,251
+members because the presentations are
+
+2128
+01:29:51,150 --> 01:29:55,451
+groups of two to three students, you can
+
+2129
+01:29:53,251 --> 01:29:57,351
+start thinking about the topic.
+
+2130
+01:29:55,451 --> 01:29:58,451
+The submission portal will open next
+
+2131
+01:29:57,351 --> 01:30:00,751
+week,
+
+2132
+01:29:58,451 --> 01:30:03,651
+but you don't need to make a decision
+
+2133
+01:30:00,751 --> 01:30:05,552
+today yet because you can you can also
+
+2134
+01:30:03,651 --> 01:30:07,251
+wait for the guest lectures, especially
+
+2135
+01:30:05,552 --> 01:30:09,052
+the guest lecture next week could be
+
+2136
+01:30:07,251 --> 01:30:10,851
+interesting for more
+
+2137
+01:30:09,052 --> 01:30:14,451
+of a project
+
+2138
+01:30:10,851 --> 01:30:17,351
+based approach to your presentation.
+
+2139
+01:30:14,451 --> 01:30:20,552
+And if you have any questions about the
+
+2140
+01:30:17,351 --> 01:30:24,552
+course or what next, maybe just raise
+
+2141
+01:30:20,552 --> 01:30:24,552
+your hand now or turn on your mic.
+
+2142
+01:30:27,552 --> 01:30:31,552
+I'll just see if anyone
+
+2143
+01:30:29,651 --> 01:30:33,451
+has a question
+
+2144
+01:30:31,552 --> 01:30:35,251
+but we've talked plenty
+
+2145
+01:30:33,451 --> 01:30:36,851
+of time about the organization of the
+
+2146
+01:30:35,251 --> 01:30:39,351
+course
+
+2147
+01:30:36,851 --> 01:30:42,751
+and you know what the agenda is for the
+
+2148
+01:30:39,351 --> 01:30:45,151
+coming weeks and I said
+
+2149
+01:30:42,751 --> 01:30:47,151
+the course would be about some six weeks
+
+2150
+01:30:45,151 --> 01:30:49,151
+of lectures which we have finished now
+
+2151
+01:30:47,151 --> 01:30:50,651
+approximately since we started in early
+
+2152
+01:30:49,151 --> 01:30:52,351
+October
+
+2153
+01:30:50,651 --> 01:30:54,351
+and we have two sessions of guest
+
+2154
+01:30:52,351 --> 01:30:57,951
+lectures so next week and then in three
+
+2155
+01:30:54,351 --> 01:31:00,851
+weeks plus you have time
+
+2156
+01:30:57,951 --> 01:31:02,851
+in the next few weeks to do these
+
+2157
+01:31:00,851 --> 01:31:04,052
+coursework problems here in case you
+
+2158
+01:31:02,851 --> 01:31:06,951
+wish
+
+2159
+01:31:04,052 --> 01:31:09,351
+so you can see how to program a quantum
+
+2160
+01:31:06,951 --> 01:31:11,851
+computer but why these low-level
+
+2161
+01:31:09,351 --> 01:31:14,251
+operations will ultimately
+
+2162
+01:31:11,851 --> 01:31:17,751
+be tricky to put together for a big
+
+2163
+01:31:14,251 --> 01:31:20,052
+algorithm and that's why next week
+
+2164
+01:31:17,751 --> 01:31:22,451
+we'll have a guest [snorts] lecture on
+
+2165
+01:31:20,052 --> 01:31:24,552
+more abstraction. One student said he
+
+2166
+01:31:22,451 --> 01:31:26,251
+has a question so please ask your
+
+2167
+01:31:24,552 --> 01:31:30,552
+question. Do you want to turn on your
+
+2168
+01:31:26,251 --> 01:31:32,151
+mic or write it here in the chat?
+
+2169
+01:31:30,552 --> 01:31:33,751
+>> Um professor, can you hear me?
+
+2170
+01:31:32,151 --> 01:31:35,451
+>> Yes, go ahead.
+
+2171
+01:31:33,751 --> 01:31:38,251
+>> I just had a quick question regarding
+
+2172
+01:31:35,451 --> 01:31:40,351
+perhaps implementations of quantum
+
+2173
+01:31:38,251 --> 01:31:42,351
+computing with medicine. Are there any
+
+2174
+01:31:40,351 --> 01:31:44,651
+usage of that? Have you heard of that by
+
+2175
+01:31:42,351 --> 01:31:47,451
+any chance?
+
+2176
+01:31:44,651 --> 01:31:50,151
+>> There are some proposals about quantum
+
+2177
+01:31:47,451 --> 01:31:52,951
+hardware for detecting disease but
+
+2178
+01:31:50,151 --> 01:31:55,153
+possibly also quantum machine learning
+
+2179
+01:31:52,951 --> 01:31:57,752
+algorithms for that.
+
+2180
+01:31:55,153 --> 01:32:00,153
+Um, I don't have that here in the
+
+2181
+01:31:57,752 --> 01:32:02,052
+slides, but if you're curious to
+
+2182
+01:32:00,153 --> 01:32:04,653
+investigate that more, maybe that could
+
+2183
+01:32:02,052 --> 01:32:06,252
+be your seminar presentation topic. That
+
+2184
+01:32:04,653 --> 01:32:06,952
+would be fine, too.
+
+2185
+01:32:06,252 --> 01:32:08,852
+>> Mhm.
+
+2186
+01:32:06,952 --> 01:32:11,552
+>> But you would need to do a bit of a
+
+2187
+01:32:08,852 --> 01:32:12,752
+background search. I'm also unable to
+
+2188
+01:32:11,552 --> 01:32:15,452
+name uh
+
+2189
+01:32:12,752 --> 01:32:17,252
+specific papers or applications at short
+
+2190
+01:32:15,452 --> 01:32:20,252
+notice.
+
+2191
+01:32:17,252 --> 01:32:20,252
+>> Okay, thank you very much.
+
+2192
+01:32:20,653 --> 01:32:25,653
+>> All right. So uh with there not being
+
+2193
+01:32:23,552 --> 01:32:27,653
+any further questions, uh
+
+2194
+01:32:25,653 --> 01:32:29,752
+we're finishing earlier today and I'll
+
+2195
+01:32:27,653 --> 01:32:33,252
+see you next week at the guest lecture.
+
+2196
+01:32:29,752 --> 01:32:35,252
+Remember everyone to show up because uh
+
+2197
+01:32:33,252 --> 01:32:36,852
+we want to have you in the live stream
+
+2198
+01:32:35,252 --> 01:32:38,752
+with the visitors
+
+2199
+01:32:36,852 --> 01:32:40,452
+and they'll provide some really cool
+
+2200
+01:32:38,752 --> 01:32:42,752
+high end stuff
+
+2201
+01:32:40,452 --> 01:32:45,352
+that you will not see somewhere else,
+
+2202
+01:32:42,752 --> 01:32:46,852
+which is this new abstraction layer.
+
+2203
+01:32:45,352 --> 01:32:48,752
+And I look forward to seeing you next
+
+2204
+01:32:46,852 --> 01:32:51,252
+week. Take care and bye-bye.
+
+2205
+01:32:48,752 --> 01:32:51,252
+>> Thank you. "!

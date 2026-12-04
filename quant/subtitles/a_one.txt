@@ -1,0 +1,9031 @@
+1
+00:00:01,439 --> 00:00:06,560
+Hi. Uh good afternoon and welcome
+
+2
+00:00:04,160 --> 00:00:09,360
+everyone uh to the quantum computing
+
+3
+00:00:06,560 --> 00:00:12,160
+course this term. So I'm Patrick. I'm
+
+4
+00:00:09,360 --> 00:00:14,400
+teaching this course and um some of you
+
+5
+00:00:12,160 --> 00:00:18,080
+have met me before in other courses.
+
+6
+00:00:14,400 --> 00:00:22,160
+Some of you are new. Um so now you have
+
+7
+00:00:18,080 --> 00:00:26,400
+seen me and I can turn off my camera and
+
+8
+00:00:22,160 --> 00:00:28,720
+we can focus the actual content. Um I
+
+9
+00:00:26,400 --> 00:00:31,920
+will start a little bit with motivating
+
+10
+00:00:28,720 --> 00:00:33,840
+this course and um then we'll look a
+
+11
+00:00:31,920 --> 00:00:38,480
+little bit today into the organization
+
+12
+00:00:33,840 --> 00:00:40,480
+of the course. Uh so how the course will
+
+13
+00:00:38,480 --> 00:00:43,200
+uh be scheduled during the term and what
+
+14
+00:00:40,480 --> 00:00:47,200
+we are doing and what the examination
+
+15
+00:00:43,200 --> 00:00:50,399
+will be and uh then we'll continue with
+
+16
+00:00:47,200 --> 00:00:53,520
+the content. So uh we're starting with
+
+17
+00:00:50,399 --> 00:00:56,559
+the motivation in the introductory
+
+18
+00:00:53,520 --> 00:00:59,039
+chapter and uh we'll do the introductory
+
+19
+00:00:56,559 --> 00:01:01,760
+chapter today as well as a little bit of
+
+20
+00:00:59,039 --> 00:01:04,720
+the math foundations and then in the
+
+21
+00:01:01,760 --> 00:01:07,280
+coming weeks and months our way our goal
+
+22
+00:01:04,720 --> 00:01:09,680
+will be we make it all the way to
+
+23
+00:01:07,280 --> 00:01:11,840
+quantum computers and how we can program
+
+24
+00:01:09,680 --> 00:01:13,680
+them but this will take a little bit of
+
+25
+00:01:11,840 --> 00:01:16,400
+time because we first need a
+
+26
+00:01:13,680 --> 00:01:19,600
+mathematical foundations then we can see
+
+27
+00:01:16,400 --> 00:01:21,840
+how we can describe quantum systems. Uh
+
+28
+00:01:19,600 --> 00:01:24,240
+in order to describe quantum systems, we
+
+29
+00:01:21,840 --> 00:01:26,799
+first need to look into deterministic
+
+30
+00:01:24,240 --> 00:01:29,360
+and probabilistic systems and see why we
+
+31
+00:01:26,799 --> 00:01:32,479
+actually need quantum systems. Uh then
+
+32
+00:01:29,360 --> 00:01:34,880
+we'll explore quantum theory and then as
+
+33
+00:01:32,479 --> 00:01:37,280
+of chapter 5, we start actually looking
+
+34
+00:01:34,880 --> 00:01:40,560
+into computing because we will look into
+
+35
+00:01:37,280 --> 00:01:43,520
+how to build quantum circuits from uh
+
+36
+00:01:40,560 --> 00:01:47,200
+quantum theoretical units that we have
+
+37
+00:01:43,520 --> 00:01:49,920
+in there. um and we will see which
+
+38
+00:01:47,200 --> 00:01:52,320
+algorithms exist in the quantum world.
+
+39
+00:01:49,920 --> 00:01:54,479
+There are some theoretical limitations
+
+40
+00:01:52,320 --> 00:01:56,399
+and then we'll see quantum computers and
+
+41
+00:01:54,479 --> 00:01:58,000
+programming. So the first few weeks of
+
+42
+00:01:56,399 --> 00:02:00,719
+this course will be a lot of math
+
+43
+00:01:58,000 --> 00:02:03,360
+because we need that in order to make it
+
+44
+00:02:00,719 --> 00:02:07,920
+all the way into quantum computers but
+
+45
+00:02:03,360 --> 00:02:10,879
+we'll see all of this in uh the next few
+
+46
+00:02:07,920 --> 00:02:15,040
+weeks. Now before we look into the
+
+47
+00:02:10,879 --> 00:02:18,080
+organization of the course, I um want to
+
+48
+00:02:15,040 --> 00:02:21,280
+discuss with you maybe without you
+
+49
+00:02:18,080 --> 00:02:24,480
+looking into the slides um and you could
+
+50
+00:02:21,280 --> 00:02:26,959
+tell us um maybe if you have any
+
+51
+00:02:24,480 --> 00:02:29,280
+suggestions how you would speed up an
+
+52
+00:02:26,959 --> 00:02:32,640
+algorithm. So all of you have
+
+53
+00:02:29,280 --> 00:02:34,720
+implemented algorithms before and you
+
+54
+00:02:32,640 --> 00:02:37,440
+can either turn on your microphone or
+
+55
+00:02:34,720 --> 00:02:41,120
+share in the chat what you think can be
+
+56
+00:02:37,440 --> 00:02:42,879
+done so we can speed up an algorithm and
+
+57
+00:02:41,120 --> 00:02:44,640
+we'll collect a little bit some of your
+
+58
+00:02:42,879 --> 00:02:48,000
+input. Then I'll share some of my
+
+59
+00:02:44,640 --> 00:02:51,040
+suggestions and then we will see a very
+
+60
+00:02:48,000 --> 00:02:53,760
+interesting example of how quantum
+
+61
+00:02:51,040 --> 00:02:56,319
+computers come into play in order to
+
+62
+00:02:53,760 --> 00:02:59,040
+solve or or not to solve this but to
+
+63
+00:02:56,319 --> 00:03:01,280
+answer this question. So any do you have
+
+64
+00:02:59,040 --> 00:03:04,879
+any comments in the chat how you would
+
+65
+00:03:01,280 --> 00:03:07,200
+speed up uh an algorithm with just all
+
+66
+00:03:04,879 --> 00:03:10,480
+the the skills you have so far without
+
+67
+00:03:07,200 --> 00:03:12,720
+quantum obviously yet. So um and we are
+
+68
+00:03:10,480 --> 00:03:15,599
+recording uh this lecture like all of my
+
+69
+00:03:12,720 --> 00:03:18,159
+lectures they will appear on YouTube. Um
+
+70
+00:03:15,599 --> 00:03:20,560
+but if you write in the chat I will not
+
+71
+00:03:18,159 --> 00:03:23,360
+refer to your name. If you turn on your
+
+72
+00:03:20,560 --> 00:03:26,800
+mic uh you will be recorded. If you turn
+
+73
+00:03:23,360 --> 00:03:30,400
+on your camera, you will be uh recorded
+
+74
+00:03:26,800 --> 00:03:33,440
+uh too. So um we get some suggestions.
+
+75
+00:03:30,400 --> 00:03:35,920
+One student says optimization. Yes,
+
+76
+00:03:33,440 --> 00:03:39,599
+maybe you can tell us more how and what
+
+77
+00:03:35,920 --> 00:03:42,560
+you would optimize. Um one student says
+
+78
+00:03:39,599 --> 00:03:46,319
+we can get better hardware. Yes, we
+
+79
+00:03:42,560 --> 00:03:50,319
+could get a stronger CPU for example. Uh
+
+80
+00:03:46,319 --> 00:03:52,560
+then um parallelism has been suggested a
+
+81
+00:03:50,319 --> 00:03:55,280
+few times. Yes, certain problems can be
+
+82
+00:03:52,560 --> 00:03:58,799
+paralyzed. And there are a few other
+
+83
+00:03:55,280 --> 00:04:01,200
+suggestions like using a cache. Yes, a
+
+84
+00:03:58,799 --> 00:04:02,720
+cache layer. One suggestion is
+
+85
+00:04:01,200 --> 00:04:05,840
+memorization.
+
+86
+00:04:02,720 --> 00:04:09,040
+Um yes, we can use memorization. Uh
+
+87
+00:04:05,840 --> 00:04:11,840
+using we can use a cache for that. So
+
+88
+00:04:09,040 --> 00:04:15,920
+all of those are valid
+
+89
+00:04:11,840 --> 00:04:18,320
+um answers to this uh question. Um one
+
+90
+00:04:15,920 --> 00:04:21,280
+student says we can premputee certain
+
+91
+00:04:18,320 --> 00:04:24,479
+results. Yes. and we would store them
+
+92
+00:04:21,280 --> 00:04:27,520
+somewhere in the memory. Now um one
+
+93
+00:04:24,479 --> 00:04:29,840
+student refers to time complexity
+
+94
+00:04:27,520 --> 00:04:34,479
+meaning uh we can try to solve a problem
+
+95
+00:04:29,840 --> 00:04:37,840
+in a better uh complexity class. Um so
+
+96
+00:04:34,479 --> 00:04:40,800
+um all of that is correct. Uh who of you
+
+97
+00:04:37,840 --> 00:04:43,440
+has taken my algorithms and data
+
+98
+00:04:40,800 --> 00:04:47,280
+structures course in the past? If you
+
+99
+00:04:43,440 --> 00:04:49,759
+have, maybe just send a green sticker or
+
+100
+00:04:47,280 --> 00:04:51,600
+um thumbs up. If you have not taken my
+
+101
+00:04:49,759 --> 00:04:54,720
+algorithms and data structures course,
+
+102
+00:04:51,600 --> 00:04:58,320
+just send a red sticker or uh thumbs
+
+103
+00:04:54,720 --> 00:05:00,240
+down. Um obviously, I guess many of the
+
+104
+00:04:58,320 --> 00:05:02,479
+names I see you have taken that course.
+
+105
+00:05:00,240 --> 00:05:04,720
+It's not required. You have taken it,
+
+106
+00:05:02,479 --> 00:05:08,160
+but I'll talk more about the
+
+107
+00:05:04,720 --> 00:05:10,960
+prerequisites uh later. One person
+
+108
+00:05:08,160 --> 00:05:15,199
+suggests SIMD
+
+109
+00:05:10,960 --> 00:05:17,759
+um saying um sing SIMD stands for single
+
+110
+00:05:15,199 --> 00:05:20,400
+instruction multiple data which also a
+
+111
+00:05:17,759 --> 00:05:24,960
+form of parallelism because we can apply
+
+112
+00:05:20,400 --> 00:05:27,360
+the same operation to multiple um uh
+
+113
+00:05:24,960 --> 00:05:31,360
+data points multiple variables at the
+
+114
+00:05:27,360 --> 00:05:33,440
+same time. Um yes uh that's correct. So
+
+115
+00:05:31,360 --> 00:05:35,360
+there are plenty of suggestions and they
+
+116
+00:05:33,440 --> 00:05:38,560
+intersect with the ones I have written
+
+117
+00:05:35,360 --> 00:05:40,720
+down here and uh my list is obviously
+
+118
+00:05:38,560 --> 00:05:43,440
+not exhaustive. It's just some of the
+
+119
+00:05:40,720 --> 00:05:47,039
+stuff that I would think about um
+
+120
+00:05:43,440 --> 00:05:49,919
+probably um what we can say is and
+
+121
+00:05:47,039 --> 00:05:53,039
+there's some new stuff as well. Um if an
+
+122
+00:05:49,919 --> 00:05:55,520
+algorithm runs slow uh we can profile
+
+123
+00:05:53,039 --> 00:05:58,400
+it. Um so we can run it we can profile
+
+124
+00:05:55,520 --> 00:06:00,720
+it and try to optimize some single
+
+125
+00:05:58,400 --> 00:06:03,199
+statements. We see most of the
+
+126
+00:06:00,720 --> 00:06:05,360
+computational time is spent in a few
+
+127
+00:06:03,199 --> 00:06:08,560
+lines of code. We can try to improve
+
+128
+00:06:05,360 --> 00:06:10,479
+them. Then um we could choose a
+
+129
+00:06:08,560 --> 00:06:12,560
+different implementation. Maybe there's
+
+130
+00:06:10,479 --> 00:06:14,639
+just a better implementation like you
+
+131
+00:06:12,560 --> 00:06:18,639
+mentioned here. Maybe one that caches a
+
+132
+00:06:14,639 --> 00:06:21,680
+lot. Um we can parallelize. So that was
+
+133
+00:06:18,639 --> 00:06:24,720
+mentioned by you a few times. Um we can
+
+134
+00:06:21,680 --> 00:06:27,199
+improve the complexity. Say I have a
+
+135
+00:06:24,720 --> 00:06:29,520
+sorting problem and there are some
+
+136
+00:06:27,199 --> 00:06:32,319
+sorting algorithms that are O of N
+
+137
+00:06:29,520 --> 00:06:34,880
+squared uh like for example selection
+
+138
+00:06:32,319 --> 00:06:38,080
+sort and we could use something that is
+
+139
+00:06:34,880 --> 00:06:40,560
+O of N lock N. So we solve the same
+
+140
+00:06:38,080 --> 00:06:44,160
+problem but in a much better complexity
+
+141
+00:06:40,560 --> 00:06:48,319
+class for example uh using merge sort or
+
+142
+00:06:44,160 --> 00:06:51,360
+heap sort. Um, quicksort well usually
+
+143
+00:06:48,319 --> 00:06:53,199
+runs in O of N lock n but quicksort
+
+144
+00:06:51,360 --> 00:06:55,520
+strictly speaking is still in the worst
+
+145
+00:06:53,199 --> 00:06:58,400
+case O of N squared. So I'm not
+
+146
+00:06:55,520 --> 00:07:00,639
+mentioning this example uh too much but
+
+147
+00:06:58,400 --> 00:07:03,440
+that's why I mentioned uh merge sort for
+
+148
+00:07:00,639 --> 00:07:05,120
+example. So um and there are lots of
+
+149
+00:07:03,440 --> 00:07:07,759
+other options. Some of you mentioned
+
+150
+00:07:05,120 --> 00:07:10,560
+caching and so forth. All of that was
+
+151
+00:07:07,759 --> 00:07:13,840
+correct. Now
+
+152
+00:07:10,560 --> 00:07:16,319
+this course is on quantum computing and
+
+153
+00:07:13,840 --> 00:07:21,039
+quantum computers
+
+154
+00:07:16,319 --> 00:07:24,560
+they allow massive parallelism because
+
+155
+00:07:21,039 --> 00:07:27,680
+in a quantum computer um we use quantum
+
+156
+00:07:24,560 --> 00:07:30,400
+mechanical effects especially one that
+
+157
+00:07:27,680 --> 00:07:33,840
+is called quantum parallelism
+
+158
+00:07:30,400 --> 00:07:36,880
+and we use quantum parallelism
+
+159
+00:07:33,840 --> 00:07:38,960
+to solve certain problems in a much
+
+160
+00:07:36,880 --> 00:07:41,360
+better complexity class not all
+
+161
+00:07:38,960 --> 00:07:43,360
+problems. So quantum computers will not
+
+162
+00:07:41,360 --> 00:07:47,120
+magically solve all your problems much
+
+163
+00:07:43,360 --> 00:07:50,479
+faster. But a certain class of problems
+
+164
+00:07:47,120 --> 00:07:52,960
+can be solved faster and faster not just
+
+165
+00:07:50,479 --> 00:07:56,080
+by a certain factor but faster in terms
+
+166
+00:07:52,960 --> 00:07:58,479
+of a better complexity class. And since
+
+167
+00:07:56,080 --> 00:08:02,000
+many of you have taken my algorithms and
+
+168
+00:07:58,479 --> 00:08:04,319
+data structures course, uh you have um
+
+169
+00:08:02,000 --> 00:08:07,120
+also then seen the intro to quantum
+
+170
+00:08:04,319 --> 00:08:10,240
+computing which was the last lecture of
+
+171
+00:08:07,120 --> 00:08:13,440
+the term. Um but that was just like a
+
+172
+00:08:10,240 --> 00:08:15,919
+90minut summary and today we're starting
+
+173
+00:08:13,440 --> 00:08:19,039
+from scratch and we're building all of
+
+174
+00:08:15,919 --> 00:08:21,360
+these um foundations. Since there are
+
+175
+00:08:19,039 --> 00:08:23,840
+also some new names of students that I
+
+176
+00:08:21,360 --> 00:08:26,080
+have not seen before. Uh maybe you can
+
+177
+00:08:23,840 --> 00:08:28,720
+just tell me also from which degree
+
+178
+00:08:26,080 --> 00:08:31,759
+program you are bachelor masters and
+
+179
+00:08:28,720 --> 00:08:34,320
+then which program be it AI or
+
+180
+00:08:31,759 --> 00:08:36,240
+mechanical engineering or exchange
+
+181
+00:08:34,320 --> 00:08:40,080
+student. We also have some exchange
+
+182
+00:08:36,240 --> 00:08:41,760
+students. So um that would be fantastic
+
+183
+00:08:40,080 --> 00:08:43,839
+if you could just share this here in the
+
+184
+00:08:41,760 --> 00:08:48,760
+chat so I know a little bit little bit
+
+185
+00:08:43,839 --> 00:08:48,760
+better um which program you're from.
+
+186
+00:08:50,480 --> 00:08:56,000
+Now in the meantime
+
+187
+00:08:53,279 --> 00:08:58,880
+um that's the motivation of the course
+
+188
+00:08:56,000 --> 00:09:01,279
+and we need in order to do quantum
+
+189
+00:08:58,880 --> 00:09:04,399
+parallelism we need to know a little bit
+
+190
+00:09:01,279 --> 00:09:08,720
+about quantum mechanics. Uh quantum
+
+191
+00:09:04,399 --> 00:09:11,920
+mechanics is um something you would
+
+192
+00:09:08,720 --> 00:09:15,360
+probably come across maybe in at the end
+
+193
+00:09:11,920 --> 00:09:17,680
+of high school if you have a major in
+
+194
+00:09:15,360 --> 00:09:20,720
+physics for example. That's where I saw
+
+195
+00:09:17,680 --> 00:09:22,320
+quantum mechanics for the first time. Um
+
+196
+00:09:20,720 --> 00:09:25,360
+you may have seen it in some other
+
+197
+00:09:22,320 --> 00:09:28,000
+occasions. Uh this course is not really
+
+198
+00:09:25,360 --> 00:09:32,560
+about physics. Um there are different
+
+199
+00:09:28,000 --> 00:09:36,240
+interpretations of quantum mechanics and
+
+200
+00:09:32,560 --> 00:09:38,800
+um we will see quantum mechanics as a
+
+201
+00:09:36,240 --> 00:09:40,959
+generalization of the laws of
+
+202
+00:09:38,800 --> 00:09:43,200
+probability but I'll say more about this
+
+203
+00:09:40,959 --> 00:09:45,680
+in a moment. So we have exchange
+
+204
+00:09:43,200 --> 00:09:48,399
+students we have bachelor students from
+
+205
+00:09:45,680 --> 00:09:52,320
+the AI program and more exchange
+
+206
+00:09:48,399 --> 00:09:54,959
+students. Um, we have a probably a high
+
+207
+00:09:52,320 --> 00:09:59,600
+school student who's taking this as an
+
+208
+00:09:54,959 --> 00:10:02,080
+early course. Um, uh, and more AI
+
+209
+00:09:59,600 --> 00:10:04,800
+bachelors, but that's cool. And we'll
+
+210
+00:10:02,080 --> 00:10:06,560
+talk more about the prerequisites in a
+
+211
+00:10:04,800 --> 00:10:09,360
+moment. But first, I want to motivate
+
+212
+00:10:06,560 --> 00:10:12,560
+that course a little bit. And I see we
+
+213
+00:10:09,360 --> 00:10:15,040
+have like um quite some students
+
+214
+00:10:12,560 --> 00:10:17,040
+attending the live stream. uh for those
+
+215
+00:10:15,040 --> 00:10:20,240
+who are watching the recording it would
+
+216
+00:10:17,040 --> 00:10:22,800
+be great if you attend uh the lecture
+
+217
+00:10:20,240 --> 00:10:25,200
+live via zoom because then we can have
+
+218
+00:10:22,800 --> 00:10:29,200
+uh better interactions and I get to know
+
+219
+00:10:25,200 --> 00:10:32,480
+you. So uh probability is something you
+
+220
+00:10:29,200 --> 00:10:35,600
+have dealt with um throughout your
+
+221
+00:10:32,480 --> 00:10:38,000
+studies and uh quantum mechanics can
+
+222
+00:10:35,600 --> 00:10:41,200
+actually be seen as a generalization of
+
+223
+00:10:38,000 --> 00:10:43,519
+probability theory. Um and it's a
+
+224
+00:10:41,200 --> 00:10:46,880
+generalization. We use the two norm
+
+225
+00:10:43,519 --> 00:10:49,040
+rather than the one norm. Um we will see
+
+226
+00:10:46,880 --> 00:10:51,760
+um in in a few weeks what that really
+
+227
+00:10:49,040 --> 00:10:54,160
+means, what the difference is um in case
+
+228
+00:10:51,760 --> 00:10:57,920
+you don't know it yet. But we'll go to
+
+229
+00:10:54,160 --> 00:11:01,120
+uh linear algebra uh very soon um today
+
+230
+00:10:57,920 --> 00:11:04,000
+and next time and then um you will
+
+231
+00:11:01,120 --> 00:11:07,680
+probably understand the term two norm
+
+232
+00:11:04,000 --> 00:11:09,680
+and one norm better. Um and what's also
+
+233
+00:11:07,680 --> 00:11:13,040
+interesting is so with classic
+
+234
+00:11:09,680 --> 00:11:17,200
+probability theory where we have real
+
+235
+00:11:13,040 --> 00:11:20,560
+values between zero and one um but the
+
+236
+00:11:17,200 --> 00:11:25,680
+values can never be negative um and if
+
+237
+00:11:20,560 --> 00:11:28,399
+we use complex numbers um then um we can
+
+238
+00:11:25,680 --> 00:11:30,640
+actually generalize uh the laws of
+
+239
+00:11:28,399 --> 00:11:33,120
+probability because you deal in classic
+
+240
+00:11:30,640 --> 00:11:35,360
+probabilities with real values between
+
+241
+00:11:33,120 --> 00:11:37,760
+zero and one and now we'll deal with
+
+242
+00:11:35,360 --> 00:11:40,079
+complex numbers. Um, who of you feels
+
+243
+00:11:37,760 --> 00:11:42,720
+familiar with complex numbers? Maybe
+
+244
+00:11:40,079 --> 00:11:47,600
+thumbs up or thumbs down or green? Yes.
+
+245
+00:11:42,720 --> 00:11:50,800
+Red, no. Um, but since most of you have
+
+246
+00:11:47,600 --> 00:11:52,640
+taken math one and math 2, um, you
+
+247
+00:11:50,800 --> 00:11:55,200
+definitely have seen the complex
+
+248
+00:11:52,640 --> 00:11:58,720
+numbers, but there'll be a math primer
+
+249
+00:11:55,200 --> 00:12:02,320
+uh later in case um, complex numbers are
+
+250
+00:11:58,720 --> 00:12:04,720
+an issue. But, um, I'm here to help. So,
+
+251
+00:12:02,320 --> 00:12:06,880
+um, don't be too worried about if you
+
+252
+00:12:04,720 --> 00:12:09,760
+lack some of the foundations or you
+
+253
+00:12:06,880 --> 00:12:12,880
+forgot them. Uh, there's plenty of
+
+254
+00:12:09,760 --> 00:12:14,959
+opportunities to to fix that. Uh, one
+
+255
+00:12:12,880 --> 00:12:16,880
+person doesn't know how to use these
+
+256
+00:12:14,959 --> 00:12:18,959
+reactions. Honestly, I don't know this
+
+257
+00:12:16,880 --> 00:12:21,680
+either since I'm the speaker, but they
+
+258
+00:12:18,959 --> 00:12:24,079
+are somewhere available that cuz most of
+
+259
+00:12:21,680 --> 00:12:28,639
+the others were able to send them. I'm
+
+260
+00:12:24,079 --> 00:12:30,720
+as the um host I'm unable to click them
+
+261
+00:12:28,639 --> 00:12:32,720
+here on my computer but just look a
+
+262
+00:12:30,720 --> 00:12:35,360
+little bit around in Zoom and see
+
+263
+00:12:32,720 --> 00:12:37,120
+whether you can find them or uh if you
+
+264
+00:12:35,360 --> 00:12:40,000
+use the web version maybe it's not
+
+265
+00:12:37,120 --> 00:12:42,160
+working maybe with a desktop client but
+
+266
+00:12:40,000 --> 00:12:44,320
+most of the others were able to send
+
+267
+00:12:42,160 --> 00:12:48,959
+them for me it's disabled as the the
+
+268
+00:12:44,320 --> 00:12:51,600
+host since I'm uh speaking now there are
+
+269
+00:12:48,959 --> 00:12:53,680
+lots of interpretations
+
+270
+00:12:51,600 --> 00:12:56,800
+um when it comes to or other
+
+271
+00:12:53,680 --> 00:13:00,320
+interpretations of quantum mechanics. Um
+
+272
+00:12:56,800 --> 00:13:02,639
+especially if you study physics. Uh but
+
+273
+00:13:00,320 --> 00:13:04,959
+we'll study quantum mechanics rather as
+
+274
+00:13:02,639 --> 00:13:07,040
+this generalization of the laws of
+
+275
+00:13:04,959 --> 00:13:08,639
+probability because we don't care too
+
+276
+00:13:07,040 --> 00:13:12,959
+much about the physics in this course
+
+277
+00:13:08,639 --> 00:13:14,639
+since this is a course um in in a
+
+278
+00:13:12,959 --> 00:13:17,360
+computer science department. What we
+
+279
+00:13:14,639 --> 00:13:19,920
+want to do is computation and we'll
+
+280
+00:13:17,360 --> 00:13:24,959
+exploit uh mathematics where necessary
+
+281
+00:13:19,920 --> 00:13:27,839
+for that. Um and uh so we'll see uh
+
+282
+00:13:24,959 --> 00:13:30,160
+quantum mechanics as a generalization of
+
+283
+00:13:27,839 --> 00:13:32,560
+uh probability theory and some
+
+284
+00:13:30,160 --> 00:13:34,639
+interesting stuff will happen as you see
+
+285
+00:13:32,560 --> 00:13:37,200
+in the next few weeks because with
+
+286
+00:13:34,639 --> 00:13:40,000
+complex numbers we can have uh
+
+287
+00:13:37,200 --> 00:13:42,800
+probabilities cancel each other out.
+
+288
+00:13:40,000 --> 00:13:44,639
+With classic probabilities you can maybe
+
+289
+00:13:42,800 --> 00:13:47,360
+just add up but here we can have
+
+290
+00:13:44,639 --> 00:13:49,760
+probabilities cancel each other out. And
+
+291
+00:13:47,360 --> 00:13:51,839
+this two norm rather than the one norm
+
+292
+00:13:49,760 --> 00:13:54,240
+helps us also to achieve this. But
+
+293
+00:13:51,839 --> 00:13:58,160
+that's what we will see when we study uh
+
+294
+00:13:54,240 --> 00:13:59,920
+quantum mechanics in greater detail. Um
+
+295
+00:13:58,160 --> 00:14:03,040
+one should actually never really say
+
+296
+00:13:59,920 --> 00:14:04,800
+that you understand quantum mechanics.
+
+297
+00:14:03,040 --> 00:14:08,079
+There's always been this claim I think
+
+298
+00:14:04,800 --> 00:14:10,480
+it goes back to fman in which he said or
+
+299
+00:14:08,079 --> 00:14:13,279
+that person said whoever it was if you
+
+300
+00:14:10,480 --> 00:14:15,120
+claim you understood quantum mechanics
+
+301
+00:14:13,279 --> 00:14:16,959
+that means you have not understood it.
+
+302
+00:14:15,120 --> 00:14:19,279
+So that's why I I rarely try to speak
+
+303
+00:14:16,959 --> 00:14:21,360
+about understanding quantum mechanics
+
+304
+00:14:19,279 --> 00:14:25,360
+but rather knowing about it because
+
+305
+00:14:21,360 --> 00:14:28,079
+quantum mechanics is a bit um tricky and
+
+306
+00:14:25,360 --> 00:14:30,320
+some of the underlying principles are
+
+307
+00:14:28,079 --> 00:14:32,320
+hard to understand and then some people
+
+308
+00:14:30,320 --> 00:14:33,760
+claim if or say if you claim you
+
+309
+00:14:32,320 --> 00:14:36,720
+understood you have actually not
+
+310
+00:14:33,760 --> 00:14:38,639
+understood um because it is challenging.
+
+311
+00:14:36,720 --> 00:14:40,320
+So we say we know about quantum
+
+312
+00:14:38,639 --> 00:14:42,399
+mechanics. That's maybe the sort of
+
+313
+00:14:40,320 --> 00:14:46,399
+better terminology.
+
+314
+00:14:42,399 --> 00:14:49,760
+Um and uh quantum mechanics was like
+
+315
+00:14:46,399 --> 00:14:54,720
+formalized over a century ago to solve
+
+316
+00:14:49,760 --> 00:14:57,199
+problems in physics. Um and we can uh
+
+317
+00:14:54,720 --> 00:15:00,160
+use it as a probability or
+
+318
+00:14:57,199 --> 00:15:03,120
+generalization of probabilities.
+
+319
+00:15:00,160 --> 00:15:04,720
+And um what you also see is there's
+
+320
+00:15:03,120 --> 00:15:07,360
+sometimes quite a lot of text in these
+
+321
+00:15:04,720 --> 00:15:09,360
+slides. I'm I'm not meant to read them
+
+322
+00:15:07,360 --> 00:15:12,079
+out. Some some of that is also meant for
+
+323
+00:15:09,360 --> 00:15:14,320
+your revision in case you want to uh do
+
+324
+00:15:12,079 --> 00:15:16,880
+a revision of what we are studying
+
+325
+00:15:14,320 --> 00:15:20,000
+today. And now before we get to the
+
+326
+00:15:16,880 --> 00:15:22,320
+organization of the course, I have a
+
+327
+00:15:20,000 --> 00:15:25,279
+computational problem that I want to
+
+328
+00:15:22,320 --> 00:15:27,519
+solve with you. And this is also to
+
+329
+00:15:25,279 --> 00:15:30,000
+motivate why quantum computing is so
+
+330
+00:15:27,519 --> 00:15:33,360
+interesting. And I briefly spoke about
+
+331
+00:15:30,000 --> 00:15:36,800
+this when I also taught my algorithms
+
+332
+00:15:33,360 --> 00:15:40,959
+and data structures course. Uh imagine
+
+333
+00:15:36,800 --> 00:15:45,519
+we have a set V that has n values. So
+
+334
+00:15:40,959 --> 00:15:47,920
+value as zero as one up to sn minus one.
+
+335
+00:15:45,519 --> 00:15:49,920
+For now we could assume these values
+
+336
+00:15:47,920 --> 00:15:51,839
+could be integers but it could be any
+
+337
+00:15:49,920 --> 00:15:54,959
+other values and could be just some
+
+338
+00:15:51,839 --> 00:15:58,399
+objects even. So multialue objects but
+
+339
+00:15:54,959 --> 00:16:00,720
+it's just n values and we have a set so
+
+340
+00:15:58,399 --> 00:16:03,040
+it means the order does not matter and
+
+341
+00:16:00,720 --> 00:16:06,720
+then I have a function c which is the
+
+342
+00:16:03,040 --> 00:16:10,880
+condition function and I can pass some
+
+343
+00:16:06,720 --> 00:16:14,560
+value from from v into c and the
+
+344
+00:16:10,880 --> 00:16:16,959
+function will always return zero unless
+
+345
+00:16:14,560 --> 00:16:19,839
+the one special condition has been
+
+346
+00:16:16,959 --> 00:16:23,600
+satisfied then it returns one and that
+
+347
+00:16:19,839 --> 00:16:27,199
+condition is that si is equal equal to a
+
+348
+00:16:23,600 --> 00:16:30,480
+secret value sx. That means and and um
+
+349
+00:16:27,199 --> 00:16:32,800
+at the most um one of these values can
+
+350
+00:16:30,480 --> 00:16:36,720
+be the secret. That means for example
+
+351
+00:16:32,800 --> 00:16:40,959
+the secret is some value and if s0
+
+352
+00:16:36,720 --> 00:16:43,360
+matches the secret uh we would um then
+
+353
+00:16:40,959 --> 00:16:47,920
+if it matches the secret we would return
+
+354
+00:16:43,360 --> 00:16:50,240
+for s0 a one. Um otherwise if s0 does
+
+355
+00:16:47,920 --> 00:16:53,360
+not match the secret we would return
+
+356
+00:16:50,240 --> 00:16:56,000
+zero. Maybe just confirm with um with a
+
+357
+00:16:53,360 --> 00:16:58,000
+positive or negative reaction if you
+
+358
+00:16:56,000 --> 00:17:00,880
+understood uh what this condition
+
+359
+00:16:58,000 --> 00:17:02,800
+function is about. Um what the secret
+
+360
+00:17:00,880 --> 00:17:08,480
+looks like doesn't matter for now. It's
+
+361
+00:17:02,800 --> 00:17:12,880
+just an unknown value. And um our goal
+
+362
+00:17:08,480 --> 00:17:16,720
+is we go through our whole set V and we
+
+363
+00:17:12,880 --> 00:17:20,559
+want to find that one value that is
+
+364
+00:17:16,720 --> 00:17:24,160
+actually sx. So I try out all the values
+
+365
+00:17:20,559 --> 00:17:26,559
+until I have found that one input for
+
+366
+00:17:24,160 --> 00:17:28,960
+which the condition function returns
+
+367
+00:17:26,559 --> 00:17:30,960
+one. [clears throat] So um that's what I
+
+368
+00:17:28,960 --> 00:17:32,960
+want to do and it only works at the most
+
+369
+00:17:30,960 --> 00:17:36,480
+for one of these values for all the
+
+370
+00:17:32,960 --> 00:17:39,120
+others are zero and this these values
+
+371
+00:17:36,480 --> 00:17:41,600
+are not sorted can be integers can be
+
+372
+00:17:39,120 --> 00:17:45,760
+something else. So we can try to
+
+373
+00:17:41,600 --> 00:17:48,960
+implement this now as in code and just
+
+374
+00:17:45,760 --> 00:17:52,720
+to simplify it I say v is just uh
+
+375
+00:17:48,960 --> 00:17:56,160
+integers from zero up to 9 and I want to
+
+376
+00:17:52,720 --> 00:18:00,240
+figure out which one is the secret value
+
+377
+00:17:56,160 --> 00:18:03,280
+sx in that set. So I have just
+
+378
+00:18:00,240 --> 00:18:09,039
+implemented this. So I say v is the
+
+379
+00:18:03,280 --> 00:18:11,760
+range of values um of n and n is 10. So
+
+380
+00:18:09,039 --> 00:18:14,799
+um if you don't need to be a Python
+
+381
+00:18:11,760 --> 00:18:17,120
+expert. So this course is not too much
+
+382
+00:18:14,799 --> 00:18:20,240
+about Python but we'll use Python as a
+
+383
+00:18:17,120 --> 00:18:23,840
+tool to describe certain things. So V
+
+384
+00:18:20,240 --> 00:18:27,200
+means it's the set of integers from 0 up
+
+385
+00:18:23,840 --> 00:18:31,679
+to 10 where the 10 the value n is
+
+386
+00:18:27,200 --> 00:18:34,640
+excluded. So zero up to 9. And what I
+
+387
+00:18:31,679 --> 00:18:39,280
+have here is my condition function. So I
+
+388
+00:18:34,640 --> 00:18:42,080
+can pass a value I and if I is equal to
+
+389
+00:18:39,280 --> 00:18:47,280
+the Oops. Um
+
+390
+00:18:42,080 --> 00:18:53,360
+no I to get rid of that. Sorry. Um if
+
+391
+00:18:47,280 --> 00:18:57,600
+um if um if I is our secret value, this
+
+392
+00:18:53,360 --> 00:18:59,280
+function will return um true. Otherwise
+
+393
+00:18:57,600 --> 00:19:02,480
+it will return false. And we don't know
+
+394
+00:18:59,280 --> 00:19:04,720
+what the secret is. So it's a black box.
+
+395
+00:19:02,480 --> 00:19:08,880
+That's what it means. Cuz if we could
+
+396
+00:19:04,720 --> 00:19:11,679
+look into C and see what the secret is,
+
+397
+00:19:08,880 --> 00:19:13,120
+then it would be quite easy to solve. We
+
+398
+00:19:11,679 --> 00:19:15,440
+would just look into the condition
+
+399
+00:19:13,120 --> 00:19:17,039
+function. But it's a blackbox function,
+
+400
+00:19:15,440 --> 00:19:18,559
+meaning we don't know how it works
+
+401
+00:19:17,039 --> 00:19:21,440
+internally.
+
+402
+00:19:18,559 --> 00:19:24,919
+And now um so the question is what's a
+
+403
+00:19:21,440 --> 00:19:24,919
+blackbox function?
+
+404
+00:19:25,120 --> 00:19:32,799
+And one person says that he see if he
+
+405
+00:19:29,039 --> 00:19:34,960
+should see anything um with a mic. Can
+
+406
+00:19:32,799 --> 00:19:36,480
+everyone still see the screen share? Cuz
+
+407
+00:19:34,960 --> 00:19:38,960
+I
+
+408
+00:19:36,480 --> 00:19:41,440
+I can see it. Maybe just the others
+
+409
+00:19:38,960 --> 00:19:44,480
+confirm. So everyone can see the screen
+
+410
+00:19:41,440 --> 00:19:47,600
+share. So if if
+
+411
+00:19:44,480 --> 00:19:49,440
+um if you see something with a
+
+412
+00:19:47,600 --> 00:19:53,120
+microphone, I don't know what you're
+
+413
+00:19:49,440 --> 00:19:56,799
+seeing, but for the others, it's uh the
+
+414
+00:19:53,120 --> 00:19:59,039
+screen share is working in Zoom. Um so
+
+415
+00:19:56,799 --> 00:20:01,280
+what's a blackbox? A blackbox means we
+
+416
+00:19:59,039 --> 00:20:02,880
+don't know what this function internally
+
+417
+00:20:01,280 --> 00:20:05,039
+looks like. So we don't know this
+
+418
+00:20:02,880 --> 00:20:09,120
+secret. for example, means a blackbox is
+
+419
+00:20:05,039 --> 00:20:12,160
+a function. Um, you can put in something
+
+420
+00:20:09,120 --> 00:20:14,240
+um and and if if you can't see the
+
+421
+00:20:12,160 --> 00:20:15,760
+shared screen, maybe just reconnect to
+
+422
+00:20:14,240 --> 00:20:20,640
+this session because it's working for
+
+423
+00:20:15,760 --> 00:20:23,360
+the others. Um, so that um
+
+424
+00:20:20,640 --> 00:20:25,520
+uh it's a client issue on on your side
+
+425
+00:20:23,360 --> 00:20:27,520
+and blackbox means I can put something
+
+426
+00:20:25,520 --> 00:20:30,640
+in, I can get something out, but I don't
+
+427
+00:20:27,520 --> 00:20:32,320
+know how the function works internally.
+
+428
+00:20:30,640 --> 00:20:35,200
+Then
+
+429
+00:20:32,320 --> 00:20:37,520
+um now I want to solve this problem and
+
+430
+00:20:35,200 --> 00:20:40,320
+that means I want to find which of these
+
+431
+00:20:37,520 --> 00:20:43,919
+values is the secret. That means I could
+
+432
+00:20:40,320 --> 00:20:46,720
+iterate over all the values in V and I
+
+433
+00:20:43,919 --> 00:20:49,120
+check if that first value I'm looking
+
+434
+00:20:46,720 --> 00:20:52,320
+at. If that leads to the condition being
+
+435
+00:20:49,120 --> 00:20:55,120
+true. If that's the case, I have solved
+
+436
+00:20:52,320 --> 00:20:57,039
+the blackbox search and I will return X.
+
+437
+00:20:55,120 --> 00:20:59,440
+Maybe it's the second value, maybe the
+
+438
+00:20:57,039 --> 00:21:02,400
+third one, maybe the last one. Or maybe
+
+439
+00:20:59,440 --> 00:21:05,520
+none of them. If none of them matches
+
+440
+00:21:02,400 --> 00:21:08,720
+the secret, I would just return false.
+
+441
+00:21:05,520 --> 00:21:11,120
+Now I'm running this and I would just
+
+442
+00:21:08,720 --> 00:21:13,679
+get an eight as an output. That means
+
+443
+00:21:11,120 --> 00:21:17,039
+eight was this value for which the
+
+444
+00:21:13,679 --> 00:21:19,679
+condition is true. So the function solve
+
+445
+00:21:17,039 --> 00:21:23,440
+it just solves the blackbox search
+
+446
+00:21:19,679 --> 00:21:27,200
+because I will put in sequentially each
+
+447
+00:21:23,440 --> 00:21:30,799
+possible value and then if there is a
+
+448
+00:21:27,200 --> 00:21:33,120
+solution it will output that solution.
+
+449
+00:21:30,799 --> 00:21:37,520
+Maybe just confirm that you got that
+
+450
+00:21:33,120 --> 00:21:42,000
+idea of this blackbox search
+
+451
+00:21:37,520 --> 00:21:45,600
+thumbs up thumbs down whatever.
+
+452
+00:21:42,000 --> 00:21:47,919
+Now this is all still traditional
+
+453
+00:21:45,600 --> 00:21:51,919
+computing. We'll come to the quantum
+
+454
+00:21:47,919 --> 00:21:55,440
+part very soon. Now most of you have
+
+455
+00:21:51,919 --> 00:21:58,720
+studied complexity theory before
+
+456
+00:21:55,440 --> 00:22:01,280
+in traditional computing. What is the
+
+457
+00:21:58,720 --> 00:22:03,840
+complexity of this blackbox search
+
+458
+00:22:01,280 --> 00:22:06,320
+algorithm? All of what? Assuming the
+
+459
+00:22:03,840 --> 00:22:09,880
+worst case. We can collect your input
+
+460
+00:22:06,320 --> 00:22:09,880
+here in the chat.
+
+461
+00:22:16,559 --> 00:22:23,799
+One person says he has issues with the
+
+462
+00:22:18,799 --> 00:22:23,799
+audio. Do all the others hear me? Well,
+
+463
+00:22:24,159 --> 00:22:31,400
+so the others can also hear me. So I
+
+464
+00:22:26,480 --> 00:22:31,400
+guess that's again another client issue.
+
+465
+00:22:32,640 --> 00:22:37,840
+Every year some students have problem if
+
+466
+00:22:34,559 --> 00:22:40,559
+they open Zoom on in their browser. But
+
+467
+00:22:37,840 --> 00:22:43,679
+maybe you can try on the local client
+
+468
+00:22:40,559 --> 00:22:47,840
+maybe that helps. So, so we got a lot of
+
+469
+00:22:43,679 --> 00:22:51,600
+answers that it's O of N. And it is true
+
+470
+00:22:47,840 --> 00:22:53,840
+this is O of N because with we look at
+
+471
+00:22:51,600 --> 00:22:56,240
+the worst case and in the worst case I
+
+472
+00:22:53,840 --> 00:22:58,799
+really have to try all of these values
+
+473
+00:22:56,240 --> 00:23:01,280
+and maybe the last one is the solution
+
+474
+00:22:58,799 --> 00:23:05,360
+or I see that none of them includes the
+
+475
+00:23:01,280 --> 00:23:08,080
+solution. So all of that leads to the
+
+476
+00:23:05,360 --> 00:23:11,440
+clear answer. It's O of N. Obviously in
+
+477
+00:23:08,080 --> 00:23:15,440
+the best case it's O of one if just the
+
+478
+00:23:11,440 --> 00:23:18,720
+first value I'm trying is the solution.
+
+479
+00:23:15,440 --> 00:23:23,520
+But we always go for the worst case. So
+
+480
+00:23:18,720 --> 00:23:25,039
+O of N. Um the O notation is who of you
+
+481
+00:23:23,520 --> 00:23:27,200
+feels
+
+482
+00:23:25,039 --> 00:23:29,679
+comfortable with the O notation from
+
+483
+00:23:27,200 --> 00:23:31,919
+your prior studies. If you don't feel
+
+484
+00:23:29,679 --> 00:23:34,960
+comfortable also let us know with thumbs
+
+485
+00:23:31,919 --> 00:23:39,039
+down or red and I'll be happy to guide
+
+486
+00:23:34,960 --> 00:23:40,240
+you to where you can learn this but you
+
+487
+00:23:39,039 --> 00:23:42,720
+should have learned this in an
+
+488
+00:23:40,240 --> 00:23:44,640
+introduction to algorithms and many of
+
+489
+00:23:42,720 --> 00:23:47,760
+you have taken that course with me so
+
+490
+00:23:44,640 --> 00:23:50,400
+you have seen it. So O just in summary
+
+491
+00:23:47,760 --> 00:23:53,360
+means it's the order of n uh
+
+492
+00:23:50,400 --> 00:23:55,840
+instructions it doesn't mean really the
+
+493
+00:23:53,360 --> 00:23:59,360
+number of n instructions but something
+
+494
+00:23:55,840 --> 00:24:02,320
+in the order of n. Um so we get rid of
+
+495
+00:23:59,360 --> 00:24:05,520
+constant factors and lower order terms
+
+496
+00:24:02,320 --> 00:24:07,280
+and uh we um care about primitive
+
+497
+00:24:05,520 --> 00:24:09,520
+operations
+
+498
+00:24:07,280 --> 00:24:12,480
+um and we count them and then what
+
+499
+00:24:09,520 --> 00:24:14,720
+matters is the order. So if I change n
+
+500
+00:24:12,480 --> 00:24:17,919
+the size of the problem how does the
+
+501
+00:24:14,720 --> 00:24:21,760
+number of primitive operations change?
+
+502
+00:24:17,919 --> 00:24:25,279
+So this is clearly O of N. Now can we
+
+503
+00:24:21,760 --> 00:24:28,960
+improve that algorithm? For example, if
+
+504
+00:24:25,279 --> 00:24:32,799
+we could sort the values in V,
+
+505
+00:24:28,960 --> 00:24:34,799
+um maybe we could employ binary search.
+
+506
+00:24:32,799 --> 00:24:36,320
+If there was any kind of sorting
+
+507
+00:24:34,799 --> 00:24:38,720
+possible,
+
+508
+00:24:36,320 --> 00:24:40,799
+maybe we could try that.
+
+509
+00:24:38,720 --> 00:24:44,000
+But if it's not integers, but something
+
+510
+00:24:40,799 --> 00:24:46,080
+else, probably we can't sort it if it's
+
+511
+00:24:44,000 --> 00:24:48,640
+some other objects.
+
+512
+00:24:46,080 --> 00:24:51,200
+So sorting and then searching, yes, is
+
+513
+00:24:48,640 --> 00:24:54,640
+easy because we applied a binary search
+
+514
+00:24:51,200 --> 00:24:56,880
+which is O of lock N. But if we assume
+
+515
+00:24:54,640 --> 00:24:59,919
+that these values can't be just easily
+
+516
+00:24:56,880 --> 00:25:03,120
+sorted well then it will not work um to
+
+517
+00:24:59,919 --> 00:25:06,400
+apply binary search and here we just use
+
+518
+00:25:03,120 --> 00:25:08,320
+any kind of objects the numbers before
+
+519
+00:25:06,400 --> 00:25:12,240
+in the coding example were just to
+
+520
+00:25:08,320 --> 00:25:16,000
+simplify this now if we cannot sort the
+
+521
+00:25:12,240 --> 00:25:19,520
+values in V in traditional computing
+
+522
+00:25:16,000 --> 00:25:22,960
+it's O of N or even omega of N because
+
+523
+00:25:19,520 --> 00:25:27,120
+we need to look um at least
+
+524
+00:25:22,960 --> 00:25:29,679
+uh and many times in the worst case. But
+
+525
+00:25:27,120 --> 00:25:33,200
+here comes the interesting thing. If we
+
+526
+00:25:29,679 --> 00:25:37,120
+use a quantum computer with the right
+
+527
+00:25:33,200 --> 00:25:40,000
+algorithm, the so-called Crover search,
+
+528
+00:25:37,120 --> 00:25:44,480
+then we can solve the blackbox problem
+
+529
+00:25:40,000 --> 00:25:46,880
+in O square root of n. How this works
+
+530
+00:25:44,480 --> 00:25:49,440
+exactly is something we will see uh
+
+531
+00:25:46,880 --> 00:25:53,600
+later in this term when we look into
+
+532
+00:25:49,440 --> 00:25:56,320
+Cro's algorithm. But using um quantum
+
+533
+00:25:53,600 --> 00:25:58,720
+mechanics and building a new algorithm,
+
+534
+00:25:56,320 --> 00:26:02,320
+the so-called Crover search or Crover
+
+535
+00:25:58,720 --> 00:26:04,960
+algorithm or quantum search and we run
+
+536
+00:26:02,320 --> 00:26:08,480
+this on a quantum computer. We can solve
+
+537
+00:26:04,960 --> 00:26:11,760
+this in O of square root of N which is a
+
+538
+00:26:08,480 --> 00:26:14,320
+massive speed up. Imagine n is a million
+
+539
+00:26:11,760 --> 00:26:17,279
+and then the square root is a thousand.
+
+540
+00:26:14,320 --> 00:26:20,240
+So it leads to a speed up a squared
+
+541
+00:26:17,279 --> 00:26:22,240
+speed up not an exponential speed up.
+
+542
+00:26:20,240 --> 00:26:24,640
+There are some algorithms in quantum
+
+543
+00:26:22,240 --> 00:26:26,640
+computing that give us exponential speed
+
+544
+00:26:24,640 --> 00:26:29,440
+ups but not here. But here we get at
+
+545
+00:26:26,640 --> 00:26:32,000
+least a squared speed up and if n is
+
+546
+00:26:29,440 --> 00:26:34,000
+super large the square root really makes
+
+547
+00:26:32,000 --> 00:26:37,039
+a difference.
+
+548
+00:26:34,000 --> 00:26:39,120
+So um that's the motivation of what this
+
+549
+00:26:37,039 --> 00:26:40,960
+course will be about. We want to solve
+
+550
+00:26:39,120 --> 00:26:43,440
+computational problems in a better
+
+551
+00:26:40,960 --> 00:26:46,640
+complexity class. Not just the quantum
+
+552
+00:26:43,440 --> 00:26:49,600
+search but other stuff as well.
+
+553
+00:26:46,640 --> 00:26:51,919
+And in order to run this uh we need a
+
+554
+00:26:49,600 --> 00:26:54,799
+quantum computer and there are lots of
+
+555
+00:26:51,919 --> 00:26:56,880
+different vendors of quantum computers.
+
+556
+00:26:54,799 --> 00:27:00,240
+We will look into some of these vendors
+
+557
+00:26:56,880 --> 00:27:02,240
+as well. Um what most vendors have in
+
+558
+00:27:00,240 --> 00:27:06,400
+common these quantum computers are quite
+
+559
+00:27:02,240 --> 00:27:10,960
+big like big boxes as big as a room. For
+
+560
+00:27:06,400 --> 00:27:13,679
+example, uh D-Wave is one of the um
+
+561
+00:27:10,960 --> 00:27:15,760
+vendors. They built quantum computers.
+
+562
+00:27:13,679 --> 00:27:17,679
+they they are a bit controversial
+
+563
+00:27:15,760 --> 00:27:20,400
+because of the architecture they have
+
+564
+00:27:17,679 --> 00:27:23,919
+picked but that doesn't matter for now.
+
+565
+00:27:20,400 --> 00:27:25,520
+Uh but for example D-Wave has a 2000 Q
+
+566
+00:27:23,919 --> 00:27:28,799
+and they have many other quantum
+
+567
+00:27:25,520 --> 00:27:32,159
+computers as well. Um such a quantum
+
+568
+00:27:28,799 --> 00:27:34,960
+computer like the D-Wave 2000Q
+
+569
+00:27:32,159 --> 00:27:38,240
+um does not have bits but so-called
+
+570
+00:27:34,960 --> 00:27:41,279
+Qbits or quantum bits. So a traditional
+
+571
+00:27:38,240 --> 00:27:44,640
+bit is either zero or one and a quantum
+
+572
+00:27:41,279 --> 00:27:47,440
+bit can be in zero and one at the same
+
+573
+00:27:44,640 --> 00:27:50,480
+time. That's the quantum parallelism.
+
+574
+00:27:47,440 --> 00:27:53,279
+And then if you have a lot of cubits
+
+575
+00:27:50,480 --> 00:27:55,840
+and they all provide parallelism, you
+
+576
+00:27:53,279 --> 00:27:58,720
+can get a massive parallelization in a
+
+577
+00:27:55,840 --> 00:28:01,200
+quantum computer. The number of cubits
+
+578
+00:27:58,720 --> 00:28:03,200
+that are available in a quantum computer
+
+579
+00:28:01,200 --> 00:28:05,360
+depends on the architecture. There are
+
+580
+00:28:03,200 --> 00:28:08,880
+some architectures with a few thousand
+
+581
+00:28:05,360 --> 00:28:10,799
+cubits, others with a few hundred, but
+
+582
+00:28:08,880 --> 00:28:12,640
+those numbers can't be just easily
+
+583
+00:28:10,799 --> 00:28:14,000
+compared because the architectures are
+
+584
+00:28:12,640 --> 00:28:17,200
+different. But that's something we will
+
+585
+00:28:14,000 --> 00:28:20,320
+also see in a few weeks uh what the
+
+586
+00:28:17,200 --> 00:28:23,279
+architectures look like. Um most of what
+
+587
+00:28:20,320 --> 00:28:26,080
+you see in here is actually just um it's
+
+588
+00:28:23,279 --> 00:28:30,000
+not the actual computer but most of this
+
+589
+00:28:26,080 --> 00:28:33,679
+room or this box is the cryogenics
+
+590
+00:28:30,000 --> 00:28:37,039
+because in there is a chip and this chip
+
+591
+00:28:33,679 --> 00:28:40,240
+for example Dwave picked nobbium
+
+592
+00:28:37,039 --> 00:28:44,399
+uh nobbium is a is a metal and if you
+
+593
+00:28:40,240 --> 00:28:48,320
+cool nobbium down close to absolute zero
+
+594
+00:28:44,399 --> 00:28:51,919
+so zero Kelvin is absolute zero and like
+
+595
+00:28:48,320 --> 00:28:56,399
+15 ml is very very close to the absolute
+
+596
+00:28:51,919 --> 00:29:00,159
+zero. That's something like -273
+
+597
+00:28:56,399 --> 00:29:03,279
+something° C. If you cool this chip that
+
+598
+00:29:00,159 --> 00:29:06,080
+is made of nobbium to such a super low
+
+599
+00:29:03,279 --> 00:29:08,960
+temperature, it becomes super conductive
+
+600
+00:29:06,080 --> 00:29:11,600
+and it will ultimately exhibit quantum
+
+601
+00:29:08,960 --> 00:29:13,840
+mechanical effects. So most what you see
+
+602
+00:29:11,600 --> 00:29:15,840
+here is not the computer. Most of it is
+
+603
+00:29:13,840 --> 00:29:18,880
+the cryogenics.
+
+604
+00:29:15,840 --> 00:29:21,360
+And if you buy such a quantum computer
+
+605
+00:29:18,880 --> 00:29:24,080
+based on which model and which vendor,
+
+606
+00:29:21,360 --> 00:29:26,640
+maybe you pay $15 million or something
+
+607
+00:29:24,080 --> 00:29:29,200
+like this, plus you need to run the
+
+608
+00:29:26,640 --> 00:29:31,600
+cryogenics which easily costs another
+
+609
+00:29:29,200 --> 00:29:33,279
+million per year. So these quantum
+
+610
+00:29:31,600 --> 00:29:34,799
+computers today, they are super
+
+611
+00:29:33,279 --> 00:29:37,120
+expensive.
+
+612
+00:29:34,799 --> 00:29:40,880
+Uh you don't need to buy them. You can
+
+613
+00:29:37,120 --> 00:29:43,679
+also use them through a cloud and you
+
+614
+00:29:40,880 --> 00:29:47,039
+get some free computing time as we will
+
+615
+00:29:43,679 --> 00:29:49,679
+see in a moment. Um the hope is that in
+
+616
+00:29:47,039 --> 00:29:52,960
+the next few decades these quantum
+
+617
+00:29:49,679 --> 00:29:55,440
+computers get smaller and cheaper. So we
+
+618
+00:29:52,960 --> 00:29:58,240
+would need a miniaturization.
+
+619
+00:29:55,440 --> 00:30:00,640
+And today um we have massive
+
+620
+00:29:58,240 --> 00:30:04,960
+miniaturization with classic computers.
+
+621
+00:30:00,640 --> 00:30:07,600
+If you look back um 60 70 years ago
+
+622
+00:30:04,960 --> 00:30:09,679
+computers were massive as big as a room
+
+623
+00:30:07,600 --> 00:30:13,120
+and today you have more computing power
+
+624
+00:30:09,679 --> 00:30:15,279
+on your phone or your watch for example.
+
+625
+00:30:13,120 --> 00:30:17,520
+So the hope would be that we get a
+
+626
+00:30:15,279 --> 00:30:21,200
+massive minaturization in the coming
+
+627
+00:30:17,520 --> 00:30:24,960
+decades for this to become cheaper but
+
+628
+00:30:21,200 --> 00:30:27,520
+that's something uh we will see. So if
+
+629
+00:30:24,960 --> 00:30:29,360
+you want to use a quantum computer today
+
+630
+00:30:27,520 --> 00:30:32,320
+they exist that's the good thing they
+
+631
+00:30:29,360 --> 00:30:34,399
+are available but you can hardly buy one
+
+632
+00:30:32,320 --> 00:30:37,039
+but you can use them through the cloud.
+
+633
+00:30:34,399 --> 00:30:39,760
+So D-Wave gives you a little bit of free
+
+634
+00:30:37,039 --> 00:30:42,320
+uh computing time. Um, a few years ago
+
+635
+00:30:39,760 --> 00:30:45,600
+it was 1 minute uh per month that you
+
+636
+00:30:42,320 --> 00:30:47,120
+got free of charge to run your code. Now
+
+637
+00:30:45,600 --> 00:30:49,120
+it's probably a little bit more than one
+
+638
+00:30:47,120 --> 00:30:52,080
+minute but you can buy more computing
+
+639
+00:30:49,120 --> 00:30:54,640
+time and with D-Wave you could run this
+
+640
+00:30:52,080 --> 00:30:57,120
+for example through some sort of Jupiter
+
+641
+00:30:54,640 --> 00:31:00,720
+notebook in which you write your Python
+
+642
+00:30:57,120 --> 00:31:04,000
+code you use a library for the quantum
+
+643
+00:31:00,720 --> 00:31:05,919
+mechanical operations. So uh we will see
+
+644
+00:31:04,000 --> 00:31:08,559
+these quantum mechanical operations
+
+645
+00:31:05,919 --> 00:31:11,120
+later in this course and you would then
+
+646
+00:31:08,559 --> 00:31:13,440
+run this Jupiter notebook and the
+
+647
+00:31:11,120 --> 00:31:16,559
+quantum mechanical operations would be
+
+648
+00:31:13,440 --> 00:31:20,159
+run on a real quantum computer that is
+
+649
+00:31:16,559 --> 00:31:22,640
+hosted by Dwave and that access time
+
+650
+00:31:20,159 --> 00:31:25,840
+would count towards your minute. So if
+
+651
+00:31:22,640 --> 00:31:28,640
+you run one computation maybe it takes
+
+652
+00:31:25,840 --> 00:31:31,600
+uh half a second on a quantum computer.
+
+653
+00:31:28,640 --> 00:31:34,480
+So you have used like half a percent of
+
+654
+00:31:31,600 --> 00:31:36,320
+your uh computing time this month but
+
+655
+00:31:34,480 --> 00:31:38,960
+you can get more time you can buy more
+
+656
+00:31:36,320 --> 00:31:41,039
+time whatever and this is not a
+
+657
+00:31:38,960 --> 00:31:44,320
+promotion for D-Wave there are lots of
+
+658
+00:31:41,039 --> 00:31:46,320
+other vendors too and we will see this
+
+659
+00:31:44,320 --> 00:31:49,120
+um later in this course which other
+
+660
+00:31:46,320 --> 00:31:51,679
+vendors are available like IBM and so
+
+661
+00:31:49,120 --> 00:31:53,919
+forth um but they offer all the same
+
+662
+00:31:51,679 --> 00:31:56,399
+thing that you can get free computing
+
+663
+00:31:53,919 --> 00:32:00,320
+time and you can buy more computing time
+
+664
+00:31:56,399 --> 00:32:02,960
+if needed. Now we'll come a little bit
+
+665
+00:32:00,320 --> 00:32:05,279
+to the organization of this course. Um
+
+666
+00:32:02,960 --> 00:32:07,760
+what I do in all of my courses is this
+
+667
+00:32:05,279 --> 00:32:10,080
+map. It's a map of computer science.
+
+668
+00:32:07,760 --> 00:32:13,679
+It's not from me. Um but I found this
+
+669
+00:32:10,080 --> 00:32:16,159
+years ago. Um and I think it provides a
+
+670
+00:32:13,679 --> 00:32:19,679
+very good overview about what computer
+
+671
+00:32:16,159 --> 00:32:22,640
+science looks like as a whole. And then
+
+672
+00:32:19,679 --> 00:32:24,720
+um I always highlight the areas that we
+
+673
+00:32:22,640 --> 00:32:27,760
+will address in this course. So I've
+
+674
+00:32:24,720 --> 00:32:30,640
+just highlighted some areas. And after
+
+675
+00:32:27,760 --> 00:32:35,279
+this I zoom in to the areas that are
+
+676
+00:32:30,640 --> 00:32:38,080
+relevant. So the course is about
+
+677
+00:32:35,279 --> 00:32:40,240
+reducing computational complexity of
+
+678
+00:32:38,080 --> 00:32:43,200
+certain problems.
+
+679
+00:32:40,240 --> 00:32:45,840
+For that we need certain parts from
+
+680
+00:32:43,200 --> 00:32:48,240
+theoretical computer science. There are
+
+681
+00:32:45,840 --> 00:32:51,039
+some links to information theory, some
+
+682
+00:32:48,240 --> 00:32:53,679
+impact on cryptography. We actually do
+
+683
+00:32:51,039 --> 00:32:56,799
+superco computing uh because we can get
+
+684
+00:32:53,679 --> 00:33:00,000
+massive speed ups using um
+
+685
+00:32:56,799 --> 00:33:03,120
+parallelization and quantum mechanics.
+
+686
+00:33:00,000 --> 00:33:05,360
+Um we will look into algorithms. We will
+
+687
+00:33:03,120 --> 00:33:07,200
+also look into machine learning
+
+688
+00:33:05,360 --> 00:33:09,679
+applications because all of this can be
+
+689
+00:33:07,200 --> 00:33:12,399
+applied to machine learning as well and
+
+690
+00:33:09,679 --> 00:33:15,360
+to some degree this we can also do uh
+
+691
+00:33:12,399 --> 00:33:17,600
+computational physics. So that's from
+
+692
+00:33:15,360 --> 00:33:20,399
+the map of computer science what we are
+
+693
+00:33:17,600 --> 00:33:23,120
+doing in this course. And now what is
+
+694
+00:33:20,399 --> 00:33:24,960
+all the course about? Um I've just
+
+695
+00:33:23,120 --> 00:33:27,600
+motivated you a little bit with the
+
+696
+00:33:24,960 --> 00:33:29,840
+quantum search problem, the blackbox
+
+697
+00:33:27,600 --> 00:33:32,399
+search problem that we can speed this
+
+698
+00:33:29,840 --> 00:33:35,519
+up. So this course provides an
+
+699
+00:33:32,399 --> 00:33:38,399
+introduction to quantum computing and
+
+700
+00:33:35,519 --> 00:33:40,559
+far more than just a blackbox search. Uh
+
+701
+00:33:38,399 --> 00:33:42,559
+there will be a balance of theory and
+
+702
+00:33:40,559 --> 00:33:44,480
+applications. The first few weeks will
+
+703
+00:33:42,559 --> 00:33:48,880
+be a lot of theory and then we'll turn
+
+704
+00:33:44,480 --> 00:33:51,679
+this into um applications in computing
+
+705
+00:33:48,880 --> 00:33:54,320
+and the field of quantum computing is at
+
+706
+00:33:51,679 --> 00:33:57,519
+an early stage. So at the moment there's
+
+707
+00:33:54,320 --> 00:33:59,519
+a limited amount of jobs but you're
+
+708
+00:33:57,519 --> 00:34:01,279
+you're a student today and you're
+
+709
+00:33:59,519 --> 00:34:03,440
+graduating in the next few years and
+
+710
+00:34:01,279 --> 00:34:06,159
+you'll be working for the next 40 or 50
+
+711
+00:34:03,440 --> 00:34:09,520
+years and the field of quantum computing
+
+712
+00:34:06,159 --> 00:34:13,040
+will evolve and possibly become more
+
+713
+00:34:09,520 --> 00:34:15,119
+mainstream in the next few decades. So I
+
+714
+00:34:13,040 --> 00:34:17,520
+today want to prepare you for this
+
+715
+00:34:15,119 --> 00:34:19,520
+quantum future. So you will also have
+
+716
+00:34:17,520 --> 00:34:22,000
+transferable skills so you can better
+
+717
+00:34:19,520 --> 00:34:24,079
+understand new methods and how to use
+
+718
+00:34:22,000 --> 00:34:26,399
+them. We will look at some current
+
+719
+00:34:24,079 --> 00:34:29,119
+research problems and discuss where
+
+720
+00:34:26,399 --> 00:34:31,280
+quantum computing might be heading to.
+
+721
+00:34:29,119 --> 00:34:33,119
+Uh quantum computing is extremely
+
+722
+00:34:31,280 --> 00:34:36,879
+helpful but there are some challenges.
+
+723
+00:34:33,119 --> 00:34:38,800
+We'll discuss them and
+
+724
+00:34:36,879 --> 00:34:42,320
+over the next few years, over the next
+
+725
+00:34:38,800 --> 00:34:45,280
+few decades, as the field is evolving,
+
+726
+00:34:42,320 --> 00:34:48,159
+you have the skills to follow this
+
+727
+00:34:45,280 --> 00:34:50,399
+transformation and make a career in
+
+728
+00:34:48,159 --> 00:34:52,079
+quantum computing. And who knows, maybe
+
+729
+00:34:50,399 --> 00:34:54,399
+if you're graduating in two or three
+
+730
+00:34:52,079 --> 00:34:56,159
+years, the field may have already
+
+731
+00:34:54,399 --> 00:34:58,960
+developed further and there may be more
+
+732
+00:34:56,159 --> 00:35:01,119
+opportunities. So it's a little bit more
+
+733
+00:34:58,960 --> 00:35:03,440
+of an outlook but a lot of companies
+
+734
+00:35:01,119 --> 00:35:06,960
+they are starting to look slowly for
+
+735
+00:35:03,440 --> 00:35:10,079
+quantum experts to find potentials for
+
+736
+00:35:06,960 --> 00:35:12,640
+quantum computers in their companies and
+
+737
+00:35:10,079 --> 00:35:14,720
+there's a limited amount of people who
+
+738
+00:35:12,640 --> 00:35:17,520
+know who know how to do this. So maybe
+
+739
+00:35:14,720 --> 00:35:21,359
+this course uh can prepare you for that
+
+740
+00:35:17,520 --> 00:35:24,400
+future as well. Now what do you need to
+
+741
+00:35:21,359 --> 00:35:27,200
+succeed in this course? Um
+
+742
+00:35:24,400 --> 00:35:30,000
+the more you know obviously the better.
+
+743
+00:35:27,200 --> 00:35:32,000
+What you need is the most important part
+
+744
+00:35:30,000 --> 00:35:33,520
+mathematics in particular linear
+
+745
+00:35:32,000 --> 00:35:36,560
+algebra.
+
+746
+00:35:33,520 --> 00:35:39,359
+Um and we'll do a lot of linear algebra
+
+747
+00:35:36,560 --> 00:35:42,320
+in this course. So matrices vectors and
+
+748
+00:35:39,359 --> 00:35:44,960
+all of that. If you should know at least
+
+749
+00:35:42,320 --> 00:35:46,560
+a little bit of programming. Um if you
+
+750
+00:35:44,960 --> 00:35:48,480
+know Python that's good because we're
+
+751
+00:35:46,560 --> 00:35:51,760
+going to have some lab problems later in
+
+752
+00:35:48,480 --> 00:35:53,760
+the term. And the more you know about
+
+753
+00:35:51,760 --> 00:35:58,480
+algorithms and data structures and
+
+754
+00:35:53,760 --> 00:36:00,880
+complexity the better. Um we will not
+
+755
+00:35:58,480 --> 00:36:02,560
+look too much into fundamental
+
+756
+00:36:00,880 --> 00:36:04,880
+algorithms
+
+757
+00:36:02,560 --> 00:36:08,000
+from classic computing but if you know
+
+758
+00:36:04,880 --> 00:36:10,400
+complexity and efficiency of algorithms
+
+759
+00:36:08,000 --> 00:36:13,680
+obviously that's helpful when we try to
+
+760
+00:36:10,400 --> 00:36:16,320
+build new algorithms in this course. Um
+
+761
+00:36:13,680 --> 00:36:18,720
+if you have any issues with these
+
+762
+00:36:16,320 --> 00:36:23,040
+prerequisites ask for help in class.
+
+763
+00:36:18,720 --> 00:36:26,079
+I'll be happy to help and um because the
+
+764
+00:36:23,040 --> 00:36:29,119
+foundations are not that difficult and a
+
+765
+00:36:26,079 --> 00:36:31,359
+lot of these quantum algorithms uh we
+
+766
+00:36:29,119 --> 00:36:33,920
+will all build it from scratch and start
+
+767
+00:36:31,359 --> 00:36:35,680
+with the quantum mechanical effects. So
+
+768
+00:36:33,920 --> 00:36:37,040
+all you need is the ma maths at the
+
+769
+00:36:35,680 --> 00:36:40,079
+moment. You don't need to know about
+
+770
+00:36:37,040 --> 00:36:43,760
+quantum yet. We'll explore all of this
+
+771
+00:36:40,079 --> 00:36:45,839
+on our own in the next few weeks. So
+
+772
+00:36:43,760 --> 00:36:49,079
+what is this uh what is the workload of
+
+773
+00:36:45,839 --> 00:36:49,079
+this course?
+
+774
+00:36:50,640 --> 00:36:56,800
+The course is available
+
+775
+00:36:54,720 --> 00:36:59,040
+um to everyone
+
+776
+00:36:56,800 --> 00:37:00,880
+at our university. So if you're from
+
+777
+00:36:59,040 --> 00:37:02,640
+computer science, that's cool. If you're
+
+778
+00:37:00,880 --> 00:37:05,280
+from engineering,
+
+779
+00:37:02,640 --> 00:37:08,079
+even if you're from business, uh this
+
+780
+00:37:05,280 --> 00:37:11,280
+course is available to you as an
+
+781
+00:37:08,079 --> 00:37:12,800
+elective. And because it's open to
+
+782
+00:37:11,280 --> 00:37:14,960
+everyone,
+
+783
+00:37:12,800 --> 00:37:16,960
+um, we do this on Friday afternoons
+
+784
+00:37:14,960 --> 00:37:19,440
+because we have we have multiple
+
+785
+00:37:16,960 --> 00:37:22,160
+campuses, we have so many decree
+
+786
+00:37:19,440 --> 00:37:25,520
+programs. So it's most easy to schedule
+
+787
+00:37:22,160 --> 00:37:29,119
+this on Friday afternoons.
+
+788
+00:37:25,520 --> 00:37:31,440
+Um we do this lecture online and there
+
+789
+00:37:29,119 --> 00:37:33,599
+will be also some lab problems later in
+
+790
+00:37:31,440 --> 00:37:36,880
+the term which you can run on a real
+
+791
+00:37:33,599 --> 00:37:40,880
+quantum computer and the lecture is on
+
+792
+00:37:36,880 --> 00:37:42,960
+Fridays from 2 to 5 sometimes including
+
+793
+00:37:40,880 --> 00:37:45,280
+today we finish before 5 because
+
+794
+00:37:42,960 --> 00:37:50,079
+otherwise sometimes the workload or the
+
+795
+00:37:45,280 --> 00:37:52,320
+content is just too much to grasp and um
+
+796
+00:37:50,079 --> 00:37:55,200
+but up to three hours on Friday
+
+797
+00:37:52,320 --> 00:37:58,880
+afternoons uh this course carries is
+
+798
+00:37:55,200 --> 00:38:02,800
+five credit points. So five ects
+
+799
+00:37:58,880 --> 00:38:05,280
+and as you know one ects carries 30
+
+800
+00:38:02,800 --> 00:38:08,880
+hours of workload in average. That's
+
+801
+00:38:05,280 --> 00:38:10,720
+what accreditation says that means five
+
+802
+00:38:08,880 --> 00:38:13,040
+credit points means the expected
+
+803
+00:38:10,720 --> 00:38:15,920
+workload for this course is something
+
+804
+00:38:13,040 --> 00:38:18,720
+like 150 hours. Some students spend more
+
+805
+00:38:15,920 --> 00:38:22,160
+time some less on it. Um but that's the
+
+806
+00:38:18,720 --> 00:38:25,280
+the average and since a term takes 15
+
+807
+00:38:22,160 --> 00:38:28,000
+weeks that means
+
+808
+00:38:25,280 --> 00:38:31,440
+um just attending a lecture is probably
+
+809
+00:38:28,000 --> 00:38:34,000
+not enough but you need to spend more
+
+810
+00:38:31,440 --> 00:38:36,640
+time per week on it. For example,
+
+811
+00:38:34,000 --> 00:38:38,400
+preparing for the class doing revisions
+
+812
+00:38:36,640 --> 00:38:40,400
+doing further readings and there will be
+
+813
+00:38:38,400 --> 00:38:43,599
+some further readings. uh there will be
+
+814
+00:38:40,400 --> 00:38:45,760
+some lab problems, some exercises and
+
+815
+00:38:43,599 --> 00:38:49,280
+you need to prepare for the examination
+
+816
+00:38:45,760 --> 00:38:52,720
+which is a presentation and um I'll say
+
+817
+00:38:49,280 --> 00:38:55,200
+more about that uh in a moment. So uh
+
+818
+00:38:52,720 --> 00:38:57,119
+that's the workload of the course and as
+
+819
+00:38:55,200 --> 00:39:00,240
+I said some students spend more time on
+
+820
+00:38:57,119 --> 00:39:02,320
+it some less also depends on your uh
+
+821
+00:39:00,240 --> 00:39:03,839
+prior knowledge and your personal
+
+822
+00:39:02,320 --> 00:39:05,839
+preferences.
+
+823
+00:39:03,839 --> 00:39:08,000
+Uh most of the content is available in
+
+824
+00:39:05,839 --> 00:39:10,560
+the slide deck.
+
+825
+00:39:08,000 --> 00:39:13,760
+uh a lot of the calculations I will do
+
+826
+00:39:10,560 --> 00:39:17,599
+them on the through my iPad so on the
+
+827
+00:39:13,760 --> 00:39:19,359
+whiteboard and the examination is a
+
+828
+00:39:17,599 --> 00:39:21,680
+presentation.
+
+829
+00:39:19,359 --> 00:39:24,880
+So the presentations will take place in
+
+830
+00:39:21,680 --> 00:39:26,480
+January and you have seen the dates
+
+831
+00:39:24,880 --> 00:39:28,400
+already
+
+832
+00:39:26,480 --> 00:39:31,599
+um in the iLearn course. So the
+
+833
+00:39:28,400 --> 00:39:34,480
+presentations will take place uh in
+
+834
+00:39:31,599 --> 00:39:37,760
+early January on January the 9th and
+
+835
+00:39:34,480 --> 00:39:40,800
+January the 10th. Um so at the moment
+
+836
+00:39:37,760 --> 00:39:42,880
+you should just pluck that weekend. Um
+
+837
+00:39:40,800 --> 00:39:46,880
+some of you will present on Saturday,
+
+838
+00:39:42,880 --> 00:39:48,560
+some of you on the Sunday. Um but that
+
+839
+00:39:46,880 --> 00:39:50,400
+will be sorted out in a couple of
+
+840
+00:39:48,560 --> 00:39:54,960
+months. So please block the whole
+
+841
+00:39:50,400 --> 00:39:59,160
+weekend for now. And um
+
+842
+00:39:54,960 --> 00:39:59,160
+there's a question here.
+
+843
+00:39:59,200 --> 00:40:08,320
+One student says that he has some exams
+
+844
+00:40:03,119 --> 00:40:12,480
+on January 9th and 10. Um if if you have
+
+845
+00:40:08,320 --> 00:40:15,440
+other exams um
+
+846
+00:40:12,480 --> 00:40:17,760
+well I'm just checking quickly. Um no so
+
+847
+00:40:15,440 --> 00:40:20,480
+I'm just reading your question. So I
+
+848
+00:40:17,760 --> 00:40:24,320
+said the exams are so the presentations
+
+849
+00:40:20,480 --> 00:40:28,480
+are on January the 9th and 10th. Um, one
+
+850
+00:40:24,320 --> 00:40:30,880
+student says he's away um that weekend
+
+851
+00:40:28,480 --> 00:40:32,720
+and if there is a different uh way to do
+
+852
+00:40:30,880 --> 00:40:34,880
+the presentation
+
+853
+00:40:32,720 --> 00:40:37,040
+um unfortunately
+
+854
+00:40:34,880 --> 00:40:40,640
+um that's not possible. All the students
+
+855
+00:40:37,040 --> 00:40:43,359
+need to present that weekend um and we
+
+856
+00:40:40,640 --> 00:40:46,160
+are unable to accommodate for other
+
+857
+00:40:43,359 --> 00:40:47,680
+weekends and we communicated this
+
+858
+00:40:46,160 --> 00:40:49,920
+weekend here at the beginning of the
+
+859
+00:40:47,680 --> 00:40:52,480
+term. So the presentations are only uh
+
+860
+00:40:49,920 --> 00:40:54,320
+possible on the 9th and 10th and it's a
+
+861
+00:40:52,480 --> 00:40:57,119
+lot of students taking the course. So we
+
+862
+00:40:54,320 --> 00:40:59,680
+are unable to reasonably schedule this
+
+863
+00:40:57,119 --> 00:41:02,880
+during the week. Um so this course is
+
+864
+00:40:59,680 --> 00:41:06,800
+taken I think by 140 students. Last year
+
+865
+00:41:02,880 --> 00:41:09,200
+500 students wanted to take it and I'm I
+
+866
+00:41:06,800 --> 00:41:11,280
+would be very happy to host all 500
+
+867
+00:41:09,200 --> 00:41:13,760
+students but the the two weekends is
+
+868
+00:41:11,280 --> 00:41:15,520
+really the maximum we can offer for all
+
+869
+00:41:13,760 --> 00:41:17,839
+the presentations
+
+870
+00:41:15,520 --> 00:41:20,800
+and you know the number of students in
+
+871
+00:41:17,839 --> 00:41:23,440
+this course has doubled every year. Um a
+
+872
+00:41:20,800 --> 00:41:27,040
+few years ago I started with 35 students
+
+873
+00:41:23,440 --> 00:41:30,319
+then 70 wanted to take it then 140 and
+
+874
+00:41:27,040 --> 00:41:32,319
+then we had to cap this at around 140.
+
+875
+00:41:30,319 --> 00:41:35,280
+Um and then the weekend is already quite
+
+876
+00:41:32,319 --> 00:41:39,359
+full. So we're a unable to do any kind
+
+877
+00:41:35,280 --> 00:41:43,119
+of of other days for the presentations.
+
+878
+00:41:39,359 --> 00:41:46,319
+Um and uh but feel free to follow the
+
+879
+00:41:43,119 --> 00:41:49,520
+lecture and the recordings um or take
+
+880
+00:41:46,319 --> 00:41:51,920
+the the examination one year later. So
+
+881
+00:41:49,520 --> 00:41:55,359
+there should be lots of alternatives in
+
+882
+00:41:51,920 --> 00:41:57,520
+case you can't arrange this weekend for
+
+883
+00:41:55,359 --> 00:42:00,240
+it to be free. And we do it as early as
+
+884
+00:41:57,520 --> 00:42:02,480
+possible in January, usually before all
+
+885
+00:42:00,240 --> 00:42:05,040
+the other exams, before a lot of other
+
+886
+00:42:02,480 --> 00:42:08,560
+company events. Uh so we do this
+
+887
+00:42:05,040 --> 00:42:12,160
+directly after the new year holidays are
+
+888
+00:42:08,560 --> 00:42:14,560
+over. Um for the presentations, there
+
+889
+00:42:12,160 --> 00:42:17,359
+will be me plus one of my retired
+
+890
+00:42:14,560 --> 00:42:20,960
+colleagues, uh Professor Kunhard. He was
+
+891
+00:42:17,359 --> 00:42:23,440
+a professor in Deonorf until a year ago,
+
+892
+00:42:20,960 --> 00:42:25,760
+but then he retired. And in the past we
+
+893
+00:42:23,440 --> 00:42:28,000
+taught the course together then he
+
+894
+00:42:25,760 --> 00:42:30,000
+retired and he will be there for the
+
+895
+00:42:28,000 --> 00:42:32,400
+examinations or the marking of the
+
+896
+00:42:30,000 --> 00:42:35,359
+presentations as well. Uh your
+
+897
+00:42:32,400 --> 00:42:37,520
+presentations are done in groups of in
+
+898
+00:42:35,359 --> 00:42:40,560
+groups of two to three students and it's
+
+899
+00:42:37,520 --> 00:42:42,800
+really two to three. You cannot present
+
+900
+00:42:40,560 --> 00:42:44,800
+on your own. You cannot present in a
+
+901
+00:42:42,800 --> 00:42:47,760
+group of four. It's always two to three
+
+902
+00:42:44,800 --> 00:42:51,280
+students. And your presentation topic
+
+903
+00:42:47,760 --> 00:42:53,920
+can be technical or related to business.
+
+904
+00:42:51,280 --> 00:42:56,880
+ideally related to your discipline. So
+
+905
+00:42:53,920 --> 00:42:59,040
+if you study AI, maybe some AI
+
+906
+00:42:56,880 --> 00:43:02,079
+presentation with links to quantum
+
+907
+00:42:59,040 --> 00:43:04,400
+computing or some other quantum
+
+908
+00:43:02,079 --> 00:43:06,560
+algorithm. If you study mechanical
+
+909
+00:43:04,400 --> 00:43:09,440
+engineering, maybe there's some problem
+
+910
+00:43:06,560 --> 00:43:12,880
+in mechanical mechanical engineering,
+
+911
+00:43:09,440 --> 00:43:14,960
+you can apply a quantum computer too. If
+
+912
+00:43:12,880 --> 00:43:17,200
+you're from business, maybe you have
+
+913
+00:43:14,960 --> 00:43:19,599
+some business ideas around quantum
+
+914
+00:43:17,200 --> 00:43:22,000
+computing. So you can pick any topic
+
+915
+00:43:19,599 --> 00:43:24,880
+that you want but if you're from a
+
+916
+00:43:22,000 --> 00:43:27,359
+technical degree program ideally your
+
+917
+00:43:24,880 --> 00:43:31,200
+topic would be technical too um because
+
+918
+00:43:27,359 --> 00:43:34,800
+it should fit your your studies. Um you
+
+919
+00:43:31,200 --> 00:43:38,079
+also need to register for this um
+
+920
+00:43:34,800 --> 00:43:40,960
+examination on Primos but Primos will be
+
+921
+00:43:38,079 --> 00:43:43,200
+available probably sometime in November.
+
+922
+00:43:40,960 --> 00:43:45,040
+So it's not possible yet to sign up for
+
+923
+00:43:43,200 --> 00:43:48,000
+the examination.
+
+924
+00:43:45,040 --> 00:43:50,800
+And um what's important is that this
+
+925
+00:43:48,000 --> 00:43:53,040
+iLearn course uh through which you have
+
+926
+00:43:50,800 --> 00:43:56,000
+also found the link to this uh online
+
+927
+00:43:53,040 --> 00:43:59,440
+lecture the iLearn course you need to be
+
+928
+00:43:56,000 --> 00:44:01,920
+part of the iLearn course also enable in
+
+929
+00:43:59,440 --> 00:44:04,160
+order to be able to present
+
+930
+00:44:01,920 --> 00:44:07,920
+um and we have kept the number of
+
+931
+00:44:04,160 --> 00:44:10,079
+students at 120 or 140 whatever. So only
+
+932
+00:44:07,920 --> 00:44:13,359
+if you have signed up or if you were
+
+933
+00:44:10,079 --> 00:44:16,640
+able to ch to join the ilearn course you
+
+934
+00:44:13,359 --> 00:44:20,000
+can um sign up for a presentation and so
+
+935
+00:44:16,640 --> 00:44:22,400
+forth. So that's important and I wish I
+
+936
+00:44:20,000 --> 00:44:25,920
+could examine 500 students but
+
+937
+00:44:22,400 --> 00:44:28,240
+unfortunately that's not possible. So
+
+938
+00:44:25,920 --> 00:44:30,880
+what is the schedule in the next few
+
+939
+00:44:28,240 --> 00:44:34,240
+months? uh we will have lectures until
+
+940
+00:44:30,880 --> 00:44:36,480
+early December in which we look into all
+
+941
+00:44:34,240 --> 00:44:40,160
+the way from the foundations up to how
+
+942
+00:44:36,480 --> 00:44:43,280
+to program a quantum computer. Um you
+
+943
+00:44:40,160 --> 00:44:45,520
+would then select a topic of your
+
+944
+00:44:43,280 --> 00:44:47,280
+presentation. Maybe you already start
+
+945
+00:44:45,520 --> 00:44:50,240
+thinking about this in October or
+
+946
+00:44:47,280 --> 00:44:53,599
+November as the content of this course
+
+947
+00:44:50,240 --> 00:44:56,720
+becomes uh more clear. Uh you can also
+
+948
+00:44:53,599 --> 00:44:59,359
+find lots of papers on quantum computers
+
+949
+00:44:56,720 --> 00:45:01,359
+for example on Google's colar. So maybe
+
+950
+00:44:59,359 --> 00:45:04,480
+find a publication there that would be
+
+951
+00:45:01,359 --> 00:45:06,800
+interesting for your presentation.
+
+952
+00:45:04,480 --> 00:45:10,560
+In early December we will finalize your
+
+953
+00:45:06,800 --> 00:45:12,960
+seminar topic. So I will announce this
+
+954
+00:45:10,560 --> 00:45:15,440
+um in time in which you would submit
+
+955
+00:45:12,960 --> 00:45:17,680
+your seminar topic and there will be a
+
+956
+00:45:15,440 --> 00:45:19,920
+quick uh proposal presentation in
+
+957
+00:45:17,680 --> 00:45:21,920
+December. or you would just tell us for
+
+958
+00:45:19,920 --> 00:45:24,800
+one or two minutes what your seminar
+
+959
+00:45:21,920 --> 00:45:27,200
+presentation would be about. But uh this
+
+960
+00:45:24,800 --> 00:45:29,440
+will come later. So at the moment we are
+
+961
+00:45:27,200 --> 00:45:31,359
+not really able to talk about the
+
+962
+00:45:29,440 --> 00:45:34,240
+seminar topic yet because we first need
+
+963
+00:45:31,359 --> 00:45:38,640
+to advance with this course. Um and
+
+964
+00:45:34,240 --> 00:45:42,000
+during the term um so after we have uh
+
+965
+00:45:38,640 --> 00:45:45,359
+defined your um topic you can work on
+
+966
+00:45:42,000 --> 00:45:48,240
+your seminar presentation. Um I'll be
+
+967
+00:45:45,359 --> 00:45:50,240
+available for questions and answers. Uh
+
+968
+00:45:48,240 --> 00:45:53,040
+we will also have a few guest lectures
+
+969
+00:45:50,240 --> 00:45:55,200
+maybe two or three guest lectures uh
+
+970
+00:45:53,040 --> 00:45:57,680
+later in the term but this will also be
+
+971
+00:45:55,200 --> 00:45:59,760
+only in November or December because we
+
+972
+00:45:57,680 --> 00:46:02,240
+first need to advance with the
+
+973
+00:45:59,760 --> 00:46:06,160
+foundations and then these presentations
+
+974
+00:46:02,240 --> 00:46:08,400
+will be in January January 9th and 10th
+
+975
+00:46:06,160 --> 00:46:10,960
+and you need to block both dates at the
+
+976
+00:46:08,400 --> 00:46:14,240
+moment. Uh the seminar presentations
+
+977
+00:46:10,960 --> 00:46:17,200
+will only take place on campus uh not
+
+978
+00:46:14,240 --> 00:46:20,240
+online. I wish we could do them online
+
+979
+00:46:17,200 --> 00:46:22,079
+but um frankly this does not work from
+
+980
+00:46:20,240 --> 00:46:23,599
+because it doesn't lead to any kind of
+
+981
+00:46:22,079 --> 00:46:25,839
+discussions.
+
+982
+00:46:23,599 --> 00:46:29,280
+I've had this problem a few years ago in
+
+983
+00:46:25,839 --> 00:46:31,599
+my big data course after co I said if
+
+984
+00:46:29,280 --> 00:46:34,079
+you have an emergency you can still
+
+985
+00:46:31,599 --> 00:46:35,920
+present online we meet on site but you
+
+986
+00:46:34,079 --> 00:46:39,040
+can present online in case you have an
+
+987
+00:46:35,920 --> 00:46:41,839
+emergency and then suddenly uh 40
+
+988
+00:46:39,040 --> 00:46:45,520
+students um claimed their grandma passed
+
+989
+00:46:41,839 --> 00:46:48,640
+away and all of that. So um my big data
+
+990
+00:46:45,520 --> 00:46:50,640
+course you know killed 40 grandmas and I
+
+991
+00:46:48,640 --> 00:46:53,200
+want your grandma to survive the quantum
+
+992
+00:46:50,640 --> 00:46:55,119
+computing course and that's why we will
+
+993
+00:46:53,200 --> 00:46:59,040
+only meet onsite so you don't need any
+
+994
+00:46:55,119 --> 00:47:02,400
+kind of excuses why you can't be onsite.
+
+995
+00:46:59,040 --> 00:47:05,520
+Um, so I wish we could make exceptions,
+
+996
+00:47:02,400 --> 00:47:07,440
+but uh once there are exceptions, people
+
+997
+00:47:05,520 --> 00:47:10,560
+will try to take advantage and it
+
+998
+00:47:07,440 --> 00:47:12,160
+doesn't work uh that way. And maybe
+
+999
+00:47:10,560 --> 00:47:14,640
+don't make jokes about, you know, your
+
+1000
+00:47:12,160 --> 00:47:17,040
+grandma passed away cuz mine just passed
+
+1001
+00:47:14,640 --> 00:47:19,680
+away recently and it's it's not a very
+
+1002
+00:47:17,040 --> 00:47:24,960
+good feeling to be honest. Uh there's
+
+1003
+00:47:19,680 --> 00:47:26,560
+also um you know um a marking scheme um
+
+1004
+00:47:24,960 --> 00:47:29,040
+for your presentation, but that's
+
+1005
+00:47:26,560 --> 00:47:32,240
+something we will discuss in a couple of
+
+1006
+00:47:29,040 --> 00:47:34,240
+weeks because at the moment um we don't
+
+1007
+00:47:32,240 --> 00:47:36,240
+need to think about the marking yet. But
+
+1008
+00:47:34,240 --> 00:47:38,160
+the only mark you get in this course is
+
+1009
+00:47:36,240 --> 00:47:40,240
+from the presentation and that's the
+
+1010
+00:47:38,160 --> 00:47:43,119
+mark of the module. So that's the only
+
+1011
+00:47:40,240 --> 00:47:45,520
+examination and your presentation will
+
+1012
+00:47:43,119 --> 00:47:48,480
+take 15 minutes as a group. There will
+
+1013
+00:47:45,520 --> 00:47:51,599
+be a Q&A session and your mark will
+
+1014
+00:47:48,480 --> 00:47:53,119
+depend on the Q&A as well as uh the rest
+
+1015
+00:47:51,599 --> 00:47:55,119
+of your presentation. But that's
+
+1016
+00:47:53,119 --> 00:47:58,400
+something we'll see in a few weeks. A
+
+1017
+00:47:55,119 --> 00:47:59,839
+lot of students um are very motivated
+
+1018
+00:47:58,400 --> 00:48:01,920
+for this course because it's an
+
+1019
+00:47:59,839 --> 00:48:04,560
+elective. So every year there are plenty
+
+1020
+00:48:01,920 --> 00:48:06,400
+of very good marks, but it's not because
+
+1021
+00:48:04,560 --> 00:48:08,240
+the course is easy. It's because the
+
+1022
+00:48:06,400 --> 00:48:10,960
+students who take this elective are
+
+1023
+00:48:08,240 --> 00:48:14,720
+motivated. And in case you choose that
+
+1024
+00:48:10,960 --> 00:48:16,720
+you drop out from this course, um you
+
+1025
+00:48:14,720 --> 00:48:18,720
+should ideally also leave the iLearn
+
+1026
+00:48:16,720 --> 00:48:21,280
+course so other students can actually
+
+1027
+00:48:18,720 --> 00:48:23,200
+sign up who would be happy to take it.
+
+1028
+00:48:21,280 --> 00:48:24,960
+Yet I hope you will all stay on board
+
+1029
+00:48:23,200 --> 00:48:29,200
+because the course is lots of fun and
+
+1030
+00:48:24,960 --> 00:48:31,200
+you can learn lots of new stuff. And um
+
+1031
+00:48:29,200 --> 00:48:33,200
+you you need to pluck uh this whole
+
+1032
+00:48:31,200 --> 00:48:35,200
+weekend because in December we will
+
+1033
+00:48:33,200 --> 00:48:38,319
+decide whether your presentation is on
+
+1034
+00:48:35,200 --> 00:48:40,800
+Saturday or on Sunday. And the day of
+
+1035
+00:48:38,319 --> 00:48:43,280
+your presentation you need to attend all
+
+1036
+00:48:40,800 --> 00:48:45,280
+the other presentations as well and you
+
+1037
+00:48:43,280 --> 00:48:47,520
+need to be punctual when we start the
+
+1038
+00:48:45,280 --> 00:48:50,559
+day and all of this same rules as with
+
+1039
+00:48:47,520 --> 00:48:52,480
+my other courses. Um so these rules are
+
+1040
+00:48:50,559 --> 00:48:54,319
+also written here but I will not read
+
+1041
+00:48:52,480 --> 00:48:58,480
+them out now rather we will see these
+
+1042
+00:48:54,319 --> 00:49:00,720
+rules um when um when we discuss the
+
+1043
+00:48:58,480 --> 00:49:03,520
+presentation and the marking there's
+
+1044
+00:49:00,720 --> 00:49:06,079
+also a marking scheme how I get to your
+
+1045
+00:49:03,520 --> 00:49:08,000
+mark so it's all very transparent but
+
+1046
+00:49:06,079 --> 00:49:09,920
+we'll see this later in the term when we
+
+1047
+00:49:08,000 --> 00:49:12,400
+actually start thinking about your
+
+1048
+00:49:09,920 --> 00:49:17,520
+presentation so for now just plot that
+
+1049
+00:49:12,400 --> 00:49:19,200
+weekend uh 9th and 10th um this course
+
+1050
+00:49:17,520 --> 00:49:21,200
+is self-contained
+
+1051
+00:49:19,200 --> 00:49:23,839
+But there are still some fantastic
+
+1052
+00:49:21,200 --> 00:49:26,000
+references that I can recommend. A lot
+
+1053
+00:49:23,839 --> 00:49:28,960
+of the content in of this course is
+
+1054
+00:49:26,000 --> 00:49:31,440
+based on this book quantum computing for
+
+1055
+00:49:28,960 --> 00:49:34,480
+computer scientists uh written by
+
+1056
+00:49:31,440 --> 00:49:37,920
+Yanowski and Manucci. Uh they wrote this
+
+1057
+00:49:34,480 --> 00:49:39,760
+book like 18 years ago. And you wonder
+
+1058
+00:49:37,920 --> 00:49:43,119
+well what has happened in these 18
+
+1059
+00:49:39,760 --> 00:49:45,839
+years. The theory has not changed. The
+
+1060
+00:49:43,119 --> 00:49:49,520
+theory is relatively stable.
+
+1061
+00:49:45,839 --> 00:49:52,319
+What has changed since 2008 is obviously
+
+1062
+00:49:49,520 --> 00:49:54,000
+um there are large larger quantum
+
+1063
+00:49:52,319 --> 00:49:55,599
+computers now available. At that time
+
+1064
+00:49:54,000 --> 00:50:00,640
+there wasn't much available in the
+
+1065
+00:49:55,599 --> 00:50:03,280
+market if at all. So for modern concrete
+
+1066
+00:50:00,640 --> 00:50:05,440
+ways how to build a quantum computer and
+
+1067
+00:50:03,280 --> 00:50:07,040
+how to program it we need other
+
+1068
+00:50:05,440 --> 00:50:10,960
+resources. But for the underlying
+
+1069
+00:50:07,040 --> 00:50:12,640
+mathematics um the book is fantastic.
+
+1070
+00:50:10,960 --> 00:50:14,800
+There are also great books on for
+
+1071
+00:50:12,640 --> 00:50:17,599
+example doing uh quantum machine
+
+1072
+00:50:14,800 --> 00:50:20,400
+learning. So using quantum computers for
+
+1073
+00:50:17,599 --> 00:50:23,359
+machine learning. Um there's a very good
+
+1074
+00:50:20,400 --> 00:50:25,359
+book on that and we have anyway more
+
+1075
+00:50:23,359 --> 00:50:28,079
+references than these three books but
+
+1076
+00:50:25,359 --> 00:50:29,680
+they are the primary references. And
+
+1077
+00:50:28,079 --> 00:50:32,400
+then I have a very interesting book
+
+1078
+00:50:29,680 --> 00:50:35,680
+here. It's called uh quantum computing
+
+1079
+00:50:32,400 --> 00:50:38,240
+since democrs. Um written by Scott
+
+1080
+00:50:35,680 --> 00:50:41,280
+Arnson. The book appeared yeah like 13
+
+1081
+00:50:38,240 --> 00:50:43,760
+years ago. This is one of the best books
+
+1082
+00:50:41,280 --> 00:50:46,880
+I have ever read and I'll tell you why.
+
+1083
+00:50:43,760 --> 00:50:49,920
+So Scott Arnzen is a quantum computing
+
+1084
+00:50:46,880 --> 00:50:52,400
+guru very well known in the domain and
+
+1085
+00:50:49,920 --> 00:50:56,240
+he wrote this book which is really the
+
+1086
+00:50:52,400 --> 00:50:58,319
+big picture about computing as a whole.
+
+1087
+00:50:56,240 --> 00:51:00,640
+So not just quantum computing but
+
+1088
+00:50:58,319 --> 00:51:03,520
+generally the theory the theory of
+
+1089
+00:51:00,640 --> 00:51:06,880
+computation. The book addresses quantum
+
+1090
+00:51:03,520 --> 00:51:10,720
+mechanics maybe some AI as well I don't
+
+1091
+00:51:06,880 --> 00:51:13,599
+know. um but also logic and other
+
+1092
+00:51:10,720 --> 00:51:16,319
+mathematics problems and it builds a
+
+1093
+00:51:13,599 --> 00:51:19,680
+very big picture of what computing is
+
+1094
+00:51:16,319 --> 00:51:23,119
+all about and what quantum computers can
+
+1095
+00:51:19,680 --> 00:51:26,400
+do which role they can play in that
+
+1096
+00:51:23,119 --> 00:51:28,960
+field. Uh this book is super
+
+1097
+00:51:26,400 --> 00:51:32,319
+interesting. It's not an easy read and
+
+1098
+00:51:28,960 --> 00:51:35,119
+it assumes quite some knowledge about
+
+1099
+00:51:32,319 --> 00:51:37,520
+computing. But if you really want to get
+
+1100
+00:51:35,119 --> 00:51:39,599
+challenged and learn a lot in addition
+
+1101
+00:51:37,520 --> 00:51:42,400
+to what we are doing in this course,
+
+1102
+00:51:39,599 --> 00:51:45,119
+read this book. It does not contain a
+
+1103
+00:51:42,400 --> 00:51:47,200
+lot of math. It's mainly text, but the
+
+1104
+00:51:45,119 --> 00:51:49,040
+book is terrific. It's not an easy read.
+
+1105
+00:51:47,200 --> 00:51:50,960
+I think I bought the book two years ago
+
+1106
+00:51:49,040 --> 00:51:53,520
+and read it during the summer break and
+
+1107
+00:51:50,960 --> 00:51:55,440
+loved it, but it's not easy. But if you
+
+1108
+00:51:53,520 --> 00:51:58,000
+want to go beyond this course, if you're
+
+1109
+00:51:55,440 --> 00:52:00,720
+super ambitious, that's the book you
+
+1110
+00:51:58,000 --> 00:52:02,319
+should look at. Um, and here are all the
+
+1111
+00:52:00,720 --> 00:52:05,119
+references.
+
+1112
+00:52:02,319 --> 00:52:08,160
+Now, this course is being recorded and
+
+1113
+00:52:05,119 --> 00:52:10,079
+so we have last year's recordings and
+
+1114
+00:52:08,160 --> 00:52:11,680
+last year's recordings are on YouTube.
+
+1115
+00:52:10,079 --> 00:52:14,640
+You have maybe seen the link in the
+
+1116
+00:52:11,680 --> 00:52:17,839
+iLearn course to last year's recordings.
+
+1117
+00:52:14,640 --> 00:52:22,160
+And this year we have some new stuff as
+
+1118
+00:52:17,839 --> 00:52:24,640
+well. Um, there are some new topics. um
+
+1119
+00:52:22,160 --> 00:52:26,880
+some new algorithms that well they're
+
+1120
+00:52:24,640 --> 00:52:28,640
+not new but they were not there before
+
+1121
+00:52:26,880 --> 00:52:31,280
+in this course so we have added them
+
+1122
+00:52:28,640 --> 00:52:34,240
+this year uh there's another lab problem
+
+1123
+00:52:31,280 --> 00:52:37,280
+as well um there are a lot of talks now
+
+1124
+00:52:34,240 --> 00:52:40,000
+about military applications of quantum
+
+1125
+00:52:37,280 --> 00:52:42,800
+computers I have recently written a
+
+1126
+00:52:40,000 --> 00:52:45,119
+publication about this so we will
+
+1127
+00:52:42,800 --> 00:52:47,680
+discuss this I've also advised the
+
+1128
+00:52:45,119 --> 00:52:51,119
+German defense ministry on quantum
+
+1129
+00:52:47,680 --> 00:52:53,920
+computing and quantum technologies
+
+1130
+00:52:51,119 --> 00:52:57,280
+Um and I also have an active role uh
+
+1131
+00:52:53,920 --> 00:52:59,920
+with an organization under the German uh
+
+1132
+00:52:57,280 --> 00:53:03,599
+defense ministry. So I can share some
+
+1133
+00:52:59,920 --> 00:53:08,079
+insights into military applications
+
+1134
+00:53:03,599 --> 00:53:10,559
+and um we can discuss that and um and
+
+1135
+00:53:08,079 --> 00:53:13,119
+then some topics got extended. I've
+
+1136
+00:53:10,559 --> 00:53:14,960
+extended a little bit quantum computer
+
+1137
+00:53:13,119 --> 00:53:17,680
+architectures
+
+1138
+00:53:14,960 --> 00:53:20,000
+um and their physical realizations
+
+1139
+00:53:17,680 --> 00:53:21,920
+and I've extended a bit also the part on
+
+1140
+00:53:20,000 --> 00:53:24,400
+quantum machine learning, quantum
+
+1141
+00:53:21,920 --> 00:53:28,640
+cryptography and so forth. So some new
+
+1142
+00:53:24,400 --> 00:53:31,839
+stuff compared to last year um that um
+
+1143
+00:53:28,640 --> 00:53:34,240
+has evolved and um so it's a little bit
+
+1144
+00:53:31,839 --> 00:53:37,839
+more content but also more insights than
+
+1145
+00:53:34,240 --> 00:53:41,359
+last year. Now there are some further
+
+1146
+00:53:37,839 --> 00:53:43,119
+readings and today uh we're not spending
+
+1147
+00:53:41,359 --> 00:53:46,240
+the whole 3 hours because it's the the
+
+1148
+00:53:43,119 --> 00:53:48,720
+kickoff today but and we are but we're
+
+1149
+00:53:46,240 --> 00:53:50,720
+also not finishing immediately but there
+
+1150
+00:53:48,720 --> 00:53:56,000
+are a couple of things you should read
+
+1151
+00:53:50,720 --> 00:53:57,920
+until next time. Um I
+
+1152
+00:53:56,000 --> 00:54:00,480
+edited a book that appeared with
+
+1153
+00:53:57,920 --> 00:54:03,200
+Springer 6 years ago and the book is
+
+1154
+00:54:00,480 --> 00:54:04,880
+called Innovative Technologies for
+
+1155
+00:54:03,200 --> 00:54:07,680
+Market Leadership and appeared with
+
+1156
+00:54:04,880 --> 00:54:09,760
+Springer. You don't need to buy the book
+
+1157
+00:54:07,680 --> 00:54:12,559
+but in the book is a very interesting
+
+1158
+00:54:09,760 --> 00:54:15,680
+chapter not just on quantum computing
+
+1159
+00:54:12,559 --> 00:54:17,920
+but quantum technologies because quantum
+
+1160
+00:54:15,680 --> 00:54:20,400
+technologies is more than computing for
+
+1161
+00:54:17,920 --> 00:54:23,520
+example quantum sensors and some other
+
+1162
+00:54:20,400 --> 00:54:26,400
+stuff quantum networks and one of my
+
+1163
+00:54:23,520 --> 00:54:29,520
+friends Daniel Aenin he wrote a book
+
+1164
+00:54:26,400 --> 00:54:32,480
+chapter in my book um and Daniel is
+
+1165
+00:54:29,520 --> 00:54:35,280
+actually one of the CTOs of Microsoft so
+
+1166
+00:54:32,480 --> 00:54:38,079
+he's a very um well-known person in the
+
+1167
+00:54:35,280 --> 00:54:40,800
+market uh and he wrote a book chapter in
+
+1168
+00:54:38,079 --> 00:54:44,160
+my book. Um so this book chapter is nine
+
+1169
+00:54:40,800 --> 00:54:46,640
+pages not just computing but in general
+
+1170
+00:54:44,160 --> 00:54:48,640
+some quantum technologies.
+
+1171
+00:54:46,640 --> 00:54:51,040
+So uh this is something you should read
+
+1172
+00:54:48,640 --> 00:54:52,400
+until next time um because it will
+
+1173
+00:54:51,040 --> 00:54:55,839
+provide you a bit with the bigger
+
+1174
+00:54:52,400 --> 00:54:58,240
+picture maybe some terminology and then
+
+1175
+00:54:55,839 --> 00:55:01,440
+um you can more easily grasp what we are
+
+1176
+00:54:58,240 --> 00:55:04,480
+doing in the next lecture. Um so when I
+
+1177
+00:55:01,440 --> 00:55:06,559
+started teaching this course maybe five
+
+1178
+00:55:04,480 --> 00:55:08,319
+years ago or six years ago I don't know
+
+1179
+00:55:06,559 --> 00:55:11,200
+I think five years ago I started with
+
+1180
+00:55:08,319 --> 00:55:13,119
+this course um this was a book chapter I
+
+1181
+00:55:11,200 --> 00:55:16,000
+had always recommended as a further
+
+1182
+00:55:13,119 --> 00:55:19,119
+reading but I also published a new book
+
+1183
+00:55:16,000 --> 00:55:20,640
+last year um and I wrote a chapter in
+
+1184
+00:55:19,119 --> 00:55:22,559
+there as well so the book was a
+
+1185
+00:55:20,640 --> 00:55:24,640
+healthcare book transformation in
+
+1186
+00:55:22,559 --> 00:55:27,359
+healthc care also appeared with Springer
+
+1187
+00:55:24,640 --> 00:55:29,280
+last year uh but in there is a book
+
+1188
+00:55:27,359 --> 00:55:32,079
+chapter that I wrote and it's called
+
+1189
+00:55:29,280 --> 00:55:34,800
+quantum computing largely addresses
+
+1190
+00:55:32,079 --> 00:55:36,640
+foundations, opportunities, challenges
+
+1191
+00:55:34,800 --> 00:55:38,400
+as well as a little bit about
+
+1192
+00:55:36,640 --> 00:55:41,440
+healthcare. But the healthcare part is
+
+1193
+00:55:38,400 --> 00:55:43,280
+not that important to this course. So
+
+1194
+00:55:41,440 --> 00:55:45,599
+that's the book chapter you should read
+
+1195
+00:55:43,280 --> 00:55:47,200
+as well until next time because it tells
+
+1196
+00:55:45,599 --> 00:55:50,559
+you a little bit about the history of
+
+1197
+00:55:47,200 --> 00:55:53,040
+quantum computing and then it comes with
+
+1198
+00:55:50,559 --> 00:55:55,520
+some math. We will discuss all of this
+
+1199
+00:55:53,040 --> 00:55:58,720
+together in the next few months. what
+
+1200
+00:55:55,520 --> 00:56:01,440
+you see in here some of the math um some
+
+1201
+00:55:58,720 --> 00:56:03,440
+of these operations and what's behind
+
+1202
+00:56:01,440 --> 00:56:06,799
+and why quantum computers provide a
+
+1203
+00:56:03,440 --> 00:56:09,440
+speed up some quantum algorithms some
+
+1204
+00:56:06,799 --> 00:56:12,640
+limits of quantum computers all of this
+
+1205
+00:56:09,440 --> 00:56:14,640
+is in here you don't need to fully
+
+1206
+00:56:12,640 --> 00:56:17,119
+understand the book chapter yet but if
+
+1207
+00:56:14,640 --> 00:56:19,119
+you read the book chapter you can get a
+
+1208
+00:56:17,119 --> 00:56:21,760
+little bit of a better understanding
+
+1209
+00:56:19,119 --> 00:56:24,319
+what this course will do in the next few
+
+1210
+00:56:21,760 --> 00:56:26,160
+months and as we discuss these things
+
+1211
+00:56:24,319 --> 00:56:29,440
+maybe you can just go back to the book
+
+1212
+00:56:26,160 --> 00:56:31,839
+chapter for some further revision. Um
+
+1213
+00:56:29,440 --> 00:56:33,760
+there are also some challenges, some
+
+1214
+00:56:31,839 --> 00:56:36,400
+opportunities,
+
+1215
+00:56:33,760 --> 00:56:38,400
+um some applications in healthcare. You
+
+1216
+00:56:36,400 --> 00:56:40,400
+can read them as well, but that's the
+
+1217
+00:56:38,400 --> 00:56:43,359
+minor part. Mainly we care about all
+
+1218
+00:56:40,400 --> 00:56:46,319
+this other stuff here. So um these are
+
+1219
+00:56:43,359 --> 00:56:50,880
+some readings that I recommend you until
+
+1220
+00:56:46,319 --> 00:56:54,400
+next time. And um
+
+1221
+00:56:50,880 --> 00:56:58,640
+now there are some other claims around
+
+1222
+00:56:54,400 --> 00:57:02,319
+quantum computers. Um like like you read
+
+1223
+00:56:58,640 --> 00:57:05,440
+on the news recently that AI was evil,
+
+1224
+00:57:02,319 --> 00:57:07,599
+AI was getting out of control. The same
+
+1225
+00:57:05,440 --> 00:57:10,319
+people who make the same claims about
+
+1226
+00:57:07,599 --> 00:57:12,480
+quantum computers that quantum computers
+
+1227
+00:57:10,319 --> 00:57:15,119
+were dangerous. They would turn out of
+
+1228
+00:57:12,480 --> 00:57:18,000
+control and they would end the world.
+
+1229
+00:57:15,119 --> 00:57:21,680
+Surprisingly such articles get published
+
+1230
+00:57:18,000 --> 00:57:24,480
+on the internet um and mainly the
+
+1231
+00:57:21,680 --> 00:57:28,880
+authors behind them if you look into
+
+1232
+00:57:24,480 --> 00:57:31,119
+their um CV they have no background in
+
+1233
+00:57:28,880 --> 00:57:33,359
+science they are like from you know
+
+1234
+00:57:31,119 --> 00:57:36,160
+foreign policy
+
+1235
+00:57:33,359 --> 00:57:38,000
+um I don't know politics and they
+
+1236
+00:57:36,160 --> 00:57:41,200
+suddenly claim there are quantum
+
+1237
+00:57:38,000 --> 00:57:43,440
+computer experts and claim it all turns
+
+1238
+00:57:41,200 --> 00:57:47,040
+evil. I don't know who reads that kind
+
+1239
+00:57:43,440 --> 00:57:49,440
+of stuff. Um I I think such articles are
+
+1240
+00:57:47,040 --> 00:57:51,920
+a disaster but some people make these
+
+1241
+00:57:49,440 --> 00:57:54,480
+claims. U feel free to read such
+
+1242
+00:57:51,920 --> 00:57:56,319
+articles. I've just put that here. I
+
+1243
+00:57:54,480 --> 00:57:58,880
+personally don't think that quantum
+
+1244
+00:57:56,319 --> 00:58:02,160
+computers are dangerous. It's just a
+
+1245
+00:57:58,880 --> 00:58:04,480
+computational tool that we can use to
+
+1246
+00:58:02,160 --> 00:58:08,079
+solve certain computational problems
+
+1247
+00:58:04,480 --> 00:58:10,160
+faster. Not all but some. But it has
+
+1248
+00:58:08,079 --> 00:58:12,079
+massive impact for example on
+
+1249
+00:58:10,160 --> 00:58:15,200
+encryption. But I don't think quantum
+
+1250
+00:58:12,079 --> 00:58:17,599
+computers are dangerous because they're
+
+1251
+00:58:15,200 --> 00:58:20,480
+not turning evil. They're not conscious.
+
+1252
+00:58:17,599 --> 00:58:23,119
+But yes, maybe we can crack some
+
+1253
+00:58:20,480 --> 00:58:25,440
+encryption methods much faster. That's
+
+1254
+00:58:23,119 --> 00:58:29,839
+the so-called shores algorithm that we
+
+1255
+00:58:25,440 --> 00:58:32,400
+will see. And as quantum computers get
+
+1256
+00:58:29,839 --> 00:58:34,720
+bigger in the next years and decades,
+
+1257
+00:58:32,400 --> 00:58:37,359
+they have more cubits and we can apply
+
+1258
+00:58:34,720 --> 00:58:40,240
+them to bigger problems. And yes, we
+
+1259
+00:58:37,359 --> 00:58:42,640
+could use them to crack encryption.
+
+1260
+00:58:40,240 --> 00:58:45,040
+Today's encryption can be cracked in the
+
+1261
+00:58:42,640 --> 00:58:47,839
+future with bigger quantum computers in
+
+1262
+00:58:45,040 --> 00:58:50,480
+a very short amount of time possibly
+
+1263
+00:58:47,839 --> 00:58:53,520
+using that shorce algorithm. But the
+
+1264
+00:58:50,480 --> 00:58:56,799
+good news is there are already quantum
+
+1265
+00:58:53,520 --> 00:58:58,559
+safe or or postquantum encryption
+
+1266
+00:58:56,799 --> 00:59:02,240
+methods.
+
+1267
+00:58:58,559 --> 00:59:05,440
+So stepbystep IT vendors are migrating.
+
+1268
+00:59:02,240 --> 00:59:07,839
+For example, Apple has migrated or
+
+1269
+00:59:05,440 --> 00:59:10,240
+planning or I think it's already done
+
+1270
+00:59:07,839 --> 00:59:12,640
+the IME messages to postquantum
+
+1271
+00:59:10,240 --> 00:59:15,119
+encryption and these postquantum
+
+1272
+00:59:12,640 --> 00:59:17,200
+encryption methods they are quantum
+
+1273
+00:59:15,119 --> 00:59:20,000
+safe. So even if we have bigger quantum
+
+1274
+00:59:17,200 --> 00:59:23,119
+computers we cannot efficiently crack
+
+1275
+00:59:20,000 --> 00:59:25,280
+these new encryption techniques.
+
+1276
+00:59:23,119 --> 00:59:27,200
+Do we have any students here from cyber
+
+1277
+00:59:25,280 --> 00:59:31,200
+security? Because we also have a cyber
+
+1278
+00:59:27,200 --> 00:59:33,119
+security program. If so, maybe just um
+
+1279
+00:59:31,200 --> 00:59:35,599
+raise your thumb. Yes. So there are
+
+1280
+00:59:33,119 --> 00:59:38,000
+students here from from cyber security.
+
+1281
+00:59:35,599 --> 00:59:40,160
+So that that that's cool. Um so maybe
+
+1282
+00:59:38,000 --> 00:59:42,480
+your seminar topic would address some of
+
+1283
+00:59:40,160 --> 00:59:45,520
+this stuff for example. And the good
+
+1284
+00:59:42,480 --> 00:59:47,839
+news is uh two years ago NIST which is
+
+1285
+00:59:45,520 --> 00:59:52,079
+the National Institute of Standards and
+
+1286
+00:59:47,839 --> 00:59:54,480
+Technologies in the US uh they have um
+
+1287
+00:59:52,079 --> 00:59:58,400
+created certain standards which are a
+
+1288
+00:59:54,480 --> 01:00:00,240
+couple of um encryption algorithms that
+
+1289
+00:59:58,400 --> 01:00:02,640
+are really postquantum and they have
+
+1290
+01:00:00,240 --> 01:00:05,200
+been checked and triple checked by lots
+
+1291
+01:00:02,640 --> 01:00:06,720
+of experts and they appear to be quantum
+
+1292
+01:00:05,200 --> 01:00:08,720
+safe
+
+1293
+01:00:06,720 --> 01:00:12,000
+and those are now the ones that vendors
+
+1294
+01:00:08,720 --> 01:00:14,160
+are starting to implement and deploy.
+
+1295
+01:00:12,000 --> 01:00:16,640
+So once we reach that day where we have
+
+1296
+01:00:14,160 --> 01:00:18,319
+much bigger quantum computers, no one
+
+1297
+01:00:16,640 --> 01:00:20,160
+really knows when that day is happening
+
+1298
+01:00:18,319 --> 01:00:22,640
+but will be happening at some point.
+
+1299
+01:00:20,160 --> 01:00:25,839
+Probably we have already migrated
+
+1300
+01:00:22,640 --> 01:00:29,440
+today's encryption to new encryption.
+
+1301
+01:00:25,839 --> 01:00:32,240
+That's the only real threat I see from
+
+1302
+01:00:29,440 --> 01:00:34,960
+quantum computers. But that still does
+
+1303
+01:00:32,240 --> 01:00:37,680
+not make quantum computers dangerous.
+
+1304
+01:00:34,960 --> 01:00:40,160
+It's rather a tool and we as humans can
+
+1305
+01:00:37,680 --> 01:00:42,799
+use the tool in the right or wrong way.
+
+1306
+01:00:40,160 --> 01:00:44,960
+But if we can use that tool to train
+
+1307
+01:00:42,799 --> 01:00:48,319
+machine learning models faster, if we
+
+1308
+01:00:44,960 --> 01:00:51,359
+use that tool so we can combat disease,
+
+1309
+01:00:48,319 --> 01:00:53,520
+I think that's very helpful. So that's
+
+1310
+01:00:51,359 --> 01:00:55,520
+the introductory chapter and I want to
+
+1311
+01:00:53,520 --> 01:00:58,000
+know from you if you have any questions
+
+1312
+01:00:55,520 --> 01:01:00,559
+about the course so far, be it about the
+
+1313
+01:00:58,000 --> 01:01:04,640
+organization or the content. If so,
+
+1314
+01:01:00,559 --> 01:01:06,720
+maybe uh just raise your your hand so I
+
+1315
+01:01:04,640 --> 01:01:09,680
+can wait for you and you can either turn
+
+1316
+01:01:06,720 --> 01:01:15,079
+on your mic or send a question here in
+
+1317
+01:01:09,680 --> 01:01:15,079
+the chat if there are any questions.
+
+1318
+01:01:17,839 --> 01:01:21,280
+So, there don't seem to be any
+
+1319
+01:01:19,200 --> 01:01:23,200
+questions. If you still have one, just
+
+1320
+01:01:21,280 --> 01:01:26,200
+send Yeah, we got a hand raised. So
+
+1321
+01:01:23,200 --> 01:01:26,200
+please
+
+1322
+01:01:28,160 --> 01:01:32,640
+you can unmute your mic or send a
+
+1323
+01:01:30,240 --> 01:01:35,640
+question here in the in the chat as you
+
+1324
+01:01:32,640 --> 01:01:35,640
+prefer.
+
+1325
+01:01:38,960 --> 01:01:44,079
+Problems with linear algebra. Yes. Uh we
+
+1326
+01:01:41,839 --> 01:01:46,640
+will address this. So how maybe you can
+
+1327
+01:01:44,079 --> 01:01:49,119
+tell us how far are you in your studies?
+
+1328
+01:01:46,640 --> 01:01:52,359
+Um then I just understand your case a
+
+1329
+01:01:49,119 --> 01:01:52,359
+little bit better.
+
+1330
+01:01:53,040 --> 01:01:56,319
+Not sure if you are the one who wrote
+
+1331
+01:01:54,640 --> 01:01:57,839
+before that you are from these
+
+1332
+01:01:56,319 --> 01:01:59,760
+pre-studies
+
+1333
+01:01:57,839 --> 01:02:02,160
+or something but if you can tell us how
+
+1334
+01:01:59,760 --> 01:02:07,960
+far you are in your studies
+
+1335
+01:02:02,160 --> 01:02:07,960
+um I can provide better help
+
+1336
+01:02:10,960 --> 01:02:16,119
+and I'll just wait for you for a moment.
+
+1337
+01:02:19,119 --> 01:02:26,000
+Um meanwhile while I wait for your
+
+1338
+01:02:21,760 --> 01:02:29,040
+question I'll say a few things. So um so
+
+1339
+01:02:26,000 --> 01:02:32,799
+you know vectors a bit but you can't
+
+1340
+01:02:29,040 --> 01:02:38,400
+understand matrices. Um we'll provide
+
+1341
+01:02:32,799 --> 01:02:42,640
+references to this very quickly. So um
+
+1342
+01:02:38,400 --> 01:02:44,559
+what we need now in this course is a lot
+
+1343
+01:02:42,640 --> 01:02:47,839
+of linear algebra. So it's good you
+
+1344
+01:02:44,559 --> 01:02:51,040
+asked early about the linear algebra.
+
+1345
+01:02:47,839 --> 01:02:53,200
+And most students who take this course
+
+1346
+01:02:51,040 --> 01:02:55,680
+um are usually in their second year or
+
+1347
+01:02:53,200 --> 01:02:58,799
+later. So they have had plenty of linear
+
+1348
+01:02:55,680 --> 01:03:00,880
+algebra already. So this course will not
+
+1349
+01:02:58,799 --> 01:03:02,880
+provide an in-depth introduction to
+
+1350
+01:03:00,880 --> 01:03:06,079
+linear algebra. But I'm still happy to
+
+1351
+01:03:02,880 --> 01:03:08,960
+help. Don't worry. Um what we do in this
+
+1352
+01:03:06,079 --> 01:03:11,520
+course is we use linear algebra but we
+
+1353
+01:03:08,960 --> 01:03:16,000
+don't put real numbers in them but we
+
+1354
+01:03:11,520 --> 01:03:17,839
+put in complex numbers. So um complex
+
+1355
+01:03:16,000 --> 01:03:20,079
+numbers, who of you feels okay with
+
+1356
+01:03:17,839 --> 01:03:23,039
+complex numbers? Maybe thumbs up or
+
+1357
+01:03:20,079 --> 01:03:26,240
+thumbs down. It's also something that
+
+1358
+01:03:23,039 --> 01:03:29,440
+was discussed in your first year um in
+
+1359
+01:03:26,240 --> 01:03:31,839
+your math course. If you've never if you
+
+1360
+01:03:29,440 --> 01:03:36,760
+have problems with complex numbers, uh
+
+1361
+01:03:31,839 --> 01:03:36,760
+don't be shy. Let us know. Um
+
+1362
+01:03:37,280 --> 01:03:44,640
+and again, that's no problem. Um so we
+
+1363
+01:03:42,559 --> 01:03:46,640
+need complex numbers in this course
+
+1364
+01:03:44,640 --> 01:03:49,039
+because then we take them and we put
+
+1365
+01:03:46,640 --> 01:03:52,079
+them into vectors and matrices because
+
+1366
+01:03:49,039 --> 01:03:55,119
+you so far you have always put um real
+
+1367
+01:03:52,079 --> 01:03:58,880
+numbers into your vectors and matrices
+
+1368
+01:03:55,119 --> 01:04:02,960
+uh but but this time uh we will plug in
+
+1369
+01:03:58,880 --> 01:04:07,839
+um complex numbers and um I'll show you
+
+1370
+01:04:02,960 --> 01:04:10,079
+this in a moment and um and for that we
+
+1371
+01:04:07,839 --> 01:04:13,760
+need to revise the complex numbers. us
+
+1372
+01:04:10,079 --> 01:04:16,640
+and then we plug them in. Um I also want
+
+1373
+01:04:13,760 --> 01:04:19,440
+to say one thing about the course
+
+1374
+01:04:16,640 --> 01:04:22,079
+recordings. Um
+
+1375
+01:04:19,440 --> 01:04:24,720
+everything I'm saying today
+
+1376
+01:04:22,079 --> 01:04:27,760
+or most of it I have said last year
+
+1377
+01:04:24,720 --> 01:04:31,200
+already. So you find this is actually
+
+1378
+01:04:27,760 --> 01:04:34,880
+last year's recordings um of what we did
+
+1379
+01:04:31,200 --> 01:04:37,839
+last year. uh last year um we had a very
+
+1380
+01:04:34,880 --> 01:04:40,960
+famous guest lecturer uh concretely rol
+
+1381
+01:04:37,839 --> 01:04:43,760
+foyer um so I don't know if any of you
+
+1382
+01:04:40,960 --> 01:04:45,839
+has ever visited CERN in Geneva so the
+
+1383
+01:04:43,760 --> 01:04:49,760
+European organization for nuclear
+
+1384
+01:04:45,839 --> 01:04:52,480
+research um which is a worldleading
+
+1385
+01:04:49,760 --> 01:04:55,200
+particle physics laboratory with the big
+
+1386
+01:04:52,480 --> 01:04:58,319
+uh particle accelerators um I worked
+
+1387
+01:04:55,200 --> 01:05:00,880
+there in the past for three years um at
+
+1388
+01:04:58,319 --> 01:05:02,880
+an earlier stage in my career and last
+
+1389
+01:05:00,880 --> 01:05:05,039
+year we had royal Hoya, the former
+
+1390
+01:05:02,880 --> 01:05:07,440
+director general, so the former boss of
+
+1391
+01:05:05,039 --> 01:05:09,440
+CERN, and he gave a guest lecture in the
+
+1392
+01:05:07,440 --> 01:05:13,280
+quantum computing course, talked about
+
+1393
+01:05:09,440 --> 01:05:16,160
+more some general uh stuff from CERN and
+
+1394
+01:05:13,280 --> 01:05:19,760
+quantum mechanics. But you may find this
+
+1395
+01:05:16,160 --> 01:05:22,319
+recording interesting uh cuz uh I'm just
+
+1396
+01:05:19,760 --> 01:05:25,520
+very proud that we could have Rol as a
+
+1397
+01:05:22,319 --> 01:05:28,799
+guest lecturer since he is extremely
+
+1398
+01:05:25,520 --> 01:05:31,520
+busy despite his retirement. uh he
+
+1399
+01:05:28,799 --> 01:05:34,400
+retired from CERN like 10 years ago but
+
+1400
+01:05:31,520 --> 01:05:36,480
+he ran the whole place. So was cool that
+
+1401
+01:05:34,400 --> 01:05:39,440
+he was here uh or joined this course as
+
+1402
+01:05:36,480 --> 01:05:44,160
+a guest lecturer. Um so you can see all
+
+1403
+01:05:39,440 --> 01:05:49,359
+these uh recordings from uh last year
+
+1404
+01:05:44,160 --> 01:05:52,880
+and um we will now look
+
+1405
+01:05:49,359 --> 01:05:56,319
+into um complex numbers and complex
+
+1406
+01:05:52,880 --> 01:05:58,720
+vector spaces. Um I also want to update
+
+1407
+01:05:56,319 --> 01:06:00,079
+you with a quick uh or I want to provide
+
+1408
+01:05:58,720 --> 01:06:03,839
+you a quick update about the
+
+1409
+01:06:00,079 --> 01:06:06,400
+organization. So um we will only meet in
+
+1410
+01:06:03,839 --> 01:06:08,880
+two weeks again and I'll tell you why.
+
+1411
+01:06:06,400 --> 01:06:11,680
+Uh next week I'm away. Uh next week I'm
+
+1412
+01:06:08,880 --> 01:06:14,480
+at a science conference in Vietnam. Uh
+
+1413
+01:06:11,680 --> 01:06:16,799
+so I'm flying there next week and given
+
+1414
+01:06:14,480 --> 01:06:20,079
+the time zone difference and my schedule
+
+1415
+01:06:16,799 --> 01:06:22,160
+in Vietnam um
+
+1416
+01:06:20,079 --> 01:06:24,319
+uh I will be unable to teach the course
+
+1417
+01:06:22,160 --> 01:06:27,039
+next week. So what you have to do since
+
+1418
+01:06:24,319 --> 01:06:31,680
+we don't meet next week is you have to
+
+1419
+01:06:27,039 --> 01:06:34,079
+look into these two um chapters plus
+
+1420
+01:06:31,680 --> 01:06:38,400
+um you have you have to do some revision
+
+1421
+01:06:34,079 --> 01:06:41,119
+of these foundations if necessary. Um so
+
+1422
+01:06:38,400 --> 01:06:43,359
+last year we did a longer revision of
+
+1423
+01:06:41,119 --> 01:06:45,920
+these two concepts. So complex numbers
+
+1424
+01:06:43,359 --> 01:06:48,559
+and linear algebra that's something that
+
+1425
+01:06:45,920 --> 01:06:51,200
+will be a little bit shorter today. Um
+
+1426
+01:06:48,559 --> 01:06:54,319
+but many of you are familiar with these
+
+1427
+01:06:51,200 --> 01:06:57,760
+foundations. If you're not that familiar
+
+1428
+01:06:54,319 --> 01:07:00,319
+with complex numbers and linear algebra
+
+1429
+01:06:57,760 --> 01:07:01,920
+um you can see last year's recordings
+
+1430
+01:07:00,319 --> 01:07:04,000
+which were a bit little bit longer
+
+1431
+01:07:01,920 --> 01:07:06,640
+because we had one extra session for all
+
+1432
+01:07:04,000 --> 01:07:08,720
+these foundations but we have recorded
+
+1433
+01:07:06,640 --> 01:07:12,000
+that last year and many of you don't
+
+1434
+01:07:08,720 --> 01:07:14,079
+need that anyway. Um that's why we will
+
+1435
+01:07:12,000 --> 01:07:17,200
+only meet in two weeks again since I'm
+
+1436
+01:07:14,079 --> 01:07:19,280
+in Vietnam next week. uh but I will
+
+1437
+01:07:17,200 --> 01:07:21,119
+still walk you through this these two
+
+1438
+01:07:19,280 --> 01:07:24,079
+concepts a little bit now and we'll look
+
+1439
+01:07:21,119 --> 01:07:27,359
+into the matrices as well. Uh there's a
+
+1440
+01:07:24,079 --> 01:07:29,520
+question here concerning the groups. Um
+
+1441
+01:07:27,359 --> 01:07:31,920
+well you need to think about your group
+
+1442
+01:07:29,520 --> 01:07:34,240
+presentation later in October and
+
+1443
+01:07:31,920 --> 01:07:37,200
+November and you need to submit this
+
+1444
+01:07:34,240 --> 01:07:39,839
+sometime early December. So and it's two
+
+1445
+01:07:37,200 --> 01:07:41,599
+to three people per team and you need to
+
+1446
+01:07:39,839 --> 01:07:44,000
+submit that only later. Now it's too
+
+1447
+01:07:41,599 --> 01:07:47,280
+early for now. Focus on the content in
+
+1448
+01:07:44,000 --> 01:07:49,839
+the course and as we advance it may
+
+1449
+01:07:47,280 --> 01:07:54,240
+become more clear what your presentation
+
+1450
+01:07:49,839 --> 01:07:56,720
+uh could be about. So um
+
+1451
+01:07:54,240 --> 01:08:00,160
+um since almost all of you feel
+
+1452
+01:07:56,720 --> 01:08:02,799
+comfortable with complex numbers I will
+
+1453
+01:08:00,160 --> 01:08:04,960
+still say a few words on them and why
+
+1454
+01:08:02,799 --> 01:08:07,039
+they are important and there will be
+
+1455
+01:08:04,960 --> 01:08:10,880
+plenty of references where you can study
+
+1456
+01:08:07,039 --> 01:08:13,280
+them. So I've mentioned um these couple
+
+1457
+01:08:10,880 --> 01:08:16,640
+of things these book chapters you find
+
+1458
+01:08:13,280 --> 01:08:20,880
+them in in the next cloud directory. So
+
+1459
+01:08:16,640 --> 01:08:23,040
+I have referred to nextcloud from my um
+
+1460
+01:08:20,880 --> 01:08:24,719
+I learn course. So the book chapters are
+
+1461
+01:08:23,040 --> 01:08:27,440
+there.
+
+1462
+01:08:24,719 --> 01:08:31,120
+Um
+
+1463
+01:08:27,440 --> 01:08:35,359
+this book here is super helpful. Um if
+
+1464
+01:08:31,120 --> 01:08:39,520
+you need it um you can buy it. Um we may
+
+1465
+01:08:35,359 --> 01:08:41,359
+have it in the library as well.
+
+1466
+01:08:39,520 --> 01:08:44,560
+So you can read this book. Uh there's
+
+1467
+01:08:41,359 --> 01:08:46,239
+also an online version uh if needed. The
+
+1468
+01:08:44,560 --> 01:08:48,239
+other books here they are purely
+
+1469
+01:08:46,239 --> 01:08:51,679
+optional and this book here is only for
+
+1470
+01:08:48,239 --> 01:08:55,839
+the super curious. Anyway,
+
+1471
+01:08:51,679 --> 01:08:57,920
+um and the the book here um quantum
+
+1472
+01:08:55,839 --> 01:09:00,719
+computing for computer scientists
+
+1473
+01:08:57,920 --> 01:09:03,120
+provides indepth discussions of complex
+
+1474
+01:09:00,719 --> 01:09:06,159
+numbers and linear algebra in case you
+
+1475
+01:09:03,120 --> 01:09:08,560
+need that the book can be very helpful.
+
+1476
+01:09:06,159 --> 01:09:11,600
+But since we assume these skills, we
+
+1477
+01:09:08,560 --> 01:09:13,279
+don't introduce them uh in depth, but
+
+1478
+01:09:11,600 --> 01:09:15,199
+rather I will walk you a little bit
+
+1479
+01:09:13,279 --> 01:09:18,239
+through some of the more general
+
+1480
+01:09:15,199 --> 01:09:20,960
+concepts. So uh complex numbers are key
+
+1481
+01:09:18,239 --> 01:09:24,960
+to this course. um because we need them
+
+1482
+01:09:20,960 --> 01:09:27,440
+to model quantum mechanical effects and
+
+1483
+01:09:24,960 --> 01:09:30,799
+um for example
+
+1484
+01:09:27,440 --> 01:09:32,960
+we have um a set of num we have various
+
+1485
+01:09:30,799 --> 01:09:35,120
+sets of numbers
+
+1486
+01:09:32,960 --> 01:09:37,839
+for example in primary school you start
+
+1487
+01:09:35,120 --> 01:09:40,560
+with the positive numbers which is p the
+
+1488
+01:09:37,839 --> 01:09:44,640
+set of positive numbers positive
+
+1489
+01:09:40,560 --> 01:09:48,080
+integers 1 2 3 and so forth then we have
+
+1490
+01:09:44,640 --> 01:09:52,000
+the the natural numbers n which is the
+
+1491
+01:09:48,080 --> 01:09:55,760
+positive numbers plus the zero. So 0 1 2
+
+1492
+01:09:52,000 --> 01:09:58,560
+3 and so forth. We can have integers or
+
+1493
+01:09:55,760 --> 01:10:04,159
+whole numbers which are positive or
+
+1494
+01:09:58,560 --> 01:10:06,480
+negative which is zed. Um means 0 1 2 3
+
+1495
+01:10:04,159 --> 01:10:10,159
+but we extend that with the negative
+
+1496
+01:10:06,480 --> 01:10:12,400
+integers as well. Um we can further
+
+1497
+01:10:10,159 --> 01:10:16,080
+extend that set with the rational
+
+1498
+01:10:12,400 --> 01:10:20,000
+numbers. So rational numbers we divide m
+
+1499
+01:10:16,080 --> 01:10:22,800
+by n but n needs to be positive because
+
+1500
+01:10:20,000 --> 01:10:26,719
+we're not allowed to divide by by zero.
+
+1501
+01:10:22,800 --> 01:10:29,120
+Um so we increasingly
+
+1502
+01:10:26,719 --> 01:10:32,480
+enlarge these sets because each of the
+
+1503
+01:10:29,120 --> 01:10:34,960
+set contains more than the previous set
+
+1504
+01:10:32,480 --> 01:10:37,199
+and then on top of the rational numbers
+
+1505
+01:10:34,960 --> 01:10:40,480
+we have the real numbers which are all
+
+1506
+01:10:37,199 --> 01:10:44,159
+the rational numbers plus nonrational
+
+1507
+01:10:40,480 --> 01:10:49,840
+numbers. like for example uh square<unk>
+
+1508
+01:10:44,159 --> 01:10:52,719
+of 2 e pi e e / pi and many other real
+
+1509
+01:10:49,840 --> 01:10:55,120
+numbers. But
+
+1510
+01:10:52,719 --> 01:10:57,520
+these real numbers they are helpful yet
+
+1511
+01:10:55,120 --> 01:11:03,280
+they don't allow us to solve something
+
+1512
+01:10:57,520 --> 01:11:06,320
+like this here. x^2 + 1 = 0 has no real
+
+1513
+01:11:03,280 --> 01:11:10,320
+solution because it would mean that we
+
+1514
+01:11:06,320 --> 01:11:13,840
+have to solve x2 is minus1 because I can
+
+1515
+01:11:10,320 --> 01:11:16,800
+subtract the one here and there. So x^2
+
+1516
+01:11:13,840 --> 01:11:19,760
+equal to minus1 does not work with the
+
+1517
+01:11:16,800 --> 01:11:23,760
+real numbers and the complex numbers in
+
+1518
+01:11:19,760 --> 01:11:28,000
+fact um they further extend the real
+
+1519
+01:11:23,760 --> 01:11:31,600
+numbers um so for example if I say from
+
+1520
+01:11:28,000 --> 01:11:34,960
+before x^2 + 1 is 0ero that is
+
+1521
+01:11:31,600 --> 01:11:37,920
+equivalent to x^2 is minus1
+
+1522
+01:11:34,960 --> 01:11:42,080
+but the solution is a number so when we
+
+1523
+01:11:37,920 --> 01:11:44,719
+square it it's minus1 and if I square a
+
+1524
+01:11:42,080 --> 01:11:47,679
+real number the solution is zero or the
+
+1525
+01:11:44,719 --> 01:11:50,960
+the answer the result is zero or
+
+1526
+01:11:47,679 --> 01:11:55,280
+positive and that's why we introduce a
+
+1527
+01:11:50,960 --> 01:12:00,640
+new number that is called i and i is the
+
+1528
+01:11:55,280 --> 01:12:03,440
+imaginary number and i squared is minus1
+
+1529
+01:12:00,640 --> 01:12:05,840
+that means
+
+1530
+01:12:03,440 --> 01:12:09,040
+if I take the square root on left and
+
+1531
+01:12:05,840 --> 01:12:13,040
+right that means i is the square root of
+
+1532
+01:12:09,040 --> 01:12:17,520
+minus1 it's something that does not work
+
+1533
+01:12:13,040 --> 01:12:22,520
+with um with real numbers, but with this
+
+1534
+01:12:17,520 --> 01:12:22,520
+imaginary number, it works.
+
+1535
+01:12:22,960 --> 01:12:28,080
+And
+
+1536
+01:12:25,360 --> 01:12:29,840
+there are a couple of problems in here.
+
+1537
+01:12:28,080 --> 01:12:32,000
+You can solve them just for your
+
+1538
+01:12:29,840 --> 01:12:36,560
+revision. The question is, what is I
+
+1539
+01:12:32,000 --> 01:12:38,480
+cubed? So, I * I * I. I've also put the
+
+1540
+01:12:36,560 --> 01:12:40,320
+solutions here in case you want to do
+
+1541
+01:12:38,480 --> 01:12:44,239
+that. It's just a little bit of
+
+1542
+01:12:40,320 --> 01:12:49,199
+exercises in case um you don't remember
+
+1543
+01:12:44,239 --> 01:12:52,560
+that. And we can then introduce
+
+1544
+01:12:49,199 --> 01:12:56,320
+so-called complex numbers. But I'll do
+
+1545
+01:12:52,560 --> 01:13:01,080
+this from my iPad. So just hold on a
+
+1546
+01:12:56,320 --> 01:13:01,080
+second for the screen share.
+
+1547
+01:13:09,360 --> 01:13:14,400
+So um you should all see the screen
+
+1548
+01:13:12,400 --> 01:13:18,000
+share now
+
+1549
+01:13:14,400 --> 01:13:21,480
+and um we can introduce so-called uh
+
+1550
+01:13:18,000 --> 01:13:21,480
+complex numbers
+
+1551
+01:13:24,560 --> 01:13:33,600
+and complex numbers. So we have for
+
+1552
+01:13:27,600 --> 01:13:38,239
+example a complex number zed which is a
+
+1553
+01:13:33,600 --> 01:13:44,159
+plus b * i
+
+1554
+01:13:38,239 --> 01:13:49,920
+and a and b are real numbers.
+
+1555
+01:13:44,159 --> 01:13:53,600
+So we have a here and b but b is
+
+1556
+01:13:49,920 --> 01:13:57,840
+multiplied by i and i is this imaginary
+
+1557
+01:13:53,600 --> 01:14:02,120
+number from before. uh sometimes a is
+
+1558
+01:13:57,840 --> 01:14:02,120
+called the real part
+
+1559
+01:14:03,840 --> 01:14:14,000
+and b would be called the imaginary part
+
+1560
+01:14:09,760 --> 01:14:17,360
+but both a and b are real numbers
+
+1561
+01:14:14,000 --> 01:14:20,800
+um sometimes these uh complex numbers
+
+1562
+01:14:17,360 --> 01:14:24,800
+are also abbreviated for example we
+
+1563
+01:14:20,800 --> 01:14:29,520
+could say it's just a comma b where a is
+
+1564
+01:14:24,800 --> 01:14:34,239
+A and B is B and by definition uh B is
+
+1565
+01:14:29,520 --> 01:14:36,159
+multiplied by I and then A + B * I. Do
+
+1566
+01:14:34,239 --> 01:14:39,840
+you all still remember this from your
+
+1567
+01:14:36,159 --> 01:14:44,520
+intro to complex numbers? Maybe just
+
+1568
+01:14:39,840 --> 01:14:44,520
+again thumbs up or thumbs down.
+
+1569
+01:14:50,159 --> 01:14:59,040
+So looks fine then.
+
+1570
+01:14:55,199 --> 01:15:01,280
+we continue with this slide. So that's
+
+1571
+01:14:59,040 --> 01:15:03,840
+what I had just written down on the
+
+1572
+01:15:01,280 --> 01:15:06,480
+iPad. Uh so what are complex numbers
+
+1573
+01:15:03,840 --> 01:15:10,400
+useful for? Um they have applications in
+
+1574
+01:15:06,480 --> 01:15:13,840
+physics, in electrical engineering,
+
+1575
+01:15:10,400 --> 01:15:16,400
+uh in computer science, we use complex
+
+1576
+01:15:13,840 --> 01:15:18,880
+numbers rarely. Often when you have an
+
+1577
+01:15:16,400 --> 01:15:21,280
+introduction to objectoriented
+
+1578
+01:15:18,880 --> 01:15:24,080
+programming, building a class, it's one
+
+1579
+01:15:21,280 --> 01:15:26,800
+of your tasks to build a class for
+
+1580
+01:15:24,080 --> 01:15:30,320
+complex numbers, then create objects
+
+1581
+01:15:26,800 --> 01:15:33,120
+from it. Um, but there are some, but
+
+1582
+01:15:30,320 --> 01:15:36,000
+that's often just made up as an example
+
+1583
+01:15:33,120 --> 01:15:39,199
+for object orientation.
+
+1584
+01:15:36,000 --> 01:15:41,920
+Um in computer science you can describe
+
+1585
+01:15:39,199 --> 01:15:44,880
+certain computer graphics operations as
+
+1586
+01:15:41,920 --> 01:15:47,280
+complex numbers or you use even an
+
+1587
+01:15:44,880 --> 01:15:49,120
+extension of complex numbers so called
+
+1588
+01:15:47,280 --> 01:15:52,480
+quattenons
+
+1589
+01:15:49,120 --> 01:15:54,640
+uh that exists but we will need complex
+
+1590
+01:15:52,480 --> 01:15:58,480
+numbers a lot now for quantum mechanics
+
+1591
+01:15:54,640 --> 01:16:02,960
+and therefore for quantum computing.
+
+1592
+01:15:58,480 --> 01:16:06,640
+Um, since you've all had your intro to
+
+1593
+01:16:02,960 --> 01:16:09,440
+quantum uh to to complex numbers before,
+
+1594
+01:16:06,640 --> 01:16:12,239
+there are a couple of concepts that
+
+1595
+01:16:09,440 --> 01:16:16,080
+should ring a bell. So, you can add or
+
+1596
+01:16:12,239 --> 01:16:18,719
+multiply multiply complex numbers. You
+
+1597
+01:16:16,080 --> 01:16:21,520
+can determine the modulus or absolute
+
+1598
+01:16:18,719 --> 01:16:24,239
+value, the conjugate.
+
+1599
+01:16:21,520 --> 01:16:26,000
+There's also well maybe just send me a
+
+1600
+01:16:24,239 --> 01:16:28,480
+thumbs up or down if these three
+
+1601
+01:16:26,000 --> 01:16:31,440
+concepts ring a bell. If all of them
+
+1602
+01:16:28,480 --> 01:16:35,000
+ring a bell, thumbs up. If they don't,
+
+1603
+01:16:31,440 --> 01:16:35,000
+uh, thumbs down
+
+1604
+01:16:41,280 --> 01:16:47,840
+since everyone is familiar with them. I
+
+1605
+01:16:45,120 --> 01:16:50,320
+will not provide an in detailed
+
+1606
+01:16:47,840 --> 01:16:52,719
+discussion. Now, we had a bit of a
+
+1607
+01:16:50,320 --> 01:16:55,600
+longer revision last year and there's a
+
+1608
+01:16:52,719 --> 01:16:59,199
+recording available. Um well now we got
+
+1609
+01:16:55,600 --> 01:17:01,360
+a thumbs down but um this was part of
+
+1610
+01:16:59,199 --> 01:17:03,920
+your first year so you should know it
+
+1611
+01:17:01,360 --> 01:17:05,920
+but I will later provide a link to the
+
+1612
+01:17:03,920 --> 01:17:09,679
+discussion where we had a longer
+
+1613
+01:17:05,920 --> 01:17:13,360
+revision last year um but it's also
+
+1614
+01:17:09,679 --> 01:17:15,520
+discussed in detail in the book and um
+
+1615
+01:17:13,360 --> 01:17:18,400
+just a
+
+1616
+01:17:15,520 --> 01:17:22,000
+I will do probably one example briefly
+
+1617
+01:17:18,400 --> 01:17:24,320
+on the iPad so we just see
+
+1618
+01:17:22,000 --> 01:17:27,120
+um
+
+1619
+01:17:24,320 --> 01:17:33,000
+uh what these terms are about. So I'll
+
+1620
+01:17:27,120 --> 01:17:33,000
+just briefly very briefly show you this.
+
+1621
+01:17:38,719 --> 01:17:46,320
+So um we can do operations. So we can
+
+1622
+01:17:41,520 --> 01:17:51,920
+have for example Z 1 which is 5 - 3 I
+
+1623
+01:17:46,320 --> 01:17:59,360
+and we have Z 2 which is -2 +
+
+1624
+01:17:51,920 --> 01:18:02,960
+4 I so we can say Z1 + Z 2 um you would
+
+1625
+01:17:59,360 --> 01:18:06,000
+add the real and the imaginary parts
+
+1626
+01:18:02,960 --> 01:18:08,400
+separately. So um you would add the two
+
+1627
+01:18:06,000 --> 01:18:10,400
+real parts and the two imaginary parts.
+
+1628
+01:18:08,400 --> 01:18:16,120
+So maybe you can just write in the chat
+
+1629
+01:18:10,400 --> 01:18:16,120
+what you think Z1 plus Z 2 is.
+
+1630
+01:18:17,920 --> 01:18:23,560
+If you know the answer, just share it
+
+1631
+01:18:19,760 --> 01:18:23,560
+with us in the chat.
+
+1632
+01:18:26,239 --> 01:18:36,880
+So it's three. So 5 - 2. So 3 and then
+
+1633
+01:18:30,880 --> 01:18:41,440
+it's - 3 + 4 I. So 3 + i is
+
+1634
+01:18:36,880 --> 01:18:44,080
+um the addition and as you um can add
+
+1635
+01:18:41,440 --> 01:18:48,640
+them you can multiply them. So you can
+
+1636
+01:18:44,080 --> 01:18:59,199
+say z1 * z 2. And what you would do is
+
+1637
+01:18:48,640 --> 01:19:01,600
+you would say 5 - 3 i * -2 + 4 i. Um and
+
+1638
+01:18:59,199 --> 01:19:03,440
+maybe you can quickly calculate this for
+
+1639
+01:19:01,600 --> 01:19:04,960
+yourself as well. And when you have a
+
+1640
+01:19:03,440 --> 01:19:07,679
+solution,
+
+1641
+01:19:04,960 --> 01:19:12,520
+uh, send it to the chat
+
+1642
+01:19:07,679 --> 01:19:12,520
+and we can compare your answers.
+
+1643
+01:19:27,920 --> 01:19:34,960
+So what you do is you you multiply these
+
+1644
+01:19:30,960 --> 01:19:45,760
+individual objects. So 5 * - 2 you have
+
+1645
+01:19:34,960 --> 01:19:47,440
+5 * 4 * I - 3 I * -2 and - 3 I * 4 I. Um
+
+1646
+01:19:45,760 --> 01:19:49,280
+we
+
+1647
+01:19:47,440 --> 01:19:52,239
+got
+
+1648
+01:19:49,280 --> 01:19:54,640
+two different answers in that chat. So
+
+1649
+01:19:52,239 --> 01:19:57,360
+um we can try this out together. Maybe
+
+1650
+01:19:54,640 --> 01:19:59,280
+just double check your results.
+
+1651
+01:19:57,360 --> 01:20:01,440
+Um
+
+1652
+01:19:59,280 --> 01:20:07,760
+we got a lot of different answers. So
+
+1653
+01:20:01,440 --> 01:20:13,600
+let's just see. So 5 * -2 is -10.
+
+1654
+01:20:07,760 --> 01:20:21,760
+Then we have 5 * 4 I. So 20 I
+
+1655
+01:20:13,600 --> 01:20:24,719
+then we have -3 * -2. So it's + 6 I. So
+
+1656
+01:20:21,760 --> 01:20:28,880
+and then the only challenge is the last
+
+1657
+01:20:24,719 --> 01:20:33,440
+one here. So the the three parts are
+
+1658
+01:20:28,880 --> 01:20:40,960
+done. and then plus the last part which
+
+1659
+01:20:33,440 --> 01:20:47,920
+is - 3 I * 4 I.
+
+1660
+01:20:40,960 --> 01:20:53,760
+So we can say um this was - 10 + 26 I
+
+1661
+01:20:47,920 --> 01:21:00,360
+plus this part here and here we have a 3
+
+1662
+01:20:53,760 --> 01:21:00,360
+and uh 4. So this is 12 but minus.
+
+1663
+01:21:00,960 --> 01:21:08,960
+So it's minus
+
+1664
+01:21:04,640 --> 01:21:11,040
+12 I but I squared because I have an I
+
+1665
+01:21:08,960 --> 01:21:14,000
+here and there.
+
+1666
+01:21:11,040 --> 01:21:21,040
+and i^2 is -1.
+
+1667
+01:21:14,000 --> 01:21:26,159
+So it's + 12 because [snorts] - 3 i * 4
+
+1668
+01:21:21,040 --> 01:21:32,640
+i - 12 i 2 i^ 2 is -1
+
+1669
+01:21:26,159 --> 01:21:34,560
+* -2 is + 12. So + 12
+
+1670
+01:21:32,640 --> 01:21:41,600
+that means
+
+1671
+01:21:34,560 --> 01:21:45,040
+we have 2 + 26 I.
+
+1672
+01:21:41,600 --> 01:21:47,199
+So um multiple students had this in the
+
+1673
+01:21:45,040 --> 01:21:50,239
+chat. So I guess it's the correct
+
+1674
+01:21:47,199 --> 01:21:54,320
+answer. That's why uh don't ignore the
+
+1675
+01:21:50,239 --> 01:21:56,239
+two I's because I * I is I 2 which is
+
+1676
+01:21:54,320 --> 01:21:59,239
+minus 1. Are you all okay with my
+
+1677
+01:21:56,239 --> 01:21:59,239
+answer?
+
+1678
+01:22:03,520 --> 01:22:12,080
+seems okay. So now you see how we can uh
+
+1679
+01:22:06,719 --> 01:22:16,159
+multiply to um um two complex numbers.
+
+1680
+01:22:12,080 --> 01:22:19,440
+Um then there's the other oops uh the
+
+1681
+01:22:16,159 --> 01:22:22,400
+other thing it's called the the modulus
+
+1682
+01:22:19,440 --> 01:22:27,480
+um modulus
+
+1683
+01:22:22,400 --> 01:22:27,480
+uh or absolute value.
+
+1684
+01:22:28,800 --> 01:22:34,639
+Um what we can always do is we can have
+
+1685
+01:22:31,199 --> 01:22:36,639
+a complex number and we can interpret it
+
+1686
+01:22:34,639 --> 01:22:39,199
+as a vector.
+
+1687
+01:22:36,639 --> 01:22:41,840
+So um
+
+1688
+01:22:39,199 --> 01:22:46,880
+and we have for example a complex number
+
+1689
+01:22:41,840 --> 01:22:49,199
+which is say here which is I'll put it
+
+1690
+01:22:46,880 --> 01:22:51,920
+in blue.
+
+1691
+01:22:49,199 --> 01:22:54,480
+So we have down here an axis for the
+
+1692
+01:22:51,920 --> 01:23:02,159
+real part and one for the imaginary
+
+1693
+01:22:54,480 --> 01:23:05,560
+part. So this one here would be z is 3 +
+
+1694
+01:23:02,159 --> 01:23:05,560
+2 i
+
+1695
+01:23:10,080 --> 01:23:18,120
+Um, so 3 + 2 I would be this one here.
+
+1696
+01:23:13,280 --> 01:23:18,120
+And we can always see this as a vector.
+
+1697
+01:23:18,320 --> 01:23:24,400
+So, well, didn't look too great.
+
+1698
+01:23:22,239 --> 01:23:27,280
+Like this. This would be our vector for
+
+1699
+01:23:24,400 --> 01:23:29,840
+zed. And we can think about what is the
+
+1700
+01:23:27,280 --> 01:23:34,000
+length of the vector. And that would be
+
+1701
+01:23:29,840 --> 01:23:35,760
+the modulus or absolute value. um can
+
+1702
+01:23:34,000 --> 01:23:39,120
+you tell me what's the length of this
+
+1703
+01:23:35,760 --> 01:23:40,880
+vector? So uh three along one dimension
+
+1704
+01:23:39,120 --> 01:23:43,920
+and two among the other. What's the
+
+1705
+01:23:40,880 --> 01:23:46,719
+length of of of this vector? And the
+
+1706
+01:23:43,920 --> 01:23:48,320
+length is also the the absolute value or
+
+1707
+01:23:46,719 --> 01:23:52,560
+modulus
+
+1708
+01:23:48,320 --> 01:23:58,320
+um of this. So we can say the modulus of
+
+1709
+01:23:52,560 --> 01:24:03,840
+zed is the square root of 3 2 + 2 2. So
+
+1710
+01:23:58,320 --> 01:24:07,120
+square<unk> of 9 + 4 square<unk> of 13
+
+1711
+01:24:03,840 --> 01:24:10,239
+what we also got here in the chat. Um so
+
+1712
+01:24:07,120 --> 01:24:12,719
+that's the modulus or absolute value of
+
+1713
+01:24:10,239 --> 01:24:15,199
+the complex number. So you take the real
+
+1714
+01:24:12,719 --> 01:24:17,040
+part squared you take the imaginary part
+
+1715
+01:24:15,199 --> 01:24:20,000
+you square it and you take the square
+
+1716
+01:24:17,040 --> 01:24:23,199
+root of the sum. So like for a vector
+
+1717
+01:24:20,000 --> 01:24:28,080
+you can see um you can do the same um
+
+1718
+01:24:23,199 --> 01:24:31,440
+idea here um for the complex uh number.
+
+1719
+01:24:28,080 --> 01:24:34,800
+Uh then um we all have one more concept.
+
+1720
+01:24:31,440 --> 01:24:37,760
+It's called the conjugate.
+
+1721
+01:24:34,800 --> 01:24:41,280
+The conjugate of a complex number is you
+
+1722
+01:24:37,760 --> 01:24:48,400
+just invert the imaginary part. So if I
+
+1723
+01:24:41,280 --> 01:24:51,840
+have Z which is 5 - 2 I then
+
+1724
+01:24:48,400 --> 01:24:57,760
+this conjugate which is often denoted as
+
+1725
+01:24:51,840 --> 01:25:02,480
+Z bar it's 5 + 2 I because what we do is
+
+1726
+01:24:57,760 --> 01:25:04,960
+we flip the sign of the imaginary part.
+
+1727
+01:25:02,480 --> 01:25:06,880
+Does that ring a bell? Maybe just
+
+1728
+01:25:04,960 --> 01:25:10,199
+confirm whether you've seen this before
+
+1729
+01:25:06,880 --> 01:25:10,199
+or not.
+
+1730
+01:25:13,199 --> 01:25:21,639
+Um
+
+1731
+01:25:14,880 --> 01:25:21,639
+so that looks good. Um
+
+1732
+01:25:23,040 --> 01:25:26,040
+then
+
+1733
+01:25:27,600 --> 01:25:33,040
+what we see are a couple of things left.
+
+1734
+01:25:30,480 --> 01:25:35,520
+Um so we've already seen this geometric
+
+1735
+01:25:33,040 --> 01:25:37,920
+representation in this complex plane
+
+1736
+01:25:35,520 --> 01:25:40,320
+which I had just drawn for the modulus
+
+1737
+01:25:37,920 --> 01:25:43,120
+or absolute value. There are two more
+
+1738
+01:25:40,320 --> 01:25:45,920
+things is the polar representation and
+
+1739
+01:25:43,120 --> 01:25:49,280
+oiler's formula. Uh this is visualized
+
+1740
+01:25:45,920 --> 01:25:51,040
+here again the one axis is a real is the
+
+1741
+01:25:49,280 --> 01:25:55,280
+real component the other one the
+
+1742
+01:25:51,040 --> 01:25:59,199
+imaginary one. I have a vector which
+
+1743
+01:25:55,280 --> 01:26:03,840
+denotes ab is ab is just my complex
+
+1744
+01:25:59,199 --> 01:26:06,400
+number a + b * i. I have this length of
+
+1745
+01:26:03,840 --> 01:26:10,239
+the vector which is just a modulus or
+
+1746
+01:26:06,400 --> 01:26:13,120
+absolute value. Um I could also see this
+
+1747
+01:26:10,239 --> 01:26:15,600
+as a radius of a circle that I would
+
+1748
+01:26:13,120 --> 01:26:19,760
+spin along here.
+
+1749
+01:26:15,600 --> 01:26:24,320
+And then you have an angle
+
+1750
+01:26:19,760 --> 01:26:27,840
+between the vector and the raxis.
+
+1751
+01:26:24,320 --> 01:26:31,840
+And you can just um calculate that angle
+
+1752
+01:26:27,840 --> 01:26:37,679
+which is just basic um geometry. Um and
+
+1753
+01:26:31,840 --> 01:26:40,159
+we can say this uh a + b * i can be
+
+1754
+01:26:37,679 --> 01:26:41,679
+represented in so-called polar
+
+1755
+01:26:40,159 --> 01:26:44,560
+representation
+
+1756
+01:26:41,679 --> 01:26:48,239
+which is r. So the radius of the circle
+
+1757
+01:26:44,560 --> 01:26:53,600
+or the length of the vector times cosine
+
+1758
+01:26:48,239 --> 01:26:56,800
+of the angle plus R * s of the angle *
+
+1759
+01:26:53,600 --> 01:27:00,320
+I. Don't forget the I. And you can just
+
+1760
+01:26:56,800 --> 01:27:05,280
+factor out the R and you can say R *
+
+1761
+01:27:00,320 --> 01:27:08,320
+cosine of theta plus I * sin theta. Um
+
+1762
+01:27:05,280 --> 01:27:10,719
+how to derive this? This would be done
+
+1763
+01:27:08,320 --> 01:27:13,199
+in an introductory course to complex
+
+1764
+01:27:10,719 --> 01:27:14,880
+numbers or you can look it up in the
+
+1765
+01:27:13,199 --> 01:27:18,639
+quantum computing for computer
+
+1766
+01:27:14,880 --> 01:27:21,760
+scientists books uh book and this is the
+
+1767
+01:27:18,639 --> 01:27:25,600
+polar representation and you can also
+
+1768
+01:27:21,760 --> 01:27:29,840
+write down the oilers's formula um which
+
+1769
+01:27:25,600 --> 01:27:37,280
+is something like this r so the radius
+
+1770
+01:27:29,840 --> 01:27:39,679
+time e to the power of i * theta Um,
+
+1771
+01:27:37,280 --> 01:27:44,280
+so that's the Oilers's formula. Who of
+
+1772
+01:27:39,679 --> 01:27:44,280
+you feels okay with Oilers's formula?
+
+1773
+01:27:48,159 --> 01:27:54,639
+Anyone knows a very famous example, a
+
+1774
+01:27:50,880 --> 01:27:57,120
+very famous um equation of the Oilers
+
+1775
+01:27:54,639 --> 01:28:00,080
+formula that always confuses people that
+
+1776
+01:27:57,120 --> 01:28:02,239
+don't know this trick. Uh, maybe if you
+
+1777
+01:28:00,080 --> 01:28:04,480
+know it, just send it in the chat. In
+
+1778
+01:28:02,239 --> 01:28:06,880
+the meantime, I'll quickly go back to
+
+1779
+01:28:04,480 --> 01:28:10,520
+the iPad
+
+1780
+01:28:06,880 --> 01:28:10,520
+to show it.
+
+1781
+01:28:12,639 --> 01:28:17,920
+So, um,
+
+1782
+01:28:15,360 --> 01:28:21,280
+nothing in the chat yet, so I'll show
+
+1783
+01:28:17,920 --> 01:28:25,760
+you. Um,
+
+1784
+01:28:21,280 --> 01:28:30,719
+so, um, it's often something like,
+
+1785
+01:28:25,760 --> 01:28:34,679
+um, e to the i * pi is minus1. Has
+
+1786
+01:28:30,719 --> 01:28:34,679
+anyone ever seen this?
+
+1787
+01:28:41,600 --> 01:28:50,880
+So the Oilers's identity um cuz what it
+
+1788
+01:28:46,560 --> 01:28:54,239
+means is um so I have here
+
+1789
+01:28:50,880 --> 01:28:58,159
+the real axis and the imaginary axis and
+
+1790
+01:28:54,239 --> 01:29:01,520
+I have a unit circle. So one one here
+
+1791
+01:28:58,159 --> 01:29:07,600
+minus one. My complex number would start
+
+1792
+01:29:01,520 --> 01:29:11,199
+here but then I rotate it by pi
+
+1793
+01:29:07,600 --> 01:29:14,400
+and rotating means anticlockwise rotate
+
+1794
+01:29:11,199 --> 01:29:17,040
+to here. The angle is pi by which I'm
+
+1795
+01:29:14,400 --> 01:29:20,639
+rotating. So I take this complex number
+
+1796
+01:29:17,040 --> 01:29:25,600
+which is just one just a real part and I
+
+1797
+01:29:20,639 --> 01:29:30,960
+rotate it by pi and I get to minus one.
+
+1798
+01:29:25,600 --> 01:29:33,120
+So um that's why um
+
+1799
+01:29:30,960 --> 01:29:35,760
+uh this is the well-known identity. Does
+
+1800
+01:29:33,120 --> 01:29:37,679
+it ring a bell? Maybe just thumbs up or
+
+1801
+01:29:35,760 --> 01:29:41,840
+down if it rings a bell. And this is
+
+1802
+01:29:37,679 --> 01:29:45,280
+just the one example here of the um
+
+1803
+01:29:41,840 --> 01:29:47,600
+Oiler formula uh for for complex
+
+1804
+01:29:45,280 --> 01:29:51,600
+numbers. If you ever see this identity,
+
+1805
+01:29:47,600 --> 01:29:54,000
+it's it's a complex identity. Yeah. Um
+
+1806
+01:29:51,600 --> 01:29:56,560
+that was already the quick revision of
+
+1807
+01:29:54,000 --> 01:29:59,199
+complex numbers which is actually I
+
+1808
+01:29:56,560 --> 01:30:01,600
+think we don't need that many details of
+
+1809
+01:29:59,199 --> 01:30:03,520
+complex numbers in this course. Uh
+
+1810
+01:30:01,600 --> 01:30:06,159
+obviously there's much more stuff one
+
+1811
+01:30:03,520 --> 01:30:10,239
+could do like taking the square root uh
+
+1812
+01:30:06,159 --> 01:30:13,440
+or taking roots uh from from a complex
+
+1813
+01:30:10,239 --> 01:30:16,480
+number. Uh but these are just the most
+
+1814
+01:30:13,440 --> 01:30:18,560
+important concepts um and we've briefly
+
+1815
+01:30:16,480 --> 01:30:21,440
+revised them. Chapter one of the
+
+1816
+01:30:18,560 --> 01:30:24,960
+Yanovski and Manui book discussed this
+
+1817
+01:30:21,440 --> 01:30:27,040
+very well too. And if you feel
+
+1818
+01:30:24,960 --> 01:30:29,600
+interested in complex numbers, just
+
+1819
+01:30:27,040 --> 01:30:32,400
+interested beyond this course, you can
+
+1820
+01:30:29,600 --> 01:30:34,960
+try to simplify such stuff here. The
+
+1821
+01:30:32,400 --> 01:30:36,480
+solutions are in the slides, but you
+
+1822
+01:30:34,960 --> 01:30:38,880
+should come to the conclusions to
+
+1823
+01:30:36,480 --> 01:30:42,880
+yourself because this can be simplified.
+
+1824
+01:30:38,880 --> 01:30:47,280
+You can even compute I to the power of I
+
+1825
+01:30:42,880 --> 01:30:49,120
+um or the I square root of I. If you're
+
+1826
+01:30:47,280 --> 01:30:51,280
+curious how to do this, just for the
+
+1827
+01:30:49,120 --> 01:30:54,719
+super curious, it's all shown here in
+
+1828
+01:30:51,280 --> 01:30:57,040
+the slides. Um what you need for that is
+
+1829
+01:30:54,719 --> 01:30:59,280
+you can even take a logarithm of a
+
+1830
+01:30:57,040 --> 01:31:01,280
+complex number. Many people don't know
+
+1831
+01:30:59,280 --> 01:31:04,080
+this how to take a log how to take the
+
+1832
+01:31:01,280 --> 01:31:06,320
+logarithm of a complex number. And for
+
+1833
+01:31:04,080 --> 01:31:08,239
+that this Oiler representation is
+
+1834
+01:31:06,320 --> 01:31:12,880
+actually very helpful because if you
+
+1835
+01:31:08,239 --> 01:31:17,440
+take the logarithm of that um then um
+
+1836
+01:31:12,880 --> 01:31:20,159
+this just gets much much easier um and
+
+1837
+01:31:17,440 --> 01:31:22,960
+uh you can actually solve this then
+
+1838
+01:31:20,159 --> 01:31:26,000
+relative and then um you can handle this
+
+1839
+01:31:22,960 --> 01:31:28,320
+complex number in the logarithm form and
+
+1840
+01:31:26,000 --> 01:31:32,480
+then you can actually solve stuff like I
+
+1841
+01:31:28,320 --> 01:31:34,159
+to the power of I or I root of I but we
+
+1842
+01:31:32,480 --> 01:31:38,159
+don't need that in this course it's just
+
+1843
+01:31:34,159 --> 01:31:42,000
+for the curious of you that want to um
+
+1844
+01:31:38,159 --> 01:31:45,520
+go beyond that. Now we've seen complex
+
+1845
+01:31:42,000 --> 01:31:50,320
+numbers and we need a little bit of uh
+
+1846
+01:31:45,520 --> 01:31:53,679
+linear algebra for this course. Um so
+
+1847
+01:31:50,320 --> 01:31:57,120
+remember that the real number set to the
+
+1848
+01:31:53,679 --> 01:32:00,239
+power of n that denotes the cartesian
+
+1849
+01:31:57,120 --> 01:32:03,280
+product which is the cartesian product
+
+1850
+01:32:00,239 --> 01:32:10,000
+of r with itself
+
+1851
+01:32:03,280 --> 01:32:14,800
+um n many times. So um r 2 is r * r r
+
+1852
+01:32:10,000 --> 01:32:17,679
+cubed is r * r * r but times is the
+
+1853
+01:32:14,800 --> 01:32:20,639
+cartisian product. And for example, if
+
+1854
+01:32:17,679 --> 01:32:23,920
+you have a vector in two d in three
+
+1855
+01:32:20,639 --> 01:32:25,600
+dimensions, it's r to the power of three
+
+1856
+01:32:23,920 --> 01:32:27,280
+because then the vectors have three
+
+1857
+01:32:25,600 --> 01:32:31,280
+entries.
+
+1858
+01:32:27,280 --> 01:32:34,639
+And you have been working with vectors
+
+1859
+01:32:31,280 --> 01:32:37,280
+uh before you know how to add vectors,
+
+1860
+01:32:34,639 --> 01:32:39,120
+how to compute their length, scalar
+
+1861
+01:32:37,280 --> 01:32:41,440
+multiplication,
+
+1862
+01:32:39,120 --> 01:32:44,239
+uh inner product or dotproduct,
+
+1863
+01:32:41,440 --> 01:32:48,000
+geometric representation.
+
+1864
+01:32:44,239 --> 01:32:51,760
+um vectors have a basis and as there are
+
+1865
+01:32:48,000 --> 01:32:55,440
+vectors uh there are matrices. I will
+
+1866
+01:32:51,760 --> 01:32:58,159
+just do a few calculations on the iPad.
+
+1867
+01:32:55,440 --> 01:33:02,719
+I would suggest that we are all on the
+
+1868
+01:32:58,159 --> 01:33:04,560
+same page with that and then if you
+
+1869
+01:33:02,719 --> 01:33:09,360
+still struggle with that, you at least
+
+1870
+01:33:04,560 --> 01:33:12,760
+know um where to start and how to do uh
+
+1871
+01:33:09,360 --> 01:33:12,760
+further readings.
+
+1872
+01:33:14,000 --> 01:33:23,400
+So um we can for example start with uh
+
+1873
+01:33:20,400 --> 01:33:23,400
+vectors
+
+1874
+01:33:26,719 --> 01:33:37,120
+and um for example we can have a vector
+
+1875
+01:33:30,080 --> 01:33:41,040
+A which is 5 3 1 we can have B which is
+
+1876
+01:33:37,120 --> 01:33:44,480
+min -1 0 and two
+
+1877
+01:33:41,040 --> 01:33:48,320
+um vectors can be donated in many ways.
+
+1878
+01:33:44,480 --> 01:33:51,040
+So um so these vectors are from r cubed
+
+1879
+01:33:48,320 --> 01:33:55,360
+because they have three entries.
+
+1880
+01:33:51,040 --> 01:33:58,480
+Um a can be written often in bold to
+
+1881
+01:33:55,360 --> 01:34:01,600
+denote. So lowerase bold denotes a
+
+1882
+01:33:58,480 --> 01:34:04,560
+vector. Sometimes people just write a or
+
+1883
+01:34:01,600 --> 01:34:06,960
+b. Sometimes people put some arrow on
+
+1884
+01:34:04,560 --> 01:34:08,560
+top of it. So there are different
+
+1885
+01:34:06,960 --> 01:34:12,000
+notations.
+
+1886
+01:34:08,560 --> 01:34:15,679
+I personally prefer if A and B are in
+
+1887
+01:34:12,000 --> 01:34:19,040
+bold in lower case to denote a vector.
+
+1888
+01:34:15,679 --> 01:34:21,760
+But the book that we use just uses A and
+
+1889
+01:34:19,040 --> 01:34:24,880
+B not in bold. So we use them in the
+
+1890
+01:34:21,760 --> 01:34:29,520
+slides also not in bold just to have the
+
+1891
+01:34:24,880 --> 01:34:34,080
+same notation as the book. Um so we can
+
+1892
+01:34:29,520 --> 01:34:36,960
+add them and adding a plus b just means
+
+1893
+01:34:34,080 --> 01:34:38,639
+we add them elementwise. Maybe you can
+
+1894
+01:34:36,960 --> 01:34:41,679
+try this and just send the answer here
+
+1895
+01:34:38,639 --> 01:34:46,199
+to the chat. What happens if you add uh
+
+1896
+01:34:41,679 --> 01:34:46,199
+A and B element wise?
+
+1897
+01:35:02,320 --> 01:35:15,920
+So 5 - 1 is 4. Um 3 + 0 is 3 and 1 + 2
+
+1898
+01:35:11,840 --> 01:35:19,120
+is three. So we got this in the chat. Um
+
+1899
+01:35:15,920 --> 01:35:23,360
+you can also subtract vectors. Obviously
+
+1900
+01:35:19,120 --> 01:35:26,960
+you can scalar multiply. Scalar multiply
+
+1901
+01:35:23,360 --> 01:35:30,239
+means for example we do 2 * b. That
+
+1902
+01:35:26,960 --> 01:35:35,679
+means you multiply each entry by two. So
+
+1903
+01:35:30,239 --> 01:35:39,120
+-1 * 2 is -2 0 and 4. Uh that would be a
+
+1904
+01:35:35,679 --> 01:35:41,920
+scalar uh multiplication.
+
+1905
+01:35:39,120 --> 01:35:44,080
+Um we can also do something that we call
+
+1906
+01:35:41,920 --> 01:35:47,679
+the dotproduct.
+
+1907
+01:35:44,080 --> 01:35:51,440
+Um or in this case it's uh the
+
+1908
+01:35:47,679 --> 01:35:57,520
+dotproduct scala product of the
+
+1909
+01:35:51,440 --> 01:35:59,920
+um vectors. So a * b do you? So a * b
+
+1910
+01:35:57,520 --> 01:36:04,159
+means we multiply the entries
+
+1911
+01:35:59,920 --> 01:36:08,480
+elementwise and we sum this together. So
+
+1912
+01:36:04,159 --> 01:36:12,320
+uh please quickly try to do this scalar
+
+1913
+01:36:08,480 --> 01:36:16,400
+um product or here dotproduct
+
+1914
+01:36:12,320 --> 01:36:20,760
+um of a and b and if you have the answer
+
+1915
+01:36:16,400 --> 01:36:20,760
+share it with us in the chat.
+
+1916
+01:36:36,800 --> 01:36:47,280
+Oh 5 * -1 3 * 0 1 * 2 and you sum them
+
+1917
+01:36:43,600 --> 01:36:54,400
+together. So if you have this let us
+
+1918
+01:36:47,280 --> 01:36:58,000
+know. So it's -5 + 0 + 2 is -3. So
+
+1919
+01:36:54,400 --> 01:37:00,159
+that's the dot product. Um we've already
+
+1920
+01:36:58,000 --> 01:37:02,320
+seen the geometric representation
+
+1921
+01:37:00,159 --> 01:37:04,639
+because the we've seen the geometric
+
+1922
+01:37:02,320 --> 01:37:06,880
+representation in terms of the uh
+
+1923
+01:37:04,639 --> 01:37:11,440
+complex numbers. Obviously the vectors
+
+1924
+01:37:06,880 --> 01:37:16,080
+can be visualized just the same way. Um
+
+1925
+01:37:11,440 --> 01:37:19,520
+so we have x1 and x2
+
+1926
+01:37:16,080 --> 01:37:23,119
+and say we now have a vector that is a
+
+1927
+01:37:19,520 --> 01:37:25,600
+it's three
+
+1928
+01:37:23,119 --> 01:37:30,080
+and two. So just in the two dimensional
+
+1929
+01:37:25,600 --> 01:37:34,880
+ones it's 1 2 3 1 2 3 and then the
+
+1930
+01:37:30,080 --> 01:37:39,760
+vector would be just here. Um this would
+
+1931
+01:37:34,880 --> 01:37:42,080
+be the vector for a cuz it's 32.
+
+1932
+01:37:39,760 --> 01:37:44,080
+Um
+
+1933
+01:37:42,080 --> 01:37:47,840
+you can have vectors in way more
+
+1934
+01:37:44,080 --> 01:37:50,719
+dimensions. uh vectors have a basis and
+
+1935
+01:37:47,840 --> 01:37:52,800
+dimension but that's something uh we
+
+1936
+01:37:50,719 --> 01:37:54,480
+will not revise here step by step in
+
+1937
+01:37:52,800 --> 01:37:57,840
+case you need to understand the concept
+
+1938
+01:37:54,480 --> 01:38:00,800
+of a basis and dimension uh that's a
+
+1939
+01:37:57,840 --> 01:38:03,280
+little bit more work but it's if these
+
+1940
+01:38:00,800 --> 01:38:05,920
+concepts don't ring a bell it's all
+
+1941
+01:38:03,280 --> 01:38:09,679
+explained in the Yanovski and Manucci
+
+1942
+01:38:05,920 --> 01:38:13,040
+book and then one student says uh
+
+1943
+01:38:09,679 --> 01:38:17,040
+matrices should also quickly be revised
+
+1944
+01:38:13,040 --> 01:38:20,159
+um so Uh matrices
+
+1945
+01:38:17,040 --> 01:38:24,960
+um are
+
+1946
+01:38:20,159 --> 01:38:30,320
+mathematical objects of dimensions m *
+
+1947
+01:38:24,960 --> 01:38:35,199
+n. That means I have a matrix say matrix
+
+1948
+01:38:30,320 --> 01:38:37,600
+A. I always use uppercase for matrix
+
+1949
+01:38:35,199 --> 01:38:40,639
+usually in bold but the book doesn't do
+
+1950
+01:38:37,600 --> 01:38:44,639
+them in bold so we ignore that. Um and
+
+1951
+01:38:40,639 --> 01:38:46,960
+here I have a matrix which has values 1
+
+1952
+01:38:44,639 --> 01:38:49,199
+2 0
+
+1953
+01:38:46,960 --> 01:38:53,000
+- 2
+
+1954
+01:38:49,199 --> 01:38:53,000
+1 5
+
+1955
+01:38:53,119 --> 01:39:05,280
+3 0 and 4. So uh this uh matrix is a 3 *
+
+1956
+01:39:00,159 --> 01:39:10,320
+3 matrix. Uh m is the number of columns.
+
+1957
+01:39:05,280 --> 01:39:12,800
+So m and n is the number sorry m is the
+
+1958
+01:39:10,320 --> 01:39:18,560
+number of rows. So I write this down
+
+1959
+01:39:12,800 --> 01:39:22,480
+rows and n is the number of columns.
+
+1960
+01:39:18,560 --> 01:39:27,280
+So this would be a 3 * 3 matrix.
+
+1961
+01:39:22,480 --> 01:39:33,600
+And we can have another 3 * 3 matrix 0 0
+
+1962
+01:39:27,280 --> 01:39:36,159
+1 2 - 2 0 0 0.
+
+1963
+01:39:33,600 --> 01:39:40,639
+And u we can just add these two
+
+1964
+01:39:36,159 --> 01:39:43,920
+matrices. So a * b a + b and that means
+
+1965
+01:39:40,639 --> 01:39:47,679
+we have another 3 * 3 matrix in which we
+
+1966
+01:39:43,920 --> 01:39:50,639
+just add these three element uh these
+
+1967
+01:39:47,679 --> 01:39:58,719
+two corresponding elements together. So
+
+1968
+01:39:50,639 --> 01:40:02,400
+1 + 0 is 1. 2 + 0 is 2. 0 + 1 is 1. And
+
+1969
+01:39:58,719 --> 01:40:05,199
+then we have the two and minus2 which is
+
+1970
+01:40:02,400 --> 01:40:07,840
+zero and so forth. So we would just
+
+1971
+01:40:05,199 --> 01:40:11,760
+continue like that.
+
+1972
+01:40:07,840 --> 01:40:15,560
+I guess you're all fine with adding
+
+1973
+01:40:11,760 --> 01:40:15,560
+matrices, right?
+
+1974
+01:40:16,239 --> 01:40:19,960
+Maybe just confirm.
+
+1975
+01:40:22,560 --> 01:40:28,400
+Well, that looks good. Um, there are
+
+1976
+01:40:25,920 --> 01:40:33,199
+other concepts. Say we have another
+
+1977
+01:40:28,400 --> 01:40:38,480
+matrix A. So, it's a 2 * 3 matrix.
+
+1978
+01:40:33,199 --> 01:40:43,199
+Uh, 5 0 1 2 - 2
+
+1979
+01:40:38,480 --> 01:40:46,000
+6. And what I want is the transpose.
+
+1980
+01:40:43,199 --> 01:40:48,800
+Um, who of you remembers the term
+
+1981
+01:40:46,000 --> 01:40:51,800
+transpose? So, this is called the
+
+1982
+01:40:48,800 --> 01:40:51,800
+transpose.
+
+1983
+01:40:54,080 --> 01:40:59,119
+Uh, what does the transpose do? Can
+
+1984
+01:40:56,400 --> 01:41:00,719
+anyone explain this? Maybe the people
+
+1985
+01:40:59,119 --> 01:41:04,639
+who raise their hand, they want to turn
+
+1986
+01:41:00,719 --> 01:41:08,280
+on their mic and tell us uh what the
+
+1987
+01:41:04,639 --> 01:41:08,280
+transpose is.
+
+1988
+01:41:10,480 --> 01:41:14,040
+Don't feel shy.
+
+1989
+01:41:16,639 --> 01:41:23,679
+or feel free to send it in the chat. So
+
+1990
+01:41:19,440 --> 01:41:28,239
+transposing means we turn uh rows into
+
+1991
+01:41:23,679 --> 01:41:31,920
+columns and columns into rows. So that
+
+1992
+01:41:28,239 --> 01:41:33,520
+transpose would be so we have a 2 * 3
+
+1993
+01:41:31,920 --> 01:41:37,600
+matrix.
+
+1994
+01:41:33,520 --> 01:41:40,560
+Um that would be then a 3 * 2 matrix and
+
+1995
+01:41:37,600 --> 01:41:43,360
+it would be five and two. So what we had
+
+1996
+01:41:40,560 --> 01:41:47,280
+here as the first column would be the
+
+1997
+01:41:43,360 --> 01:41:51,760
+first row five and two then 0 and minus2
+
+1998
+01:41:47,280 --> 01:41:55,360
+would come next 0 and -2 and 1 and six
+
+1999
+01:41:51,760 --> 01:41:59,800
+would come next. So that would be
+
+2000
+01:41:55,360 --> 01:41:59,800
+transposing a matrix.
+
+2001
+01:42:03,600 --> 01:42:10,000
+uh we we can have
+
+2002
+01:42:07,440 --> 01:42:12,719
+transposing uh you can also transpose a
+
+2003
+01:42:10,000 --> 01:42:18,400
+vector by the way just to let you know.
+
+2004
+01:42:12,719 --> 01:42:22,320
+Say we have a vector which was 1 5 0 um
+
+2005
+01:42:18,400 --> 01:42:25,040
+we can we can see a vector as a matrix
+
+2006
+01:42:22,320 --> 01:42:27,840
+which just has one column. Uh we could
+
+2007
+01:42:25,040 --> 01:42:30,960
+transpose this two. So this is a column
+
+2008
+01:42:27,840 --> 01:42:33,119
+vector. Uh we could turn it into a row
+
+2009
+01:42:30,960 --> 01:42:36,400
+vector as well.
+
+2010
+01:42:33,119 --> 01:42:43,760
+um if we wanted. So a row vector would
+
+2011
+01:42:36,400 --> 01:42:45,600
+be 1 5 0. So this is a column
+
+2012
+01:42:43,760 --> 01:42:49,840
+vector
+
+2013
+01:42:45,600 --> 01:42:53,119
+and this would be a row vector. It's a
+
+2014
+01:42:49,840 --> 01:42:56,480
+concept we will also need but vector is
+
+2015
+01:42:53,119 --> 01:42:59,199
+just um one type of matrix. If you see
+
+2016
+01:42:56,480 --> 01:43:02,639
+the matrix as a generalization and here
+
+2017
+01:42:59,199 --> 01:43:06,320
+I would just transpose this. Um so the
+
+2018
+01:43:02,639 --> 01:43:10,639
+the column would turn into a vector. Uh
+
+2019
+01:43:06,320 --> 01:43:15,920
+the column would turn into a row. Um so
+
+2020
+01:43:10,639 --> 01:43:20,159
+uh fairly the same concept. Um yeah
+
+2021
+01:43:15,920 --> 01:43:23,199
+there are a few more things about
+
+2022
+01:43:20,159 --> 01:43:26,400
+uh matrices that are important to know.
+
+2023
+01:43:23,199 --> 01:43:30,400
+Um but
+
+2024
+01:43:26,400 --> 01:43:32,400
+we'll see one of them uh which is the
+
+2025
+01:43:30,400 --> 01:43:34,880
+inverse
+
+2026
+01:43:32,400 --> 01:43:39,119
+um very con very important concept as
+
+2027
+01:43:34,880 --> 01:43:42,719
+well the inverse. So we have a a is a
+
+2028
+01:43:39,119 --> 01:43:46,719
+matrix and if we multiply it with its
+
+2029
+01:43:42,719 --> 01:43:49,280
+inverse so inverse is donated by a
+
+2030
+01:43:46,719 --> 01:43:52,320
+superscript of minus1
+
+2031
+01:43:49,280 --> 01:43:58,360
+uh then this would lead to the identity
+
+2032
+01:43:52,320 --> 01:43:58,360
+matrix. So this is the identity matrix.
+
+2033
+01:43:58,719 --> 01:44:05,800
+Who of you remembers what's in the
+
+2034
+01:44:00,639 --> 01:44:05,800
+identity matrix? What it looks like?
+
+2035
+01:44:06,800 --> 01:44:13,080
+If you know it, uh, turn on your mic or
+
+2036
+01:44:09,119 --> 01:44:13,080
+just share this in the chat.
+
+2037
+01:44:22,800 --> 01:44:28,639
+It's a matrix.
+
+2038
+01:44:24,719 --> 01:44:33,280
+So for example, I4
+
+2039
+01:44:28,639 --> 01:44:35,679
+um it's a 4 * 4 matrix that only has in
+
+2040
+01:44:33,280 --> 01:44:39,600
+the columns uh in the sorry in the
+
+2041
+01:44:35,679 --> 01:44:42,600
+diagonal ones and all the others are
+
+2042
+01:44:39,600 --> 01:44:42,600
+zero.
+
+2043
+01:44:44,960 --> 01:44:50,480
+So that would be the identity matrix say
+
+2044
+01:44:47,360 --> 01:44:54,560
+time say here for 4 * 4. And if you
+
+2045
+01:44:50,480 --> 01:44:58,320
+multiply a matrix with its inverse or
+
+2046
+01:44:54,560 --> 01:45:02,639
+the inverse with the matrix. So that's
+
+2047
+01:44:58,320 --> 01:45:05,280
+um obviously uh commutative if you say a
+
+2048
+01:45:02,639 --> 01:45:10,159
+* the inverse or the inverse * a is the
+
+2049
+01:45:05,280 --> 01:45:12,960
+same must lead to the identity matrix.
+
+2050
+01:45:10,159 --> 01:45:16,159
+Um yeah
+
+2051
+01:45:12,960 --> 01:45:19,199
+there is one other term it's the
+
+2052
+01:45:16,159 --> 01:45:22,639
+so-called trace which we may also need
+
+2053
+01:45:19,199 --> 01:45:24,719
+in this term. Um oops who have who of
+
+2054
+01:45:22,639 --> 01:45:27,119
+you has heard about the trace of a
+
+2055
+01:45:24,719 --> 01:45:28,880
+matrix
+
+2056
+01:45:27,119 --> 01:45:32,480
+that's something that most students
+
+2057
+01:45:28,880 --> 01:45:35,440
+don't know um every year
+
+2058
+01:45:32,480 --> 01:45:37,119
+if you know what the tra trace is thumbs
+
+2059
+01:45:35,440 --> 01:45:42,960
+up. If you don't know it that's fine
+
+2060
+01:45:37,119 --> 01:45:51,760
+too. Um so I have a say a is a 3 * 3
+
+2061
+01:45:42,960 --> 01:45:58,560
+matrix with values 1 2 0 4 5 6 9 7
+
+2062
+01:45:51,760 --> 01:46:00,800
+and 2 and the trace tr of a is just the
+
+2063
+01:45:58,560 --> 01:46:02,800
+sum
+
+2064
+01:46:00,800 --> 01:46:05,679
+of the
+
+2065
+01:46:02,800 --> 01:46:10,960
+diagonal. So that's the trace. So that
+
+2066
+01:46:05,679 --> 01:46:15,000
+means 1 + 5 + 2 and the trace here would
+
+2067
+01:46:10,960 --> 01:46:15,000
+be just eight.
+
+2068
+01:46:15,040 --> 01:46:20,119
+And
+
+2069
+01:46:17,119 --> 01:46:20,119
+then
+
+2070
+01:46:20,560 --> 01:46:29,159
+we one thing that is also important is
+
+2071
+01:46:24,000 --> 01:46:29,159
+the matrix [snorts] multiplication.
+
+2072
+01:46:32,960 --> 01:46:38,280
+Who of you feels familiar with matrix
+
+2073
+01:46:35,280 --> 01:46:38,280
+multiplication?
+
+2074
+01:46:41,760 --> 01:46:49,400
+So we can test this out. Um say we have
+
+2075
+01:46:44,719 --> 01:46:49,400
+a matrix uh a
+
+2076
+01:46:50,239 --> 01:46:57,520
+we we do this now with two * two
+
+2077
+01:46:52,480 --> 01:47:05,199
+matrices. So 1 0 2 and four.
+
+2078
+01:46:57,520 --> 01:47:07,440
+and B is say 2 1 3
+
+2079
+01:47:05,199 --> 01:47:12,719
+and 2.
+
+2080
+01:47:07,440 --> 01:47:16,320
+And now I can multiply matrices A * B.
+
+2081
+01:47:12,719 --> 01:47:19,520
+And what I personally prefer is a
+
+2082
+01:47:16,320 --> 01:47:22,719
+different visualization for this. So I
+
+2083
+01:47:19,520 --> 01:47:29,840
+say here is my A.
+
+2084
+01:47:22,719 --> 01:47:33,119
+It's 1 2 4. So this is a
+
+2085
+01:47:29,840 --> 01:47:39,280
+and uh then I have the other matrix
+
+2086
+01:47:33,119 --> 01:47:43,280
+which is 2 1 3 2 which is B
+
+2087
+01:47:39,280 --> 01:47:48,239
+and this uh product A * B will lead to a
+
+2088
+01:47:43,280 --> 01:47:51,760
+new matrix. So I have um four
+
+2089
+01:47:48,239 --> 01:47:56,159
+um entries ultimately and this entry
+
+2090
+01:47:51,760 --> 01:47:59,760
+here will be
+
+2091
+01:47:56,159 --> 01:48:05,040
+relevant for this row and this column
+
+2092
+01:47:59,760 --> 01:48:06,960
+and I will multiply this row and column
+
+2093
+01:48:05,040 --> 01:48:12,560
+elementwise
+
+2094
+01:48:06,960 --> 01:48:18,159
+and sum this together. So 1 * 2 is 2 + 0
+
+2095
+01:48:12,560 --> 01:48:23,360
+* 3 it's 0. So this would be two.
+
+2096
+01:48:18,159 --> 01:48:27,119
+Similarly I can do this for
+
+2097
+01:48:23,360 --> 01:48:35,119
+say here I have this row and this
+
+2098
+01:48:27,119 --> 01:48:39,480
+column. So 2 * 2 + 4 * 3. So 4 + 12 is
+
+2099
+01:48:35,119 --> 01:48:39,480
+16. So four
+
+2100
+01:48:41,280 --> 01:48:48,239
+and it will be your task now to quickly
+
+2101
+01:48:45,119 --> 01:48:50,800
+calculate the two others here
+
+2102
+01:48:48,239 --> 01:48:53,840
+um the other two values of the matrix
+
+2103
+01:48:50,800 --> 01:48:57,520
+multiplication and then tell me what the
+
+2104
+01:48:53,840 --> 01:48:57,520
+next value is and the last
+
+2105
+01:49:08,320 --> 01:49:13,040
+uh just a note um we had briefly
+
+2106
+01:49:10,800 --> 01:49:15,360
+discussed the inverse
+
+2107
+01:49:13,040 --> 01:49:18,480
+uh what I didn't revise with you is how
+
+2108
+01:49:15,360 --> 01:49:20,239
+to calculate the inverse um that's a
+
+2109
+01:49:18,480 --> 01:49:22,000
+little bit of a longer topic but since
+
+2110
+01:49:20,239 --> 01:49:23,520
+you had your introduction to linear
+
+2111
+01:49:22,000 --> 01:49:27,119
+algebra
+
+2112
+01:49:23,520 --> 01:49:30,080
+um we we don't need to um discuss uh
+
+2113
+01:49:27,119 --> 01:49:34,960
+that here in detail. So we got the two
+
+2114
+01:49:30,080 --> 01:49:40,800
+answers. Uh so it's 1 * 1 and 2 * 0 that
+
+2115
+01:49:34,960 --> 01:49:44,560
+means 1 and here 2 * 1 and 2 * 4 uh so 2
+
+2116
+01:49:40,800 --> 01:49:46,239
++ 8 is 10. So that's a matrix
+
+2117
+01:49:44,560 --> 01:49:49,840
+multiplication.
+
+2118
+01:49:46,239 --> 01:49:52,719
+Um here it's 2 * 2 matrices.
+
+2119
+01:49:49,840 --> 01:49:56,800
+Um what's important that the dimensions
+
+2120
+01:49:52,719 --> 01:50:00,560
+fit. So uh it's very important that this
+
+2121
+01:49:56,800 --> 01:50:03,920
+dimension and this dimension fit. So you
+
+2122
+01:50:00,560 --> 01:50:07,280
+can actually multiply along here and
+
+2123
+01:50:03,920 --> 01:50:10,400
+there. So it doesn't need to be 2 * 2 or
+
+2124
+01:50:07,280 --> 01:50:14,639
+3 * 3. But these two dimensions that
+
+2125
+01:50:10,400 --> 01:50:17,040
+I've visualized uh they need to fit. Um
+
+2126
+01:50:14,639 --> 01:50:19,440
+otherwise if they don't fit you can't do
+
+2127
+01:50:17,040 --> 01:50:25,199
+a matrix multiplication.
+
+2128
+01:50:19,440 --> 01:50:33,119
+Um so we can say for example A is an
+
+2129
+01:50:25,199 --> 01:50:35,520
+M * N matrix and B is an N * P matrix.
+
+2130
+01:50:33,119 --> 01:50:37,520
+So these here these two dimensions need
+
+2131
+01:50:35,520 --> 01:50:41,520
+to fit otherwise the matrix
+
+2132
+01:50:37,520 --> 01:50:43,679
+multiplication does not work. And matrix
+
+2133
+01:50:41,520 --> 01:50:45,520
+multiplications are probably the most
+
+2134
+01:50:43,679 --> 01:50:47,600
+important concept we'll be using
+
+2135
+01:50:45,520 --> 01:50:50,000
+throughout the course because we'll be
+
+2136
+01:50:47,600 --> 01:50:53,679
+multiplying a lot of matrices throughout
+
+2137
+01:50:50,000 --> 01:50:56,320
+the term because with a multiplication
+
+2138
+01:50:53,679 --> 01:50:59,920
+we can later describe a quantum
+
+2139
+01:50:56,320 --> 01:51:02,639
+mechanical operation. So we have states
+
+2140
+01:50:59,920 --> 01:51:05,679
+quantum states. So a cubit can be
+
+2141
+01:51:02,639 --> 01:51:09,119
+represented as a vector and we will
+
+2142
+01:51:05,679 --> 01:51:11,760
+manipulate it. uh so that vector will be
+
+2143
+01:51:09,119 --> 01:51:15,920
+u multiplied with a lot of matrices or
+
+2144
+01:51:11,760 --> 01:51:18,080
+we first um multiply the matrices with
+
+2145
+01:51:15,920 --> 01:51:20,719
+each other and then the result with the
+
+2146
+01:51:18,080 --> 01:51:22,560
+vector. So this multiplication is
+
+2147
+01:51:20,719 --> 01:51:25,600
+something super important throughout the
+
+2148
+01:51:22,560 --> 01:51:28,239
+course because we will use the matrix
+
+2149
+01:51:25,600 --> 01:51:31,239
+multiplications to describe quantum
+
+2150
+01:51:28,239 --> 01:51:31,239
+operations.
+
+2151
+01:51:34,000 --> 01:51:41,199
+So um
+
+2152
+01:51:38,080 --> 01:51:43,840
+we've done almost all of this just now
+
+2153
+01:51:41,199 --> 01:51:46,080
+um except the IGEN values and IGEN
+
+2154
+01:51:43,840 --> 01:51:49,840
+vectors but they are not that important
+
+2155
+01:51:46,080 --> 01:51:52,880
+for today's revision. Um so you should
+
+2156
+01:51:49,840 --> 01:51:55,440
+be familiar with these concepts here. If
+
+2157
+01:51:52,880 --> 01:51:57,440
+you're not you will struggle with the
+
+2158
+01:51:55,440 --> 01:51:59,440
+course and you have two weeks time for
+
+2159
+01:51:57,440 --> 01:52:01,760
+the revision since we only meet in two
+
+2160
+01:51:59,440 --> 01:52:03,440
+weeks again. next week I'm away. You
+
+2161
+01:52:01,760 --> 01:52:06,639
+should read these two book chapters
+
+2162
+01:52:03,440 --> 01:52:09,440
+here. You should revise
+
+2163
+01:52:06,639 --> 01:52:11,840
+um the complex numbers
+
+2164
+01:52:09,440 --> 01:52:15,760
+as well as here
+
+2165
+01:52:11,840 --> 01:52:19,440
+um linear algebra for real numbers. So
+
+2166
+01:52:15,760 --> 01:52:21,760
+you should do everything up to slide 50
+
+2167
+01:52:19,440 --> 01:52:24,080
+and then in two weeks I will show you
+
+2168
+01:52:21,760 --> 01:52:26,000
+something new because up to here is
+
+2169
+01:52:24,080 --> 01:52:28,320
+something that was taught in your intro
+
+2170
+01:52:26,000 --> 01:52:31,199
+to maths in your first and second
+
+2171
+01:52:28,320 --> 01:52:33,599
+semester. So your first year and what we
+
+2172
+01:52:31,199 --> 01:52:36,960
+will do in two weeks I will show you how
+
+2173
+01:52:33,599 --> 01:52:41,520
+this behaves if we don't put real
+
+2174
+01:52:36,960 --> 01:52:44,639
+numbers but complex numbers into um
+
+2175
+01:52:41,520 --> 01:52:47,440
+these structures cuz we can put complex
+
+2176
+01:52:44,639 --> 01:52:50,400
+numbers into vectors. We can put complex
+
+2177
+01:52:47,440 --> 01:52:54,719
+numbers into matrices.
+
+2178
+01:52:50,400 --> 01:52:57,280
+We can still add and multiply them.
+
+2179
+01:52:54,719 --> 01:52:59,920
+But some new concepts will appear as
+
+2180
+01:52:57,280 --> 01:53:03,280
+well. Once I start putting complex
+
+2181
+01:52:59,920 --> 01:53:06,159
+numbers into a matrix or vector, some
+
+2182
+01:53:03,280 --> 01:53:08,080
+new um concepts will appear that you
+
+2183
+01:53:06,159 --> 01:53:11,199
+will have certainly not seen in your
+
+2184
+01:53:08,080 --> 01:53:13,119
+studies so far unless you took the
+
+2185
+01:53:11,199 --> 01:53:15,280
+algorithms and data structures course
+
+2186
+01:53:13,119 --> 01:53:19,199
+with me where we very very briefly
+
+2187
+01:53:15,280 --> 01:53:22,000
+talked about a unitary matrix. But um
+
+2188
+01:53:19,199 --> 01:53:25,199
+assuming or we assume to ignore that
+
+2189
+01:53:22,000 --> 01:53:28,639
+then it's new. Um so in two weeks when
+
+2190
+01:53:25,199 --> 01:53:32,880
+we meet I expect you that you are okay
+
+2191
+01:53:28,639 --> 01:53:34,800
+with doing all of this in real numbers.
+
+2192
+01:53:32,880 --> 01:53:37,199
+Many of you are already at that level.
+
+2193
+01:53:34,800 --> 01:53:38,960
+Some need a little bit of revision and
+
+2194
+01:53:37,199 --> 01:53:41,360
+then in two weeks I will show you what
+
+2195
+01:53:38,960 --> 01:53:43,840
+happens when we put uh complex numbers
+
+2196
+01:53:41,360 --> 01:53:47,599
+into vectors and matrices and some new
+
+2197
+01:53:43,840 --> 01:53:49,040
+questions will arise and then we
+
+2198
+01:53:47,599 --> 01:53:51,119
+actually have the ma all the
+
+2199
+01:53:49,040 --> 01:53:54,400
+mathematical foundations we need for
+
+2200
+01:53:51,119 --> 01:53:56,480
+this course because later in this course
+
+2201
+01:53:54,400 --> 01:53:58,960
+we will describe quantum mechanical
+
+2202
+01:53:56,480 --> 01:54:02,000
+operations, quantum circuits, quantum
+
+2203
+01:53:58,960 --> 01:54:04,560
+algorithms and in fact what we do is we
+
+2204
+01:54:02,000 --> 01:54:06,880
+have vectors and matrices with complex
+
+2205
+01:54:04,560 --> 01:54:09,360
+numbers in them to do something. So we
+
+2206
+01:54:06,880 --> 01:54:13,599
+need to know how to add vectors, how to
+
+2207
+01:54:09,360 --> 01:54:15,440
+multiply matrices and all you need to
+
+2208
+01:54:13,599 --> 01:54:17,520
+know from your revision is how to do
+
+2209
+01:54:15,440 --> 01:54:19,920
+this with real numbers and we'll do it
+
+2210
+01:54:17,520 --> 01:54:22,080
+with complex numbers and then we have
+
+2211
+01:54:19,920 --> 01:54:24,080
+all the mathematical foundations and
+
+2212
+01:54:22,080 --> 01:54:26,880
+then we can describe quantum mechanical
+
+2213
+01:54:24,080 --> 01:54:29,280
+effects, quantum algorithms and then we
+
+2214
+01:54:26,880 --> 01:54:31,920
+can start implementing them and we can
+
+2215
+01:54:29,280 --> 01:54:36,159
+see what a quantum computer is actually
+
+2216
+01:54:31,920 --> 01:54:40,159
+useful for. So um that's it for up to
+
+2217
+01:54:36,159 --> 01:54:43,199
+today. Um I also just quickly want to
+
+2218
+01:54:40,159 --> 01:54:46,320
+share something with you in the chat. Um
+
+2219
+01:54:43,199 --> 01:54:49,840
+in case um
+
+2220
+01:54:46,320 --> 01:54:52,719
+in case you want to have a 10minut uh
+
+2221
+01:54:49,840 --> 01:54:54,320
+relaxation on the weekend. Um it's
+
+2222
+01:54:52,719 --> 01:54:56,000
+something I'm very happy about. I
+
+2223
+01:54:54,320 --> 01:54:57,840
+appeared on tele on television
+
+2224
+01:54:56,000 --> 01:55:02,000
+yesterday. I'm sharing also the link
+
+2225
+01:54:57,840 --> 01:55:04,159
+here in the chat. Um so um in that cityf
+
+2226
+01:55:02,000 --> 01:55:07,520
+so that dutches fencing and there's
+
+2227
+01:55:04,159 --> 01:55:11,920
+every morning the uh Morgan Makatine
+
+2228
+01:55:07,520 --> 01:55:14,320
+morning show and um and there is lots of
+
+2229
+01:55:11,920 --> 01:55:16,800
+morning stuff and every two weeks uh
+
+2230
+01:55:14,320 --> 01:55:20,000
+there's a debate and they invited me
+
+2231
+01:55:16,800 --> 01:55:23,360
+yesterday to debate about some AI
+
+2232
+01:55:20,000 --> 01:55:26,320
+regulation against a union leader uh
+
+2233
+01:55:23,360 --> 01:55:29,199
+from the largest union in Germany. takes
+
+2234
+01:55:26,320 --> 01:55:31,520
+11 minutes. In case you want to see a TV
+
+2235
+01:55:29,199 --> 01:55:33,440
+show, uh it's available. So that's where
+
+2236
+01:55:31,520 --> 01:55:35,920
+I appeared yesterday. I've just shared
+
+2237
+01:55:33,440 --> 01:55:39,119
+the link with you here in the chat. Uh
+
+2238
+01:55:35,920 --> 01:55:41,280
+feel free to watch it.
+
+2239
+01:55:39,119 --> 01:55:44,960
+Um which was a lot of fun for me
+
+2240
+01:55:41,280 --> 01:55:48,080
+yesterday. And I've told you we'll do
+
+2241
+01:55:44,960 --> 01:55:49,920
+slide 51 then in two weeks. Do you have
+
+2242
+01:55:48,080 --> 01:55:53,360
+any questions at the moment or you're
+
+2243
+01:55:49,920 --> 01:55:56,880
+okay up to here? Just if you're okay,
+
+2244
+01:55:53,360 --> 01:56:01,480
+maybe green. If you're not okay, red and
+
+2245
+01:55:56,880 --> 01:56:01,480
+then let me know what your question is.
+
+2246
+01:56:07,280 --> 01:56:12,080
+Fine. I will uh share the link to last
+
+2247
+01:56:09,840 --> 01:56:14,880
+year's recordings again in a message. So
+
+2248
+01:56:12,080 --> 01:56:17,199
+I will write a message in iLearn. And
+
+2249
+01:56:14,880 --> 01:56:19,119
+since not everyone who signed up for the
+
+2250
+01:56:17,199 --> 01:56:21,760
+course has joined the live stream, I
+
+2251
+01:56:19,119 --> 01:56:25,199
+will remind you to revise the concepts
+
+2252
+01:56:21,760 --> 01:56:28,800
+here on page 50. and then we'll continue
+
+2253
+01:56:25,199 --> 01:56:32,000
+with slide 51. Um, thank you very much
+
+2254
+01:56:28,800 --> 01:56:34,400
+for uh engaging in the calculations.
+
+2255
+01:56:32,000 --> 01:56:36,800
+We'll do a lot of calculations together
+
+2256
+01:56:34,400 --> 01:56:39,440
+uh throughout this course and I hope to
+
+2257
+01:56:36,800 --> 01:56:44,040
+see all of you in the live session and I
+
+2258
+01:56:39,440 --> 01:56:44,040
+wish you a great weekend. Bye-bye.

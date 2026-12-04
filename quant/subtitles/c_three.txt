@@ -1,0 +1,11579 @@
+1
+00:00:01,520 --> 00:00:08,320
+Hi, good afternoon everyone and welcome
+
+2
+00:00:05,280 --> 00:00:09,170
+to quantum computing today.
+
+3
+00:00:08,320 --> 00:00:09,200
+Um,
+
+4
+00:00:09,170 --> 00:00:11,640
+>> [clears throat]
+
+5
+00:00:09,200 --> 00:00:14,920
+>> so in the last lecture, we started
+
+6
+00:00:11,640 --> 00:00:18,160
+looking into systems, concretely
+
+7
+00:00:14,920 --> 00:00:20,960
+deterministic and probabilistic ones.
+
+8
+00:00:18,160 --> 00:00:24,600
+And we started to establish a mechanism
+
+9
+00:00:20,960 --> 00:00:27,880
+how we can update states and that's
+
+10
+00:00:24,600 --> 00:00:29,600
+something that we will keep doing today.
+
+11
+00:00:27,880 --> 00:00:31,360
+Concretely, we will look into quantum
+
+12
+00:00:29,600 --> 00:00:32,640
+systems and then how to assemble
+
+13
+00:00:31,360 --> 00:00:34,800
+systems.
+
+14
+00:00:32,640 --> 00:00:36,400
+And then we have already progressed
+
+15
+00:00:34,800 --> 00:00:37,880
+quite a lot with the theory for this
+
+16
+00:00:36,400 --> 00:00:40,840
+course.
+
+17
+00:00:37,880 --> 00:00:43,120
+And then we will also start today
+
+18
+00:00:40,840 --> 00:00:45,960
+looking a little bit deeper into quantum
+
+19
+00:00:43,120 --> 00:00:47,920
+theory. So starting next week, we can
+
+20
+00:00:45,960 --> 00:00:51,120
+actually look into architecture and how
+
+21
+00:00:47,920 --> 00:00:55,920
+to use all of these foundations
+
+22
+00:00:51,120 --> 00:00:58,480
+for computing. So that's the agenda and
+
+23
+00:00:55,920 --> 00:01:00,920
+we will also have later this term some
+
+24
+00:00:58,480 --> 00:01:03,440
+guest lectures, some currently
+
+25
+00:01:00,920 --> 00:01:06,640
+organizing this. We'll see people from
+
+26
+00:01:03,440 --> 00:01:07,920
+industry, research, maybe government and
+
+27
+00:01:06,640 --> 00:01:11,800
+they will tell you a little bit more
+
+28
+00:01:07,920 --> 00:01:13,520
+about quantum computing as well. So
+
+29
+00:01:11,800 --> 00:01:15,560
+we'll do a quick revision of what
+
+30
+00:01:13,520 --> 00:01:17,560
+happened last time.
+
+31
+00:01:15,560 --> 00:01:19,480
+Last time we started with such
+
+32
+00:01:17,560 --> 00:01:22,120
+deterministic systems where we have a
+
+33
+00:01:19,480 --> 00:01:25,560
+number of positions and they had a
+
+34
+00:01:22,120 --> 00:01:28,360
+certain number of marbles in each
+
+35
+00:01:25,560 --> 00:01:29,880
+position. We can represent this as a
+
+36
+00:01:28,360 --> 00:01:32,480
+graph
+
+37
+00:01:29,880 --> 00:01:34,360
+and we can also model the dynamics in
+
+38
+00:01:32,480 --> 00:01:37,840
+there, how these marbles get moved
+
+39
+00:01:34,360 --> 00:01:41,120
+around in a time click. We then saw we
+
+40
+00:01:37,840 --> 00:01:44,480
+can represent this as a matrix as well
+
+41
+00:01:41,120 --> 00:01:48,160
+and the direction of the or the X and Y
+
+42
+00:01:44,480 --> 00:01:50,800
+axis is important. So the first row
+
+43
+00:01:48,160 --> 00:01:53,760
+stands for the first position if it has
+
+44
+00:01:50,800 --> 00:01:56,360
+any incoming marbles, which it does not.
+
+45
+00:01:53,760 --> 00:01:59,400
+Um, but for example, the last position
+
+46
+00:01:56,360 --> 00:02:02,200
+here, five, that would be the last row,
+
+47
+00:01:59,400 --> 00:02:03,680
+and it has incoming edges from position
+
+48
+00:02:02,200 --> 00:02:05,760
+zero
+
+49
+00:02:03,680 --> 00:02:08,440
+uh and position four. So, it's very
+
+50
+00:02:05,760 --> 00:02:12,320
+important you don't mix up rows and
+
+51
+00:02:08,440 --> 00:02:14,280
+columns. Uh we saw these transition
+
+52
+00:02:12,320 --> 00:02:16,040
+matrices as an
+
+53
+00:02:14,280 --> 00:02:18,120
+or that they are equivalent to this
+
+54
+00:02:16,040 --> 00:02:21,360
+graph representation,
+
+55
+00:02:18,120 --> 00:02:24,160
+and we noticed if we represent our state
+
+56
+00:02:21,360 --> 00:02:26,280
+as a column vector and we multiply it
+
+57
+00:02:24,160 --> 00:02:29,320
+from the right to this transition
+
+58
+00:02:26,280 --> 00:02:33,280
+matrix, we actually do one time click
+
+59
+00:02:29,320 --> 00:02:35,880
+how the system or the state evolves. Um
+
+60
+00:02:33,280 --> 00:02:38,520
+we saw we can multiply the matrix with
+
+61
+00:02:35,880 --> 00:02:39,840
+itself, which would then be two time
+
+62
+00:02:38,520 --> 00:02:42,320
+clicks.
+
+63
+00:02:39,840 --> 00:02:44,640
+Um these were the deterministic systems,
+
+64
+00:02:42,320 --> 00:02:46,959
+and then step by step
+
+65
+00:02:44,640 --> 00:02:48,920
+uh we have made this approach more
+
+66
+00:02:46,959 --> 00:02:53,320
+sophisticated.
+
+67
+00:02:48,920 --> 00:02:56,280
+Um we looked into probabilistic systems
+
+68
+00:02:53,320 --> 00:02:59,440
+where we only have one marble, and uh
+
+69
+00:02:56,280 --> 00:03:01,800
+the marble is uncertain where it is. So,
+
+70
+00:02:59,440 --> 00:03:04,640
+for example, we would have a state X of
+
+71
+00:03:01,800 --> 00:03:07,080
+a different system, and uh we have these
+
+72
+00:03:04,640 --> 00:03:09,440
+probabilities where the marble would be
+
+73
+00:03:07,080 --> 00:03:12,200
+with that probability. Uh these
+
+74
+00:03:09,440 --> 00:03:14,480
+probabilities net need to add up to one.
+
+75
+00:03:12,200 --> 00:03:17,160
+And importantly, the state is always a
+
+76
+00:03:14,480 --> 00:03:19,040
+column vector, but sometimes due to lack
+
+77
+00:03:17,160 --> 00:03:20,440
+of space, we need to write it as a row
+
+78
+00:03:19,040 --> 00:03:22,920
+vector. So, the row vector is
+
+79
+00:03:20,440 --> 00:03:25,640
+transposed, meaning it's actually a
+
+80
+00:03:22,920 --> 00:03:29,200
+column vector. And the mechanism we had
+
+81
+00:03:25,640 --> 00:03:31,880
+before uh can be done again, but uh we
+
+82
+00:03:29,200 --> 00:03:35,760
+can have multiple outgoing edges of a
+
+83
+00:03:31,880 --> 00:03:38,280
+node. Um and importantly, the sum of the
+
+84
+00:03:35,760 --> 00:03:40,640
+incoming edges need to add up to one, as
+
+85
+00:03:38,280 --> 00:03:43,959
+well as the outgoing ones also need to
+
+86
+00:03:40,640 --> 00:03:47,040
+add up to one. Um we've seen that we can
+
+87
+00:03:43,959 --> 00:03:50,760
+represent this again with a matrix. So,
+
+88
+00:03:47,040 --> 00:03:55,600
+this row here is the incoming edges uh
+
+89
+00:03:50,760 --> 00:03:58,640
+from position one, which is 1/6, and 5/6
+
+90
+00:03:55,600 --> 00:03:59,920
+from position two that go to position
+
+91
+00:03:58,640 --> 00:04:01,360
+zero.
+
+92
+00:03:59,920 --> 00:04:03,600
+Um
+
+93
+00:04:01,360 --> 00:04:06,680
+we can again multiply a state from the
+
+94
+00:04:03,600 --> 00:04:10,240
+right with a matrix that is coming from
+
+95
+00:04:06,680 --> 00:04:13,160
+the left to do one transition, and um we
+
+96
+00:04:10,240 --> 00:04:14,680
+noticed we could also multiply a row
+
+97
+00:04:13,160 --> 00:04:17,799
+vector
+
+98
+00:04:14,680 --> 00:04:20,480
+uh from the left uh trying to undo
+
+99
+00:04:17,799 --> 00:04:21,640
+something like this, so going back um in
+
+100
+00:04:20,480 --> 00:04:24,280
+time.
+
+101
+00:04:21,640 --> 00:04:27,880
+Uh but we could also multiply uh just
+
+102
+00:04:24,280 --> 00:04:31,640
+our state um with the transpose matrix,
+
+103
+00:04:27,880 --> 00:04:33,960
+which would also undo uh this, so one go
+
+104
+00:04:31,640 --> 00:04:36,680
+back one time click. We had explored
+
+105
+00:04:33,960 --> 00:04:39,960
+that, and we've seen this equivalence
+
+106
+00:04:36,680 --> 00:04:41,919
+here, and very importantly, um all the
+
+107
+00:04:39,960 --> 00:04:44,480
+matrices we use
+
+108
+00:04:41,919 --> 00:04:47,760
+uh each row and each column needs to add
+
+109
+00:04:44,480 --> 00:04:51,320
+up to one, so that's a doubly stochastic
+
+110
+00:04:47,760 --> 00:04:53,160
+uh matrix for this to work uh properly.
+
+111
+00:04:51,320 --> 00:04:55,640
+Uh we've looked at two examples, the
+
+112
+00:04:53,160 --> 00:04:58,240
+stochastic billiard game, where we had
+
+113
+00:04:55,640 --> 00:04:59,200
+this marble starting in zero, and then
+
+114
+00:04:58,240 --> 00:05:01,240
+we
+
+115
+00:04:59,200 --> 00:05:03,440
+uh do one time click, we have a half
+
+116
+00:05:01,240 --> 00:05:05,640
+probability that it's in one, and a half
+
+117
+00:05:03,440 --> 00:05:08,080
+probability that it's in two, and then
+
+118
+00:05:05,640 --> 00:05:09,400
+we did a second time click, and we
+
+119
+00:05:08,080 --> 00:05:13,120
+actually
+
+120
+00:05:09,400 --> 00:05:15,200
+um saw that uh after two time clicks, we
+
+121
+00:05:13,120 --> 00:05:18,680
+have a 50% chance that marble is in
+
+122
+00:05:15,200 --> 00:05:20,440
+zero, and a 50% chance that marble is in
+
+123
+00:05:18,680 --> 00:05:23,600
+three. Um
+
+124
+00:05:20,440 --> 00:05:26,200
+this is something we will explore today
+
+125
+00:05:23,600 --> 00:05:28,560
+in a quantum version as well.
+
+126
+00:05:26,200 --> 00:05:32,120
+Um and we saw the probabilistic double
+
+127
+00:05:28,560 --> 00:05:34,760
+slit experiment, um and developed this
+
+128
+00:05:32,120 --> 00:05:38,360
+together. Importantly, the matrix is not
+
+129
+00:05:34,760 --> 00:05:41,480
+doubly stochastic, it's uh simplified,
+
+130
+00:05:38,360 --> 00:05:43,440
+um but we saw this effect that we um
+
+131
+00:05:41,480 --> 00:05:45,600
+have the marble starting in zero, we
+
+132
+00:05:43,440 --> 00:05:48,400
+have a half probability it's in one, and
+
+133
+00:05:45,600 --> 00:05:50,800
+a half probability in two, and then
+
+134
+00:05:48,400 --> 00:05:53,320
+there are simply two ways the
+
+135
+00:05:50,800 --> 00:05:55,200
+the the bullet or well in this case
+
+136
+00:05:53,320 --> 00:05:56,720
+rather bullet
+
+137
+00:05:55,200 --> 00:05:58,640
+in this probabilistic double slit
+
+138
+00:05:56,720 --> 00:06:01,920
+experiment there are two ways it can go
+
+139
+00:05:58,640 --> 00:06:03,840
+to five once through one and once
+
+140
+00:06:01,920 --> 00:06:07,480
+through two so there's a higher
+
+141
+00:06:03,840 --> 00:06:10,520
+probability it ends up in position five
+
+142
+00:06:07,480 --> 00:06:12,840
+and we discussed that we looked at the
+
+143
+00:06:10,520 --> 00:06:13,840
+matrix multiplied with itself to model
+
+144
+00:06:12,840 --> 00:06:16,920
+this
+
+145
+00:06:13,840 --> 00:06:19,480
+and we applied this to our start state
+
+146
+00:06:16,920 --> 00:06:21,919
+and so there's a higher probability for
+
+147
+00:06:19,480 --> 00:06:24,320
+this to be in that position than in the
+
+148
+00:06:21,919 --> 00:06:27,360
+other four targets.
+
+149
+00:06:24,320 --> 00:06:29,320
+Um and we will see a quantum example of
+
+150
+00:06:27,360 --> 00:06:31,520
+this today.
+
+151
+00:06:29,320 --> 00:06:33,160
+Um I know it was lots of theory last
+
+152
+00:06:31,520 --> 00:06:35,160
+week and I want to know from you if
+
+153
+00:06:33,160 --> 00:06:37,640
+you're all okay with up to here if
+
+154
+00:06:35,160 --> 00:06:39,680
+you're okay send some positive reaction
+
+155
+00:06:37,640 --> 00:06:41,480
+if you have any questions
+
+156
+00:06:39,680 --> 00:06:43,760
+you should um
+
+157
+00:06:41,480 --> 00:06:45,800
+let us know now maybe just send some
+
+158
+00:06:43,760 --> 00:06:47,560
+negative reaction and then ask your
+
+159
+00:06:45,800 --> 00:06:52,040
+question. You can always turn on your
+
+160
+00:06:47,560 --> 00:06:53,880
+mic or send it uh through the chat.
+
+161
+00:06:52,040 --> 00:06:56,440
+But
+
+162
+00:06:53,880 --> 00:06:58,919
+there are no questions at the moment as
+
+163
+00:06:56,440 --> 00:07:02,520
+it seems. If there are any uh throughout
+
+164
+00:06:58,919 --> 00:07:06,600
+today or in the future let us know.
+
+165
+00:07:02,520 --> 00:07:09,200
+Um so we will now model quantum systems
+
+166
+00:07:06,600 --> 00:07:11,640
+and these quantum systems
+
+167
+00:07:09,200 --> 00:07:14,160
+that we model now we will study them
+
+168
+00:07:11,640 --> 00:07:17,440
+further and we will see we can use them
+
+169
+00:07:14,160 --> 00:07:21,440
+eventually so in probably next week's
+
+170
+00:07:17,440 --> 00:07:24,000
+lecture for computing um which is uh
+
+171
+00:07:21,440 --> 00:07:26,120
+what we want to do quantum computing but
+
+172
+00:07:24,000 --> 00:07:29,160
+we first need to study the theory of
+
+173
+00:07:26,120 --> 00:07:30,680
+these quantum systems in a little bit uh
+
+174
+00:07:29,160 --> 00:07:33,000
+more detail.
+
+175
+00:07:30,680 --> 00:07:36,040
+Um we will now leave the world of
+
+176
+00:07:33,000 --> 00:07:39,480
+classic probabilities and we will enter
+
+177
+00:07:36,040 --> 00:07:40,840
+the world of uh quantum
+
+178
+00:07:39,480 --> 00:07:41,680
+and
+
+179
+00:07:40,840 --> 00:07:44,480
+um
+
+180
+00:07:41,680 --> 00:07:48,160
+the quantum mechanics is essentially a
+
+181
+00:07:44,480 --> 00:07:51,320
+generalization of probability theory and
+
+182
+00:07:48,160 --> 00:07:53,040
+we deal with complex numbers. And with
+
+183
+00:07:51,320 --> 00:07:54,480
+complex numbers
+
+184
+00:07:53,040 --> 00:07:57,800
+we have
+
+185
+00:07:54,480 --> 00:08:00,480
+we can express way more than we could
+
+186
+00:07:57,800 --> 00:08:02,760
+with classical probabilities. So with
+
+187
+00:08:00,480 --> 00:08:05,920
+classical probabilities a classical
+
+188
+00:08:02,760 --> 00:08:08,520
+probability is always between zero and
+
+189
+00:08:05,920 --> 00:08:11,680
+one where zero and one are included. But
+
+190
+00:08:08,520 --> 00:08:12,760
+now we will deal with a complex number
+
+191
+00:08:11,680 --> 00:08:16,440
+and
+
+192
+00:08:12,760 --> 00:08:18,520
+since we revised complex number numbers
+
+193
+00:08:16,440 --> 00:08:22,200
+you saw that we can calculate the
+
+194
+00:08:18,520 --> 00:08:24,640
+absolute value or the the modulus of of
+
+195
+00:08:22,200 --> 00:08:27,440
+a complex number or say the length if
+
+196
+00:08:24,640 --> 00:08:30,720
+you see it as a vector and we can square
+
+197
+00:08:27,440 --> 00:08:32,680
+this. And squaring
+
+198
+00:08:30,720 --> 00:08:34,599
+this absolute value or modulus is
+
+199
+00:08:32,680 --> 00:08:37,080
+something very important that we'll be
+
+200
+00:08:34,599 --> 00:08:41,640
+doing throughout the course
+
+201
+00:08:37,080 --> 00:08:43,320
+and there'll be plenty of examples and
+
+202
+00:08:41,640 --> 00:08:46,120
+and we will deal
+
+203
+00:08:43,320 --> 00:08:48,839
+with complex numbers now and we will
+
+204
+00:08:46,120 --> 00:08:52,880
+notice
+
+205
+00:08:48,839 --> 00:08:55,160
+that the complex numbers we use in
+
+206
+00:08:52,880 --> 00:08:57,760
+quantum mechanics
+
+207
+00:08:55,160 --> 00:09:00,360
+if you take these complex numbers and
+
+208
+00:08:57,760 --> 00:09:02,880
+you calculate the modulus squared this
+
+209
+00:09:00,360 --> 00:09:04,920
+will also lead to a real number between
+
+210
+00:09:02,880 --> 00:09:06,640
+zero and one. But dealing with the
+
+211
+00:09:04,920 --> 00:09:11,320
+complex numbers
+
+212
+00:09:06,640 --> 00:09:13,440
+is way more expressive because
+
+213
+00:09:11,320 --> 00:09:17,440
+now you wonder why do we use them?
+
+214
+00:09:13,440 --> 00:09:20,360
+Because with complex probabilities
+
+215
+00:09:17,440 --> 00:09:22,640
+we actually extend the space of what is
+
+216
+00:09:20,360 --> 00:09:26,320
+possible than so than what we could do
+
+217
+00:09:22,640 --> 00:09:28,680
+with classical probabilities because
+
+218
+00:09:26,320 --> 00:09:31,960
+classical probabilities you can only add
+
+219
+00:09:28,680 --> 00:09:34,560
+them but with complex probabilities we
+
+220
+00:09:31,960 --> 00:09:37,840
+can cancel them each we can cancel each
+
+221
+00:09:34,560 --> 00:09:40,640
+other out and lower the probability. And
+
+222
+00:09:37,840 --> 00:09:44,040
+that's exactly what we need to describe
+
+223
+00:09:40,640 --> 00:09:47,360
+quantum mechanics. And
+
+224
+00:09:44,040 --> 00:09:51,800
+I also have an example for you, which
+
+225
+00:09:47,360 --> 00:09:51,800
+I will show you on the whiteboard.
+
+226
+00:10:03,080 --> 00:10:08,880
+Just hold on a second. For this to
+
+227
+00:10:06,240 --> 00:10:08,880
+appear.
+
+228
+00:10:15,600 --> 00:10:19,240
+So,
+
+229
+00:10:17,000 --> 00:10:19,240
+um
+
+230
+00:10:19,800 --> 00:10:25,480
+So, we are starting with quantum
+
+231
+00:10:22,600 --> 00:10:25,480
+systems.
+
+232
+00:10:30,840 --> 00:10:39,400
+And if you imagine, for example,
+
+233
+00:10:34,440 --> 00:10:42,200
+we have a complex number Z1, which is 5
+
+234
+00:10:39,400 --> 00:10:44,800
++ 3i.
+
+235
+00:10:42,200 --> 00:10:49,040
+And we have a second complex number,
+
+236
+00:10:44,800 --> 00:10:52,320
+which is -3 -2i.
+
+237
+00:10:49,040 --> 00:10:55,920
+Um what I want from you as a quick
+
+238
+00:10:52,320 --> 00:10:57,760
+practice is you can calculate for us,
+
+239
+00:10:55,920 --> 00:11:00,400
+without looking in the slides, you
+
+240
+00:10:57,760 --> 00:11:04,120
+should come to the conclusions yourself.
+
+241
+00:11:00,400 --> 00:11:06,920
+Uh you take the modulus squared of C1.
+
+242
+00:11:04,120 --> 00:11:11,400
+And we will also calculate the modulus
+
+243
+00:11:06,920 --> 00:11:14,280
+squared of C2. If
+
+244
+00:11:11,400 --> 00:11:16,360
+you can quickly try this and tell us
+
+245
+00:11:14,280 --> 00:11:19,839
+this will
+
+246
+00:11:16,360 --> 00:11:23,480
+um just be a quick revision of your
+
+247
+00:11:19,839 --> 00:11:26,640
+skills around uh
+
+248
+00:11:23,480 --> 00:11:26,640
+complex numbers.
+
+249
+00:11:33,680 --> 00:11:39,760
+So, the first one is
+
+250
+00:11:36,040 --> 00:11:42,360
+um remember if we calculate the modulus,
+
+251
+00:11:39,760 --> 00:11:44,440
+this is uh the square root
+
+252
+00:11:42,360 --> 00:11:47,720
+of um the
+
+253
+00:11:44,440 --> 00:11:50,840
+of the entries uh or we take the root of
+
+254
+00:11:47,720 --> 00:11:54,160
+a sum and in the sum we sum together the
+
+255
+00:11:50,840 --> 00:11:58,480
+entries squared. So, 5 squared plus 3
+
+256
+00:11:54,160 --> 00:12:01,760
+squared, but then um we have the modulus
+
+257
+00:11:58,480 --> 00:12:04,720
+squared. So, we square the square root
+
+258
+00:12:01,760 --> 00:12:08,080
+means um we just
+
+259
+00:12:04,720 --> 00:12:09,280
+ultimately have 5 squared plus uh 3
+
+260
+00:12:08,080 --> 00:12:12,560
+squared.
+
+261
+00:12:09,280 --> 00:12:17,720
+That means is 34.
+
+262
+00:12:12,560 --> 00:12:24,040
+And we can do the same for C2. So,
+
+263
+00:12:17,720 --> 00:12:24,040
+um this is ultimately minus three
+
+264
+00:12:24,080 --> 00:12:27,040
+right
+
+265
+00:12:25,360 --> 00:12:30,400
+squared
+
+266
+00:12:27,040 --> 00:12:32,880
+um plus 2 squared.
+
+267
+00:12:30,400 --> 00:12:39,680
+Actually, here minus 2 squared just to
+
+268
+00:12:32,880 --> 00:12:41,920
+be correct. So, this is 9 plus 4 is 13.
+
+269
+00:12:39,680 --> 00:12:45,120
+So, the answers in the chat
+
+270
+00:12:41,920 --> 00:12:46,360
+uh were correct. And what we uh notice
+
+271
+00:12:45,120 --> 00:12:48,080
+is
+
+272
+00:12:46,360 --> 00:12:49,760
+um
+
+273
+00:12:48,080 --> 00:12:52,040
+we could
+
+274
+00:12:49,760 --> 00:12:55,320
+sum C1
+
+275
+00:12:52,040 --> 00:12:57,040
+and C2 together and then calculate the
+
+276
+00:12:55,320 --> 00:12:59,920
+modulus squared.
+
+277
+00:12:57,040 --> 00:13:04,480
+So, if we sum them together
+
+278
+00:12:59,920 --> 00:13:07,480
+um so, this is 5 minus 3, that means
+
+279
+00:13:04,480 --> 00:13:07,480
+um 2.
+
+280
+00:13:07,520 --> 00:13:14,680
+And we have 3i and minus 2i.
+
+281
+00:13:11,920 --> 00:13:17,280
+So, 2 plus i
+
+282
+00:13:14,680 --> 00:13:19,600
+and we take the modulus squared
+
+283
+00:13:17,280 --> 00:13:21,360
+um which is then
+
+284
+00:13:19,600 --> 00:13:25,080
+um 5.
+
+285
+00:13:21,360 --> 00:13:26,600
+So, what we see here, 5 is less than the
+
+286
+00:13:25,080 --> 00:13:29,280
+34.
+
+287
+00:13:26,600 --> 00:13:33,880
+And five is less
+
+288
+00:13:29,280 --> 00:13:36,720
+uh than the 13. So, if we interpret
+
+289
+00:13:33,880 --> 00:13:39,320
+these as uh complex probabilities where
+
+290
+00:13:36,720 --> 00:13:42,640
+they're not normalized, but what we see
+
+291
+00:13:39,320 --> 00:13:45,360
+is we sum these probabilities together
+
+292
+00:13:42,640 --> 00:13:49,000
+and where these complex numbers together
+
+293
+00:13:45,360 --> 00:13:51,160
+and then the modulus squared is less
+
+294
+00:13:49,000 --> 00:13:53,560
+uh than the individual components.
+
+295
+00:13:51,160 --> 00:13:55,640
+That's something we can't do with
+
+296
+00:13:53,560 --> 00:13:58,320
+classic probabilities, but here with
+
+297
+00:13:55,640 --> 00:14:01,960
+complex ones we can. So, we sum this
+
+298
+00:13:58,320 --> 00:14:04,040
+together and um
+
+299
+00:14:01,960 --> 00:14:08,960
+actually, these components start
+
+300
+00:14:04,040 --> 00:14:12,520
+canceling each other out. Um we will now
+
+301
+00:14:08,960 --> 00:14:15,640
+use complex numbers to represent states
+
+302
+00:14:12,520 --> 00:14:19,040
+and transitions in our quantum systems.
+
+303
+00:14:15,640 --> 00:14:22,120
+And what is very important, these states
+
+304
+00:14:19,040 --> 00:14:25,280
+um have again a condition. So, we have a
+
+305
+00:14:22,120 --> 00:14:27,600
+state which we call X.
+
+306
+00:14:25,280 --> 00:14:29,040
+And let's say, for example, uh three
+
+307
+00:14:27,600 --> 00:14:32,280
+entries.
+
+308
+00:14:29,040 --> 00:14:34,440
+Um and what we saw for the classic
+
+309
+00:14:32,280 --> 00:14:37,640
+probabilities was that these entries
+
+310
+00:14:34,440 --> 00:14:38,960
+need to add up to one. And for quantum
+
+311
+00:14:37,640 --> 00:14:41,240
+states,
+
+312
+00:14:38,960 --> 00:14:43,320
+um this will look a little bit different
+
+313
+00:14:41,240 --> 00:14:48,240
+uh as we see in a moment. So, we're
+
+314
+00:14:43,320 --> 00:14:48,240
+dealing now with quantum states.
+
+315
+00:14:48,640 --> 00:14:54,880
+And one entry could be, for example, one
+
+316
+00:14:52,160 --> 00:14:57,880
+divided by square root of three. The
+
+317
+00:14:54,880 --> 00:15:00,880
+next entry is two I
+
+318
+00:14:57,880 --> 00:15:03,920
+divided by square root of 15.
+
+319
+00:15:00,880 --> 00:15:06,360
+Um the first entry just has a real part.
+
+320
+00:15:03,920 --> 00:15:08,560
+The uh second entry has only an
+
+321
+00:15:06,360 --> 00:15:11,200
+imaginary part. That's fine, but all of
+
+322
+00:15:08,560 --> 00:15:13,440
+them are complex numbers.
+
+323
+00:15:11,200 --> 00:15:15,760
+And the third entry is the square root
+
+324
+00:15:13,440 --> 00:15:19,400
+of two over five.
+
+325
+00:15:15,760 --> 00:15:21,880
+Now, you could again, as an extra
+
+326
+00:15:19,400 --> 00:15:22,800
+assignment, calculate
+
+327
+00:15:21,880 --> 00:15:25,920
+um
+
+328
+00:15:22,800 --> 00:15:28,800
+what the modulus squared of each entries
+
+329
+00:15:25,920 --> 00:15:33,280
+are and then sum them up. But, there's a
+
+330
+00:15:28,800 --> 00:15:36,440
+clear requirement that the,
+
+331
+00:15:33,280 --> 00:15:36,440
+um, sum
+
+332
+00:15:37,000 --> 00:15:40,560
+of the modulus squared
+
+333
+00:15:43,080 --> 00:15:46,000
+must be one.
+
+334
+00:15:50,280 --> 00:15:55,920
+So, it's very important the sum of the
+
+335
+00:15:53,360 --> 00:15:58,240
+modulus squared, that must be one. And
+
+336
+00:15:55,920 --> 00:15:59,720
+then, we have a valid, uh, quantum
+
+337
+00:15:58,240 --> 00:16:01,480
+state.
+
+338
+00:15:59,720 --> 00:16:02,520
+So, it's not the entries adding up to
+
+339
+00:16:01,480 --> 00:16:04,800
+one,
+
+340
+00:16:02,520 --> 00:16:07,280
+uh, but their modulus squared must add
+
+341
+00:16:04,800 --> 00:16:09,520
+up to one. Maybe it's just confirm that
+
+342
+00:16:07,280 --> 00:16:11,800
+you
+
+343
+00:16:09,520 --> 00:16:14,200
+understood that. Um, maybe you wonder
+
+344
+00:16:11,800 --> 00:16:16,000
+why is it that way? Well, a lot of that
+
+345
+00:16:14,200 --> 00:16:18,120
+comes from,
+
+346
+00:16:16,000 --> 00:16:20,760
+uh, the foundations of quantum mechanics
+
+347
+00:16:18,120 --> 00:16:24,560
+which were devised long time ago.
+
+348
+00:16:20,760 --> 00:16:28,040
+Um, but here we will just assume, uh,
+
+349
+00:16:24,560 --> 00:16:29,960
+that this is true. And the good thing is
+
+350
+00:16:28,040 --> 00:16:32,560
+what we can do now when we deal with
+
+351
+00:16:29,960 --> 00:16:35,160
+complex probabilities,
+
+352
+00:16:32,560 --> 00:16:37,600
+as I said, probabilities can cancel each
+
+353
+00:16:35,160 --> 00:16:39,280
+other out and this is called as
+
+354
+00:16:37,600 --> 00:16:42,320
+interference.
+
+355
+00:16:39,280 --> 00:16:44,960
+Not inference, so interference. I'll
+
+356
+00:16:42,320 --> 00:16:46,800
+just write the word here.
+
+357
+00:16:44,960 --> 00:16:48,280
+Inter-
+
+358
+00:16:46,800 --> 00:16:50,440
+ference.
+
+359
+00:16:48,280 --> 00:16:52,600
+And this will be a concept very helpful
+
+360
+00:16:50,440 --> 00:16:54,000
+for computing, which we start seeing
+
+361
+00:16:52,600 --> 00:16:56,800
+next week,
+
+362
+00:16:54,000 --> 00:16:58,880
+um, when probabilities start canceling
+
+363
+00:16:56,800 --> 00:17:01,080
+each other out, we can
+
+364
+00:16:58,880 --> 00:17:02,480
+take advantage in computing,
+
+365
+00:17:01,080 --> 00:17:05,680
+uh, of that.
+
+366
+00:17:02,480 --> 00:17:08,959
+We will now do dynamics as well. Uh, we
+
+367
+00:17:05,680 --> 00:17:11,360
+have done dynamics before for, um,
+
+368
+00:17:08,959 --> 00:17:14,439
+deterministic systems,
+
+369
+00:17:11,360 --> 00:17:18,199
+then for probabilistic systems.
+
+370
+00:17:14,439 --> 00:17:21,199
+And so, um, we can do this for uh
+
+371
+00:17:18,199 --> 00:17:25,040
+quantum systems as well.
+
+372
+00:17:21,199 --> 00:17:28,280
+Um, for example, we can have a following
+
+373
+00:17:25,040 --> 00:17:30,160
+uh graph as an example with position
+
+374
+00:17:28,280 --> 00:17:32,040
+zero,
+
+375
+00:17:30,160 --> 00:17:35,000
+um
+
+376
+00:17:32,040 --> 00:17:37,680
+one and two.
+
+377
+00:17:35,000 --> 00:17:40,920
+And for example, in two, uh we can have
+
+378
+00:17:37,680 --> 00:17:44,640
+a loop, and the loop um has the
+
+379
+00:17:40,920 --> 00:17:48,480
+probability I. So, this here is now
+
+380
+00:17:44,640 --> 00:17:53,320
+uh the transition probability and I.
+
+381
+00:17:48,480 --> 00:17:57,440
+And we can have a loop in zero as well,
+
+382
+00:17:53,320 --> 00:18:01,960
+which is 1 / the square root of 2.
+
+383
+00:17:57,440 --> 00:18:05,840
+We can have a loop in uh one as well,
+
+384
+00:18:01,960 --> 00:18:08,440
+which is I / the square root of 2.
+
+385
+00:18:05,840 --> 00:18:12,600
+And we can have transitions from zero to
+
+386
+00:18:08,440 --> 00:18:17,120
+one and from one to zero. The transition
+
+387
+00:18:12,600 --> 00:18:18,520
+from zero to one is - on I / the square
+
+388
+00:18:17,120 --> 00:18:22,200
+root of 2.
+
+389
+00:18:18,520 --> 00:18:26,200
+And the transition from one to zero
+
+390
+00:18:22,200 --> 00:18:29,000
+is 1 / the square root of 2.
+
+391
+00:18:26,200 --> 00:18:31,240
+And what I want from you now is you can
+
+392
+00:18:29,000 --> 00:18:34,000
+think about what this would look like as
+
+393
+00:18:31,240 --> 00:18:35,480
+a matrix. It's just the same mechanism
+
+394
+00:18:34,000 --> 00:18:38,280
+as before,
+
+395
+00:18:35,480 --> 00:18:39,760
+but it's your quick task to write down
+
+396
+00:18:38,280 --> 00:18:41,880
+this matrix
+
+397
+00:18:39,760 --> 00:18:44,440
+and send it or share it with us in the
+
+398
+00:18:41,880 --> 00:18:45,960
+chat, so we're all on the same page that
+
+399
+00:18:44,440 --> 00:18:49,560
+you still remember
+
+400
+00:18:45,960 --> 00:18:51,920
+uh the concepts from last week. And now
+
+401
+00:18:49,560 --> 00:18:56,160
+it's just complex probabilities
+
+402
+00:18:51,920 --> 00:18:56,160
+rather than classical ones from before.
+
+403
+00:18:59,760 --> 00:19:03,800
+I will start with the first one for
+
+404
+00:19:02,040 --> 00:19:05,520
+those um
+
+405
+00:19:03,800 --> 00:19:07,720
+who may not remember this. So, we see
+
+406
+00:19:05,520 --> 00:19:09,760
+the loop in zero,
+
+407
+00:19:07,720 --> 00:19:13,200
+and the loop would be the first entry,
+
+408
+00:19:09,760 --> 00:19:17,360
+so 1 / the square root of 2.
+
+409
+00:19:13,200 --> 00:19:19,560
+Then we have an incoming 1. So,
+
+410
+00:19:17,360 --> 00:19:23,880
+this was a loop. Then we have the
+
+411
+00:19:19,560 --> 00:19:26,680
+incoming 1 from 1 to 0, which is also 1
+
+412
+00:19:23,880 --> 00:19:30,040
+/ the square root of 2.
+
+413
+00:19:26,680 --> 00:19:33,760
+And then a 0 because there are no
+
+414
+00:19:30,040 --> 00:19:36,000
+incoming edges from 2 to 0. Now, you can
+
+415
+00:19:33,760 --> 00:19:38,760
+think about
+
+416
+00:19:36,000 --> 00:19:41,680
+the next line and maybe just share in
+
+417
+00:19:38,760 --> 00:19:43,240
+the chat the next line of the matrix
+
+418
+00:19:41,680 --> 00:19:46,400
+with us.
+
+419
+00:19:43,240 --> 00:19:50,200
+And once I have a couple of examples, I
+
+420
+00:19:46,400 --> 00:19:50,200
+will compare them with you.
+
+421
+00:20:10,200 --> 00:20:15,320
+So, the suggestion is it's
+
+422
+00:20:14,000 --> 00:20:19,600
+um
+
+423
+00:20:15,320 --> 00:20:23,200
+1 has an incoming 1 from 0, which is -i
+
+424
+00:20:19,600 --> 00:20:25,560
+/ square root of 2. And then the loop,
+
+425
+00:20:23,200 --> 00:20:28,080
+which is i
+
+426
+00:20:25,560 --> 00:20:31,280
+/ square root of 2.
+
+427
+00:20:28,080 --> 00:20:33,640
+And then a 0. And the last row is
+
+428
+00:20:31,280 --> 00:20:36,200
+already written in the chat. It's just
+
+429
+00:20:33,640 --> 00:20:40,200
+an i in the last element.
+
+430
+00:20:36,200 --> 00:20:42,560
+Um so, this is just this loop here.
+
+431
+00:20:40,200 --> 00:20:45,320
+So, you see it's the same mechanism as
+
+432
+00:20:42,560 --> 00:20:46,720
+before, but we can describe quantum
+
+433
+00:20:45,320 --> 00:20:48,840
+mechanics.
+
+434
+00:20:46,720 --> 00:20:51,280
+That's why I didn't want to start last
+
+435
+00:20:48,840 --> 00:20:54,120
+week directly with quantum systems, but
+
+436
+00:20:51,280 --> 00:20:57,240
+rather step by step evolve
+
+437
+00:20:54,120 --> 00:20:59,680
+from the deterministic ones uh through
+
+438
+00:20:57,240 --> 00:21:03,000
+the probabilistic ones to this one. Did
+
+439
+00:20:59,680 --> 00:21:04,920
+you find um maybe cuz I'm also obviously
+
+440
+00:21:03,000 --> 00:21:07,840
+interested in optimizing the course. Did
+
+441
+00:21:04,920 --> 00:21:10,120
+you find this progression helpful that
+
+442
+00:21:07,840 --> 00:21:12,720
+we first started with deterministic,
+
+443
+00:21:10,120 --> 00:21:14,520
+then probabilistic, and then quantum
+
+444
+00:21:12,720 --> 00:21:16,920
+rather than starting with quantum
+
+445
+00:21:14,520 --> 00:21:20,360
+directly? Do you have any comments in
+
+446
+00:21:16,920 --> 00:21:23,360
+the chat or any other reactions? It's
+
+447
+00:21:20,360 --> 00:21:23,360
+appreciated.
+
+448
+00:21:27,320 --> 00:21:33,040
+So, I hear it's helpful.
+
+449
+00:21:30,600 --> 00:21:35,120
+Good. Then, we'll keep it this way, and
+
+450
+00:21:33,040 --> 00:21:36,640
+this is also the order how this is done
+
+451
+00:21:35,120 --> 00:21:37,520
+in the
+
+452
+00:21:36,640 --> 00:21:40,840
+uh
+
+453
+00:21:37,520 --> 00:21:43,760
+book uh Quantum Computing for Computer
+
+454
+00:21:40,840 --> 00:21:46,520
+Scientists. So, we'll
+
+455
+00:21:43,760 --> 00:21:48,520
+switch back to the slides for a moment.
+
+456
+00:21:46,520 --> 00:21:50,920
+So, this is what we just saw, an example
+
+457
+00:21:48,520 --> 00:21:52,960
+state, and we said the general
+
+458
+00:21:50,920 --> 00:21:56,160
+requirement is that the sum of the
+
+459
+00:21:52,960 --> 00:21:58,240
+modulus squared must add up to one
+
+460
+00:21:56,160 --> 00:21:59,360
+so that we have a valid uh quantum
+
+461
+00:21:58,240 --> 00:22:02,320
+state.
+
+462
+00:21:59,360 --> 00:22:03,360
+Uh we've just seen uh these dynamics
+
+463
+00:22:02,320 --> 00:22:06,840
+here,
+
+464
+00:22:03,360 --> 00:22:11,240
+and uh we saw how we can
+
+465
+00:22:06,840 --> 00:22:13,720
+um represent them in our uh matrix.
+
+466
+00:22:11,240 --> 00:22:17,200
+And then, like last time,
+
+467
+00:22:13,720 --> 00:22:17,960
+um we can have a state X, which was
+
+468
+00:22:17,200 --> 00:22:20,040
+um
+
+469
+00:22:17,960 --> 00:22:22,040
+the example state
+
+470
+00:22:20,040 --> 00:22:26,880
+I had shown you before.
+
+471
+00:22:22,040 --> 00:22:29,040
+Um so, 1 / square root of 3, 2i / square
+
+472
+00:22:26,880 --> 00:22:32,960
+root of 15, and the square root of 2
+
+473
+00:22:29,040 --> 00:22:36,200
+over 5, and I can multiply this with my
+
+474
+00:22:32,960 --> 00:22:39,080
+transition matrix, and then, ultimately,
+
+475
+00:22:36,200 --> 00:22:42,400
+I will have a new state. Uh the simplest
+
+476
+00:22:39,080 --> 00:22:46,360
+example is obviously um I multiply the
+
+477
+00:22:42,400 --> 00:22:50,640
+last element with this I, so cuz I have
+
+478
+00:22:46,360 --> 00:22:53,480
+two zeros here, and then I, and then uh
+
+479
+00:22:50,640 --> 00:22:56,000
+square root of 2 over 5 * I, so that
+
+480
+00:22:53,480 --> 00:22:58,840
+would be the last element in the new
+
+481
+00:22:56,000 --> 00:23:01,760
+state. The other ones, uh feel free to
+
+482
+00:22:58,840 --> 00:23:03,960
+calculate them on your own, but this is
+
+483
+00:23:01,760 --> 00:23:07,960
+the answer that should be correct and
+
+484
+00:23:03,960 --> 00:23:11,000
+this is a new state. And if our matrix
+
+485
+00:23:07,960 --> 00:23:13,040
+follows a certain requirement, um then
+
+486
+00:23:11,000 --> 00:23:16,360
+we will again have a valid quantum
+
+487
+00:23:13,040 --> 00:23:19,280
+state, meaning the uh modulus squared,
+
+488
+00:23:16,360 --> 00:23:22,560
+they add up uh to one.
+
+489
+00:23:19,280 --> 00:23:24,800
+And uh you can try this at home in case
+
+490
+00:23:22,560 --> 00:23:27,800
+you want to verify.
+
+491
+00:23:24,800 --> 00:23:32,400
+So, um
+
+492
+00:23:27,800 --> 00:23:35,960
+same scheme like last time, uh there's
+
+493
+00:23:32,400 --> 00:23:37,960
+a requirement, um so
+
+494
+00:23:35,960 --> 00:23:40,160
+we when we did the probabilistic
+
+495
+00:23:37,960 --> 00:23:41,880
+systems, we saw that doubly stochastic
+
+496
+00:23:40,160 --> 00:23:45,240
+matrices.
+
+497
+00:23:41,880 --> 00:23:47,320
+And here again, uh what we can do is we
+
+498
+00:23:45,240 --> 00:23:51,160
+can take um
+
+499
+00:23:47,320 --> 00:23:53,160
+we can contrast our quantum systems or
+
+500
+00:23:51,160 --> 00:23:55,720
+these matrices for the dynamics in the
+
+501
+00:23:53,160 --> 00:23:58,000
+quantum systems and compare them to the
+
+502
+00:23:55,720 --> 00:23:59,720
+doubly stochastic matrices. And
+
+503
+00:23:58,000 --> 00:24:02,680
+concretely, when we have such a
+
+504
+00:23:59,720 --> 00:24:04,800
+transition matrix, we could calculate
+
+505
+00:24:02,680 --> 00:24:07,320
+the modulus squared
+
+506
+00:24:04,800 --> 00:24:09,840
+um for each entry and then write down a
+
+507
+00:24:07,320 --> 00:24:12,560
+matrix which is the modulus squared of
+
+508
+00:24:09,840 --> 00:24:15,920
+each entry and that's for example this
+
+509
+00:24:12,560 --> 00:24:19,280
+matrix here. So, we took U from before,
+
+510
+00:24:15,920 --> 00:24:22,480
+this transition matrix and we say U at
+
+511
+00:24:19,280 --> 00:24:24,560
+position IJ modulus squared and I
+
+512
+00:24:22,480 --> 00:24:25,680
+calculate the modulus squared for each
+
+513
+00:24:24,560 --> 00:24:28,440
+entry
+
+514
+00:24:25,680 --> 00:24:31,520
+and then I have this matrix here and in
+
+515
+00:24:28,440 --> 00:24:33,960
+order for our original matrix U to be a
+
+516
+00:24:31,520 --> 00:24:36,400
+valid matrix, um when I do this
+
+517
+00:24:33,960 --> 00:24:39,760
+conversion, I must get a doubly
+
+518
+00:24:36,400 --> 00:24:42,360
+stochastic uh matrix. Is this matrix
+
+519
+00:24:39,760 --> 00:24:44,400
+here doubly stochastic? Maybe just vote.
+
+520
+00:24:42,360 --> 00:24:48,760
+Thumbs up means yes.
+
+521
+00:24:44,400 --> 00:24:48,760
+Uh thumbs down means no.
+
+522
+00:24:54,720 --> 00:24:59,920
+I I see thumbs up and that's correct
+
+523
+00:24:57,560 --> 00:25:03,360
+Because this row adds up to one, this
+
+524
+00:24:59,920 --> 00:25:06,080
+one, this one and the columns
+
+525
+00:25:03,360 --> 00:25:08,200
+add also up to one.
+
+526
+00:25:06,080 --> 00:25:12,320
+So that's a requirement that we have a
+
+527
+00:25:08,200 --> 00:25:14,440
+valid transition matrix that the
+
+528
+00:25:12,320 --> 00:25:18,440
+each entry converted to the modulus
+
+529
+00:25:14,440 --> 00:25:19,680
+squared must lead to a doubly stochastic
+
+530
+00:25:18,440 --> 00:25:21,760
+matrix.
+
+531
+00:25:19,680 --> 00:25:23,160
+Now
+
+532
+00:25:21,760 --> 00:25:27,480
+we
+
+533
+00:25:23,160 --> 00:25:27,480
+will switch back to the iPad.
+
+534
+00:25:34,560 --> 00:25:38,040
+And we will
+
+535
+00:25:36,440 --> 00:25:42,040
+explore
+
+536
+00:25:38,040 --> 00:25:42,040
+the concept in
+
+537
+00:25:42,760 --> 00:25:47,680
+in detail again.
+
+538
+00:25:45,000 --> 00:25:47,680
+And
+
+539
+00:25:47,920 --> 00:25:53,160
+you remember last week
+
+540
+00:25:51,160 --> 00:25:55,600
+we were able when we used the
+
+541
+00:25:53,160 --> 00:25:59,360
+probabilistic systems, we were able to
+
+542
+00:25:55,600 --> 00:26:01,240
+undo some work with the transpose.
+
+543
+00:25:59,360 --> 00:26:03,480
+And
+
+544
+00:26:01,240 --> 00:26:06,480
+we just looked at that in last week's
+
+545
+00:26:03,480 --> 00:26:09,880
+revision as well. Now we can do
+
+546
+00:26:06,480 --> 00:26:11,960
+something quite similar, but not with
+
+547
+00:26:09,880 --> 00:26:17,400
+the transpose, but with a related
+
+548
+00:26:11,960 --> 00:26:22,120
+concept. So imagine I have a state V.
+
+549
+00:26:17,400 --> 00:26:26,280
+And the state V will evolve to a new
+
+550
+00:26:22,120 --> 00:26:29,760
+state because I take my V
+
+551
+00:26:26,280 --> 00:26:32,040
+and I multiply from you from left my
+
+552
+00:26:29,760 --> 00:26:33,400
+matrix U.
+
+553
+00:26:32,040 --> 00:26:36,520
+And
+
+554
+00:26:33,400 --> 00:26:37,960
+so U is some transition matrix.
+
+555
+00:26:36,520 --> 00:26:39,760
+And I
+
+556
+00:26:37,960 --> 00:26:42,680
+have now a new state.
+
+557
+00:26:39,760 --> 00:26:44,960
+Which is U times V. V is my state, U is
+
+558
+00:26:42,680 --> 00:26:47,920
+a transition matrix.
+
+559
+00:26:44,960 --> 00:26:50,120
+And now I want to undo what this
+
+560
+00:26:47,920 --> 00:26:51,360
+transition matrix did
+
+561
+00:26:50,120 --> 00:26:52,640
+with a proper
+
+562
+00:26:51,360 --> 00:26:55,360
+system
+
+563
+00:26:52,640 --> 00:26:59,120
+um so I'm just
+
+564
+00:26:55,360 --> 00:27:00,880
+starting V. We had U.
+
+565
+00:26:59,120 --> 00:27:04,040
+And
+
+566
+00:27:00,880 --> 00:27:05,840
+if I had a proper probabilistic system,
+
+567
+00:27:04,040 --> 00:27:08,720
+so it's quantum, but if this was
+
+568
+00:27:05,840 --> 00:27:11,960
+probabilistic, what I could have done
+
+569
+00:27:08,720 --> 00:27:14,840
+was U transpose.
+
+570
+00:27:11,960 --> 00:27:16,120
+Transpose from the U transpose from the
+
+571
+00:27:14,840 --> 00:27:20,360
+left.
+
+572
+00:27:16,120 --> 00:27:22,480
+And then we said the this product would
+
+573
+00:27:20,360 --> 00:27:25,480
+undo itself.
+
+574
+00:27:22,480 --> 00:27:26,160
+Um but now we don't do
+
+575
+00:27:25,480 --> 00:27:28,200
+um
+
+576
+00:27:26,160 --> 00:27:29,960
+we don't deal with a probabilistic
+
+577
+00:27:28,200 --> 00:27:35,560
+system, we're dealing with a quantum
+
+578
+00:27:29,960 --> 00:27:38,080
+system. So what I need is U dagger.
+
+579
+00:27:35,560 --> 00:27:40,960
+Who of you remembers the name what what
+
+580
+00:27:38,080 --> 00:27:43,680
+a dagger refers to? Uh write a dagger
+
+581
+00:27:40,960 --> 00:27:47,280
+first of all. Nicer.
+
+582
+00:27:43,680 --> 00:27:49,440
+What's the name of U dagger? We I think
+
+583
+00:27:47,280 --> 00:27:52,720
+last week we introduced these kind of
+
+584
+00:27:49,440 --> 00:27:56,120
+matrices. If you remember the name what
+
+585
+00:27:52,720 --> 00:27:58,960
+U dagger is with regards to U, which
+
+586
+00:27:56,120 --> 00:28:02,160
+what's the name for this matrix? Um let
+
+587
+00:27:58,960 --> 00:28:02,160
+us know in the chat.
+
+588
+00:28:11,520 --> 00:28:17,120
+So this is called the
+
+589
+00:28:14,360 --> 00:28:17,120
+whatever.
+
+590
+00:28:17,760 --> 00:28:22,520
+I haven't seen anything in the chat yet.
+
+591
+00:28:20,360 --> 00:28:25,640
+Now, we saw the first one. It's the
+
+592
+00:28:22,520 --> 00:28:28,280
+adjoint and that's correct. Uh who of
+
+593
+00:28:25,640 --> 00:28:30,040
+you remembers what the adjoint does? You
+
+594
+00:28:28,280 --> 00:28:32,280
+don't need to repeat it now, but if the
+
+595
+00:28:30,040 --> 00:28:34,120
+adjoint from last week rings a bell,
+
+596
+00:28:32,280 --> 00:28:37,240
+maybe thumbs up.
+
+597
+00:28:34,120 --> 00:28:39,600
+If if not, maybe thumbs down.
+
+598
+00:28:37,240 --> 00:28:42,160
+Just curious to see.
+
+599
+00:28:39,600 --> 00:28:44,320
+There are some people remember it.
+
+600
+00:28:42,160 --> 00:28:46,520
+Um the adjoint
+
+601
+00:28:44,320 --> 00:28:49,360
+does two things. So U dagger is the
+
+602
+00:28:46,520 --> 00:28:52,800
+adjoint and we saw what it does is it
+
+603
+00:28:49,360 --> 00:28:54,040
+it's it transposes the matrix.
+
+604
+00:28:52,800 --> 00:28:56,400
+And
+
+605
+00:28:54,040 --> 00:28:59,200
+we do one more thing. We calculate the
+
+606
+00:28:56,400 --> 00:29:00,480
+conjugate of each entry cuz it's complex
+
+607
+00:28:59,200 --> 00:29:03,040
+entries.
+
+608
+00:29:00,480 --> 00:29:06,760
+And the conjugate here means
+
+609
+00:29:03,040 --> 00:29:10,280
+for a complex entry, we invert the sign
+
+610
+00:29:06,760 --> 00:29:11,960
+of the imaginary part. So, U dagger
+
+611
+00:29:10,280 --> 00:29:14,360
+times U
+
+612
+00:29:11,960 --> 00:29:16,160
+they undo each other.
+
+613
+00:29:14,360 --> 00:29:18,920
+And
+
+614
+00:29:16,160 --> 00:29:22,240
+cuz we had another requirement, we
+
+615
+00:29:18,920 --> 00:29:25,800
+introduced these unitary matrices for
+
+616
+00:29:22,240 --> 00:29:29,680
+which this is possible. Not all matrices
+
+617
+00:29:25,800 --> 00:29:32,320
+are unitary, but some are. And we said
+
+618
+00:29:29,680 --> 00:29:36,320
+for unitary matrices, if we take U
+
+619
+00:29:32,320 --> 00:29:40,040
+dagger times U or U times U dagger, this
+
+620
+00:29:36,320 --> 00:29:42,680
+must be the identity matrix.
+
+621
+00:29:40,040 --> 00:29:44,200
+So, this must lead to the identity
+
+622
+00:29:42,680 --> 00:29:47,680
+matrix
+
+623
+00:29:44,200 --> 00:29:50,640
+times V. And multiplying V with the
+
+624
+00:29:47,680 --> 00:29:53,520
+identity matrix,
+
+625
+00:29:50,640 --> 00:29:56,360
+the identity matrix is just a neutral
+
+626
+00:29:53,520 --> 00:29:57,800
+element. It doesn't change anything.
+
+627
+00:29:56,360 --> 00:29:59,760
+So,
+
+628
+00:29:57,800 --> 00:30:02,000
+and last week when we introduced this
+
+629
+00:29:59,760 --> 00:30:05,800
+concept, I said it would be important
+
+630
+00:30:02,000 --> 00:30:08,560
+when we come back to quantum. So, we
+
+631
+00:30:05,800 --> 00:30:11,200
+have a matrix U which is some dynamics,
+
+632
+00:30:08,560 --> 00:30:12,800
+and if we multiply it with its adjoint,
+
+633
+00:30:11,200 --> 00:30:16,080
+so U dagger
+
+634
+00:30:12,800 --> 00:30:18,000
+it just undoes each other or it just
+
+635
+00:30:16,080 --> 00:30:19,480
+undo each other assuming they are
+
+636
+00:30:18,000 --> 00:30:22,040
+unitary.
+
+637
+00:30:19,480 --> 00:30:24,160
+And the matrices we are dealing with in
+
+638
+00:30:22,040 --> 00:30:27,600
+this course when we do computing and so
+
+639
+00:30:24,160 --> 00:30:31,240
+forth, they will always be unitary.
+
+640
+00:30:27,600 --> 00:30:32,600
+So, that was a quick revision of last
+
+641
+00:30:31,240 --> 00:30:35,040
+week. And remember,
+
+642
+00:30:32,600 --> 00:30:37,720
+the adjoint means taking the transpose
+
+643
+00:30:35,040 --> 00:30:39,760
+and the conjugate then of each
+
+644
+00:30:37,720 --> 00:30:42,120
+entry. And we will look at a few
+
+645
+00:30:39,760 --> 00:30:44,520
+examples now,
+
+646
+00:30:42,120 --> 00:30:47,600
+computational examples, and what all of
+
+647
+00:30:44,520 --> 00:30:49,880
+this would look like.
+
+648
+00:30:47,600 --> 00:30:53,800
+Imagine for example
+
+649
+00:30:49,880 --> 00:30:56,360
+I have my matrix I3
+
+650
+00:30:53,800 --> 00:30:58,600
+because for I I should always specify
+
+651
+00:30:56,360 --> 00:31:01,800
+what's the dimension. Three means it's a
+
+652
+00:30:58,600 --> 00:31:04,240
+three times three matrix. I4 is a four
+
+653
+00:31:01,800 --> 00:31:07,120
+times four matrix and so forth. So I
+
+654
+00:31:04,240 --> 00:31:11,120
+could visualize I3
+
+655
+00:31:07,120 --> 00:31:13,720
+and I3 remember just
+
+656
+00:31:11,120 --> 00:31:15,080
+looks like this 111
+
+657
+00:31:13,720 --> 00:31:17,520
+and then
+
+658
+00:31:15,080 --> 00:31:20,280
+all the other entries are zero.
+
+659
+00:31:17,520 --> 00:31:24,400
+We can try to visualize this. So we have
+
+660
+00:31:20,280 --> 00:31:26,160
+for example a zero, we have a one
+
+661
+00:31:24,400 --> 00:31:29,280
+we have a two
+
+662
+00:31:26,160 --> 00:31:31,360
+and all we have are loops.
+
+663
+00:31:29,280 --> 00:31:31,360
+Um
+
+664
+00:31:33,200 --> 00:31:37,600
+So something like this.
+
+665
+00:31:35,640 --> 00:31:40,280
+There are no other
+
+666
+00:31:37,600 --> 00:31:43,520
+edges in this graph but we just have
+
+667
+00:31:40,280 --> 00:31:44,800
+loops in zero, one and two. So probably
+
+668
+00:31:43,520 --> 00:31:47,640
+that's the
+
+669
+00:31:44,800 --> 00:31:49,840
+easiest visualization and the loops all
+
+670
+00:31:47,640 --> 00:31:52,600
+entries are one.
+
+671
+00:31:49,840 --> 00:31:57,400
+Now um
+
+672
+00:31:52,600 --> 00:31:58,600
+what we had before was this matrix U
+
+673
+00:31:57,400 --> 00:32:03,000
+and
+
+674
+00:31:58,600 --> 00:32:03,000
+we can also now
+
+675
+00:32:03,440 --> 00:32:08,040
+write down
+
+676
+00:32:05,040 --> 00:32:10,520
+U dagger. So first I quickly copy U down
+
+677
+00:32:08,040 --> 00:32:11,840
+here that I don't always need to move up
+
+678
+00:32:10,520 --> 00:32:16,400
+and down.
+
+679
+00:32:11,840 --> 00:32:18,200
+Um so U
+
+680
+00:32:16,400 --> 00:32:20,920
+was
+
+681
+00:32:18,200 --> 00:32:23,640
+just from before from this graph
+
+682
+00:32:20,920 --> 00:32:25,920
+of 1 divided by square root of 2, 1
+
+683
+00:32:23,640 --> 00:32:30,560
+divided by square root of 2
+
+684
+00:32:25,920 --> 00:32:36,920
+0 minus I divided by square root of 2
+
+685
+00:32:30,560 --> 00:32:38,840
+I divided by square root of 2 0 0 0 I
+
+686
+00:32:36,920 --> 00:32:42,880
+and I want you now
+
+687
+00:32:38,840 --> 00:32:47,680
+to tell me what what U dagger is.
+
+688
+00:32:42,880 --> 00:32:47,680
+Remember, you need to transpose.
+
+689
+00:32:48,400 --> 00:32:53,520
+Well, I don't know what the AI is trying
+
+690
+00:32:50,840 --> 00:32:56,040
+to support in some way.
+
+691
+00:32:53,520 --> 00:32:59,600
+I'm trying to put an I here. I'm sorry,
+
+692
+00:32:56,040 --> 00:33:02,240
+but somehow not visualizing.
+
+693
+00:32:59,600 --> 00:33:02,240
+Um
+
+694
+00:33:02,560 --> 00:33:06,320
+cuz this is not a one. I want to write
+
+695
+00:33:04,360 --> 00:33:08,320
+an I, but
+
+696
+00:33:06,320 --> 00:33:09,840
+the system tries to somehow help with
+
+697
+00:33:08,320 --> 00:33:13,120
+the spelling correction. Now it's
+
+698
+00:33:09,840 --> 00:33:15,400
+correct. So, I want you to tell me in
+
+699
+00:33:13,120 --> 00:33:17,280
+the chat or orally
+
+700
+00:33:15,400 --> 00:33:19,960
+what you think
+
+701
+00:33:17,280 --> 00:33:20,560
+um U dagger is.
+
+702
+00:33:19,960 --> 00:33:23,120
+Um
+
+703
+00:33:20,560 --> 00:33:26,040
+so, you need to transpose it and then
+
+704
+00:33:23,120 --> 00:33:29,680
+calculate the conjugate. The easiest one
+
+705
+00:33:26,040 --> 00:33:31,800
+is the last entry. It's just minus I
+
+706
+00:33:29,680 --> 00:33:35,320
+because uh since it's in the diagonal,
+
+707
+00:33:31,800 --> 00:33:39,400
+it's not affected by the transpose. Um
+
+708
+00:33:35,320 --> 00:33:41,880
+but I just calculate the conjugate. So,
+
+709
+00:33:39,400 --> 00:33:45,440
+uh let us know what the other entries
+
+710
+00:33:41,880 --> 00:33:47,200
+are. Uh maybe the first row. Um send it
+
+711
+00:33:45,440 --> 00:33:51,160
+in the chat.
+
+712
+00:33:47,200 --> 00:33:51,160
+And we can uh compare.
+
+713
+00:34:32,919 --> 00:34:38,960
+So, one person wrote something about the
+
+714
+00:34:35,399 --> 00:34:41,800
+bottom um and three dots. Maybe you can
+
+715
+00:34:38,960 --> 00:34:43,800
+turn on your mic to explain better what
+
+716
+00:34:41,800 --> 00:34:45,320
+you mean cuz I just don't understand
+
+717
+00:34:43,800 --> 00:34:46,399
+what you wrote.
+
+718
+00:34:45,320 --> 00:34:49,840
+Um
+
+719
+00:34:46,399 --> 00:34:51,040
+>> Uh yes, so at the panel at the bottom
+
+720
+00:34:49,840 --> 00:34:53,320
+there are
+
+721
+00:34:51,040 --> 00:34:54,960
+like plus and three dots and when you
+
+722
+00:34:53,320 --> 00:34:56,919
+click the three dots there should be
+
+723
+00:34:54,960 --> 00:34:59,080
+auto spelling on off.
+
+724
+00:34:56,919 --> 00:35:01,200
+>> Okay, perfect. Then now I know what you
+
+725
+00:34:59,080 --> 00:35:05,240
+mean. So, which one is
+
+726
+00:35:01,200 --> 00:35:06,720
+>> Uh I think just turn off all of them.
+
+727
+00:35:05,240 --> 00:35:10,160
+>> Yeah.
+
+728
+00:35:06,720 --> 00:35:12,040
+Well, check. Maybe like this.
+
+729
+00:35:10,160 --> 00:35:13,880
+Good. Uh thank you because I was
+
+730
+00:35:12,040 --> 00:35:16,680
+wondering where this feature is cuz it
+
+731
+00:35:13,880 --> 00:35:19,600
+came with the new iPad and it was quite
+
+732
+00:35:16,680 --> 00:35:23,160
+bothering. So, hopefully
+
+733
+00:35:19,600 --> 00:35:24,640
+um this helps. So, we got a few answers
+
+734
+00:35:23,160 --> 00:35:27,240
+here in the chat.
+
+735
+00:35:24,640 --> 00:35:29,840
+Um so, the first entry is in the
+
+736
+00:35:27,240 --> 00:35:33,400
+diagonal. It's only a real part, so it's
+
+737
+00:35:29,840 --> 00:35:36,480
+not affected. And then the next entry
+
+738
+00:35:33,400 --> 00:35:37,720
+was this blue one here and then it will
+
+739
+00:35:36,480 --> 00:35:41,280
+be
+
+740
+00:35:37,720 --> 00:35:43,120
+um I divided by square root of two and
+
+741
+00:35:41,280 --> 00:35:46,160
+the zero cuz that's comes there from the
+
+742
+00:35:43,120 --> 00:35:48,600
+transpose and we have the conjugate.
+
+743
+00:35:46,160 --> 00:35:51,800
+Uh then we have the one divided by
+
+744
+00:35:48,600 --> 00:35:53,640
+square root of two and the next entry is
+
+745
+00:35:51,800 --> 00:35:56,200
+also in the diagonal, so it does not
+
+746
+00:35:53,640 --> 00:35:58,960
+move, but it's minus I divided by the
+
+747
+00:35:56,200 --> 00:36:01,280
+square root of two and then zero and
+
+748
+00:35:58,960 --> 00:36:02,960
+these zeros.
+
+749
+00:36:01,280 --> 00:36:04,520
+So,
+
+750
+00:36:02,960 --> 00:36:08,120
+um
+
+751
+00:36:04,520 --> 00:36:11,440
+looks correct. Um some of you also sent
+
+752
+00:36:08,120 --> 00:36:14,840
+their solutions in the chat. Thank you
+
+753
+00:36:11,440 --> 00:36:16,360
+very much. So, we can also try to
+
+754
+00:36:14,840 --> 00:36:21,360
+visualize
+
+755
+00:36:16,360 --> 00:36:23,120
+um U dagger and um what it will do is
+
+756
+00:36:21,360 --> 00:36:25,320
+um
+
+757
+00:36:23,120 --> 00:36:28,280
+or we'll visualize it first and then
+
+758
+00:36:25,320 --> 00:36:32,320
+compare it to the previous graph, so we
+
+759
+00:36:28,280 --> 00:36:34,920
+have position 0, 1, and 2.
+
+760
+00:36:32,320 --> 00:36:38,520
+Um first of all, we have this loop. So,
+
+761
+00:36:34,920 --> 00:36:42,480
+the loop has probability minus I.
+
+762
+00:36:38,520 --> 00:36:44,920
+We have loops in uh 0
+
+763
+00:36:42,480 --> 00:36:47,400
+and 1.
+
+764
+00:36:44,920 --> 00:36:49,040
+Um so, this is
+
+765
+00:36:47,400 --> 00:36:52,960
+1 /
+
+766
+00:36:49,040 --> 00:36:56,680
+rewrite it 1 / the square root of 2.
+
+767
+00:36:52,960 --> 00:37:00,520
+Then, we have a loop here, which is
+
+768
+00:36:56,680 --> 00:37:04,160
+minus I / the square root of 2.
+
+769
+00:37:00,520 --> 00:37:06,480
+And then, we have these uh transitions.
+
+770
+00:37:04,160 --> 00:37:11,160
+And the transitions are
+
+771
+00:37:06,480 --> 00:37:16,160
+um from 0 to 1, it's 1
+
+772
+00:37:11,160 --> 00:37:20,800
+/ the square root of 2. And from 1 to 0,
+
+773
+00:37:16,160 --> 00:37:24,000
+it's I / the square root of 2. So, this
+
+774
+00:37:20,800 --> 00:37:26,040
+is quite related to the previous uh
+
+775
+00:37:24,000 --> 00:37:28,120
+graph we had drawn,
+
+776
+00:37:26,040 --> 00:37:31,560
+uh but this time, we changed the
+
+777
+00:37:28,120 --> 00:37:33,200
+directions of the edges.
+
+778
+00:37:31,560 --> 00:37:33,760
+Uh plus
+
+779
+00:37:33,200 --> 00:37:35,480
+um
+
+780
+00:37:33,760 --> 00:37:37,360
+in addition, uh so, the changing the
+
+781
+00:37:35,480 --> 00:37:39,240
+direction of the edges is a consequence
+
+782
+00:37:37,360 --> 00:37:41,680
+of the transposing.
+
+783
+00:37:39,240 --> 00:37:45,760
+Uh plus, we have the conjugate. So, the
+
+784
+00:37:41,680 --> 00:37:48,640
+signs of the imaginary parts change.
+
+785
+00:37:45,760 --> 00:37:51,440
+And that would be the change in
+
+786
+00:37:48,640 --> 00:37:54,440
+visualization of the graph compared to
+
+787
+00:37:51,440 --> 00:37:57,080
+the previous matrix U.
+
+788
+00:37:54,440 --> 00:37:59,840
+Um again, I think I said this last week
+
+789
+00:37:57,080 --> 00:38:03,000
+when we introduced the concept of
+
+790
+00:37:59,840 --> 00:38:05,720
+uh adjoints and unitary matrices, these
+
+791
+00:38:03,000 --> 00:38:08,840
+unitary matrices will be key to quantum
+
+792
+00:38:05,720 --> 00:38:11,560
+computing cuz they will allow us to undo
+
+793
+00:38:08,840 --> 00:38:13,320
+certain operations, which
+
+794
+00:38:11,560 --> 00:38:16,040
+um removes
+
+795
+00:38:13,320 --> 00:38:17,480
+uh unnecessary superpositions,
+
+796
+00:38:16,040 --> 00:38:19,920
+and will therefore lead to better
+
+797
+00:38:17,480 --> 00:38:21,920
+results in a quantum computer. But,
+
+798
+00:38:19,920 --> 00:38:24,680
+we'll see that once we are in the
+
+799
+00:38:21,920 --> 00:38:26,440
+architecture chapter, but just to
+
+800
+00:38:24,680 --> 00:38:29,520
+show you here everything we're doing at
+
+801
+00:38:26,440 --> 00:38:31,640
+the moment uh will be key
+
+802
+00:38:29,520 --> 00:38:33,800
+uh to computing
+
+803
+00:38:31,640 --> 00:38:35,720
+um as of next week.
+
+804
+00:38:33,800 --> 00:38:38,200
+So, there's a reason why uh we're
+
+805
+00:38:35,720 --> 00:38:39,480
+looking into this theory.
+
+806
+00:38:38,200 --> 00:38:42,320
+Then
+
+807
+00:38:39,480 --> 00:38:44,600
+um what we can also do is
+
+808
+00:38:42,320 --> 00:38:46,320
+we want to look into the quantum
+
+809
+00:38:44,600 --> 00:38:48,840
+billiard game.
+
+810
+00:38:46,320 --> 00:38:48,840
+Um
+
+811
+00:38:52,520 --> 00:38:57,360
+Last week we had a proper ballistic
+
+812
+00:38:54,520 --> 00:38:58,800
+quantum game and we had briefly revised
+
+813
+00:38:57,360 --> 00:39:01,760
+it today.
+
+814
+00:38:58,800 --> 00:39:03,080
+And uh today there will be a quantum
+
+815
+00:39:01,760 --> 00:39:05,360
+version.
+
+816
+00:39:03,080 --> 00:39:08,000
+And the quantum version
+
+817
+00:39:05,360 --> 00:39:10,040
+um is something I will visualize and
+
+818
+00:39:08,000 --> 00:39:11,360
+then we see how it actually behaves
+
+819
+00:39:10,040 --> 00:39:14,840
+different
+
+820
+00:39:11,360 --> 00:39:17,560
+to the probabilistic uh quantum
+
+821
+00:39:14,840 --> 00:39:20,400
+or how it behaves uh different to the um
+
+822
+00:39:17,560 --> 00:39:24,880
+probabilistic billiard game. So, we have
+
+823
+00:39:20,400 --> 00:39:26,320
+these positions 0 1 2 and 3.
+
+824
+00:39:24,880 --> 00:39:29,160
+We have
+
+825
+00:39:26,320 --> 00:39:32,160
+um transitions in in here.
+
+826
+00:39:29,160 --> 00:39:33,280
+And they look quite similar to last
+
+827
+00:39:32,160 --> 00:39:34,480
+week.
+
+828
+00:39:33,280 --> 00:39:37,022
+Um
+
+829
+00:39:34,480 --> 00:39:38,080
+I'll put in the transition probabilities
+
+830
+00:39:37,022 --> 00:39:41,080
+[clears throat]
+
+831
+00:39:38,080 --> 00:39:41,080
+in a moment.
+
+832
+00:39:42,240 --> 00:39:48,480
+So, um last time
+
+833
+00:39:45,440 --> 00:39:50,680
+we had these transition probabilities
+
+834
+00:39:48,480 --> 00:39:53,680
+and I'm just quickly going back to this
+
+835
+00:39:50,680 --> 00:39:56,440
+in my notes. Uh all these transition
+
+836
+00:39:53,680 --> 00:39:59,880
+probabilities were a half.
+
+837
+00:39:56,440 --> 00:40:01,240
+And this time in the quantum version we
+
+838
+00:39:59,880 --> 00:40:03,520
+have
+
+839
+00:40:01,240 --> 00:40:06,600
+different probabilities.
+
+840
+00:40:03,520 --> 00:40:08,640
+Uh first of all, they are
+
+841
+00:40:06,600 --> 00:40:10,400
+uh complex numbers
+
+842
+00:40:08,640 --> 00:40:12,960
+and
+
+843
+00:40:10,400 --> 00:40:16,200
+they look the following. So, it's not a
+
+844
+00:40:12,960 --> 00:40:19,040
+half, but it's 1 / by
+
+845
+00:40:16,200 --> 00:40:21,960
+root of 2. This is a complex number, but
+
+846
+00:40:19,040 --> 00:40:24,000
+it's only the real part. And because we
+
+847
+00:40:21,960 --> 00:40:27,040
+square that entry, and then we have the
+
+848
+00:40:24,000 --> 00:40:30,240
+sum of module of
+
+849
+00:40:27,040 --> 00:40:33,440
+entry square to calculate the modulus.
+
+850
+00:40:30,240 --> 00:40:36,280
+Um what you would here see is not
+
+851
+00:40:33,440 --> 00:40:38,440
+a half, but one divided by square root
+
+852
+00:40:36,280 --> 00:40:41,480
+of two because we need to square that
+
+853
+00:40:38,440 --> 00:40:43,640
+entry when we calculate the modulus.
+
+854
+00:40:41,480 --> 00:40:47,120
+Um and if you put in a half, that would
+
+855
+00:40:43,640 --> 00:40:50,000
+lead to an incorrect uh probability.
+
+856
+00:40:47,120 --> 00:40:52,040
+Um here we also have one divided by
+
+857
+00:40:50,000 --> 00:40:54,200
+square root of two.
+
+858
+00:40:52,040 --> 00:40:57,880
+And
+
+859
+00:40:54,200 --> 00:40:58,960
+for here as well.
+
+860
+00:40:57,880 --> 00:41:01,720
+Um
+
+861
+00:40:58,960 --> 00:41:04,520
+but it's will soon become more complex
+
+862
+00:41:01,720 --> 00:41:06,320
+because we will have uh negative ones
+
+863
+00:41:04,520 --> 00:41:07,120
+cuz it's complex numbers, so there can
+
+864
+00:41:06,320 --> 00:41:09,360
+be
+
+865
+00:41:07,120 --> 00:41:11,160
+negative ones as well.
+
+866
+00:41:09,360 --> 00:41:13,960
+And the negative ones are coming in a
+
+867
+00:41:11,160 --> 00:41:13,960
+moment.
+
+868
+00:41:14,000 --> 00:41:19,400
+Now, I'll put them here in red. So, the
+
+869
+00:41:16,840 --> 00:41:21,880
+transition from one to three will be
+
+870
+00:41:19,400 --> 00:41:24,600
+minus
+
+871
+00:41:21,880 --> 00:41:27,800
+um one divided by square root of two.
+
+872
+00:41:24,600 --> 00:41:30,440
+And from three to one will also be
+
+873
+00:41:27,800 --> 00:41:34,280
+negative, so minus
+
+874
+00:41:30,440 --> 00:41:37,240
+one divided by the square root of two.
+
+875
+00:41:34,280 --> 00:41:37,920
+And we can now
+
+876
+00:41:37,240 --> 00:41:42,920
+uh
+
+877
+00:41:37,920 --> 00:41:44,800
+start writing down this as a matrix.
+
+878
+00:41:42,920 --> 00:41:47,480
+And then we'll see something quite
+
+879
+00:41:44,800 --> 00:41:50,280
+interesting will happen
+
+880
+00:41:47,480 --> 00:41:51,760
+uh when we apply
+
+881
+00:41:50,280 --> 00:41:54,720
+um
+
+882
+00:41:51,760 --> 00:41:56,160
+our starting state there.
+
+883
+00:41:54,720 --> 00:42:00,880
+Um
+
+884
+00:41:56,160 --> 00:42:03,920
+we can write down this matrix. So, zero
+
+885
+00:42:00,880 --> 00:42:06,480
+has nothing coming in from zero,
+
+886
+00:42:03,920 --> 00:42:08,760
+but from one there is one divided by
+
+887
+00:42:06,480 --> 00:42:11,280
+square root of two.
+
+888
+00:42:08,760 --> 00:42:14,240
+And has also one from two, which is one
+
+889
+00:42:11,280 --> 00:42:17,840
+divided by square root of two, and zero.
+
+890
+00:42:14,240 --> 00:42:21,120
+Position one has incoming ones from
+
+891
+00:42:17,840 --> 00:42:24,800
+zero, which is one divided by the square
+
+892
+00:42:21,120 --> 00:42:27,720
+root of two, nothing from one and two.
+
+893
+00:42:24,800 --> 00:42:31,360
+Um but a negative one, which is coming
+
+894
+00:42:27,720 --> 00:42:34,680
+from three, which is this one here.
+
+895
+00:42:31,360 --> 00:42:36,280
+So, minus one divided by the square root
+
+896
+00:42:34,680 --> 00:42:37,480
+of two.
+
+897
+00:42:36,280 --> 00:42:40,480
+And
+
+898
+00:42:37,480 --> 00:42:40,480
+position
+
+899
+00:42:41,760 --> 00:42:49,640
+Um now, position two has
+
+900
+00:42:46,400 --> 00:42:50,920
+an incoming one from So, position two,
+
+901
+00:42:49,640 --> 00:42:53,680
+it's the one
+
+902
+00:42:50,920 --> 00:42:53,680
+down here.
+
+903
+00:42:55,200 --> 00:43:01,240
+Has an incoming one from zero,
+
+904
+00:42:58,960 --> 00:43:02,560
+which is one divided by the square root
+
+905
+00:43:01,240 --> 00:43:05,760
+of two,
+
+906
+00:43:02,560 --> 00:43:08,589
+then zero, zero, and it has an incoming
+
+907
+00:43:05,760 --> 00:43:08,680
+one from three, which is
+
+908
+00:43:08,589 --> 00:43:11,960
+>> [snorts]
+
+909
+00:43:08,680 --> 00:43:13,174
+>> one divided by square root of two.
+
+910
+00:43:11,960 --> 00:43:13,800
+And then,
+
+911
+00:43:13,174 --> 00:43:17,560
+>> [clears throat]
+
+912
+00:43:13,800 --> 00:43:19,680
+>> the position three has again this
+
+913
+00:43:17,560 --> 00:43:20,600
+negative one
+
+914
+00:43:19,680 --> 00:43:22,160
+um
+
+915
+00:43:20,600 --> 00:43:26,880
+incoming.
+
+916
+00:43:22,160 --> 00:43:26,880
+And by the way, I'll just
+
+917
+00:43:28,120 --> 00:43:33,320
+quickly remove this highlighting cuz the
+
+918
+00:43:30,240 --> 00:43:36,120
+one I wanted to highlight before.
+
+919
+00:43:33,320 --> 00:43:39,200
+So, for
+
+920
+00:43:36,120 --> 00:43:42,760
+this one here, it was that one, in fact,
+
+921
+00:43:39,200 --> 00:43:45,920
+because that was incoming into one, and
+
+922
+00:43:42,760 --> 00:43:48,600
+then we have another one that I will
+
+923
+00:43:45,920 --> 00:43:53,040
+highlight.
+
+924
+00:43:48,600 --> 00:43:56,000
+And this would be then the next entry,
+
+925
+00:43:53,040 --> 00:43:59,920
+because three has this incoming one from
+
+926
+00:43:56,000 --> 00:44:02,400
+one, so it's
+
+927
+00:43:59,920 --> 00:44:04,080
+minus one divided by the square root of
+
+928
+00:44:02,400 --> 00:44:07,200
+two.
+
+929
+00:44:04,080 --> 00:44:09,080
+So, I highlight this in green,
+
+930
+00:44:07,200 --> 00:44:12,040
+as well.
+
+931
+00:44:09,080 --> 00:44:14,240
+And then three has an incoming one from
+
+932
+00:44:12,040 --> 00:44:17,240
+two, which is
+
+933
+00:44:14,240 --> 00:44:19,080
+one divided by the square root of two.
+
+934
+00:44:17,240 --> 00:44:21,640
+And then zero.
+
+935
+00:44:19,080 --> 00:44:25,080
+So, this is the matrix
+
+936
+00:44:21,640 --> 00:44:29,760
+for this graph.
+
+937
+00:44:25,080 --> 00:44:32,560
+And what's interesting is now we have
+
+938
+00:44:29,760 --> 00:44:34,680
+negative probabilities.
+
+939
+00:44:32,560 --> 00:44:36,240
+Concretely, the ones I have highlighted
+
+940
+00:44:34,680 --> 00:44:40,760
+in red.
+
+941
+00:44:36,240 --> 00:44:40,760
+If we take our starting state
+
+942
+00:44:41,520 --> 00:44:46,280
+and the starting state, we assume that
+
+943
+00:44:44,360 --> 00:44:48,040
+the that
+
+944
+00:44:46,280 --> 00:44:50,760
+our billiard
+
+945
+00:44:48,040 --> 00:44:53,600
+ball is in the first position, so we
+
+946
+00:44:50,760 --> 00:44:55,440
+have a one here and then zeros for the
+
+947
+00:44:53,600 --> 00:44:59,640
+other positions.
+
+948
+00:44:55,440 --> 00:45:02,880
+So, that's the starting state. We can
+
+949
+00:44:59,640 --> 00:45:05,120
+call this X for example, and we multiply
+
+950
+00:45:02,880 --> 00:45:08,400
+it with U.
+
+951
+00:45:05,120 --> 00:45:09,840
+You can quickly calculate this and tell
+
+952
+00:45:08,400 --> 00:45:15,560
+us
+
+953
+00:45:09,840 --> 00:45:15,560
+what you get if you multiply X with U.
+
+954
+00:45:16,920 --> 00:45:22,560
+It's just a vector with four entries.
+
+955
+00:45:18,600 --> 00:45:22,560
+Once you have it, send it in the chat.
+
+956
+00:45:40,320 --> 00:45:45,000
+Maybe some more answers in the chat,
+
+957
+00:45:42,440 --> 00:45:45,000
+please.
+
+958
+00:45:58,320 --> 00:46:04,760
+I got a smart answer.
+
+959
+00:46:00,800 --> 00:46:07,400
+Ultimately, it's just this column here.
+
+960
+00:46:04,760 --> 00:46:09,600
+So, we just have this one and nothing
+
+961
+00:46:07,400 --> 00:46:14,520
+else. So,
+
+962
+00:46:09,600 --> 00:46:16,680
+um it's zero, 1 / square root of 2, 1 /
+
+963
+00:46:14,520 --> 00:46:21,560
+square root of 2, and zero.
+
+964
+00:46:16,680 --> 00:46:21,560
+Uh this is our new state Y.
+
+965
+00:46:22,640 --> 00:46:27,360
+So, we have
+
+966
+00:46:26,040 --> 00:46:28,920
+the ball
+
+967
+00:46:27,360 --> 00:46:31,400
+is
+
+968
+00:46:28,920 --> 00:46:35,320
+we have a 1 / square root of 2
+
+969
+00:46:31,400 --> 00:46:35,320
+probability for position.
+
+970
+00:46:36,360 --> 00:46:40,560
+Just trying something. I don't know if
+
+971
+00:46:38,040 --> 00:46:40,560
+I'm missing.
+
+972
+00:46:44,280 --> 00:46:47,800
+So,
+
+973
+00:46:45,880 --> 00:46:49,560
+no.
+
+974
+00:46:47,800 --> 00:46:52,200
+Um
+
+975
+00:46:49,560 --> 00:46:54,680
+we have a probability of 1 / square root
+
+976
+00:46:52,200 --> 00:46:57,280
+of 2 of position for position one and
+
+977
+00:46:54,680 --> 00:47:00,160
+the same for position two.
+
+978
+00:46:57,280 --> 00:47:01,960
+Not too different to the probabilistic
+
+979
+00:47:00,160 --> 00:47:04,360
+um
+
+980
+00:47:01,960 --> 00:47:07,040
+billiard game we had. We just had a half
+
+981
+00:47:04,360 --> 00:47:09,080
+probability, but here we have 1 / square
+
+982
+00:47:07,040 --> 00:47:11,520
+root of 2 cuz it's a probable it's a
+
+983
+00:47:09,080 --> 00:47:14,640
+it's not probabilistic anymore.
+
+984
+00:47:11,520 --> 00:47:19,880
+It's a quantum one. What would be very
+
+985
+00:47:14,640 --> 00:47:23,720
+interesting is if we take U
+
+986
+00:47:19,880 --> 00:47:26,800
+and we multiply U with Y. So, we have
+
+987
+00:47:23,720 --> 00:47:30,600
+this vector Y
+
+988
+00:47:26,800 --> 00:47:33,320
+and we multiply it with U. Uh we're not
+
+989
+00:47:30,600 --> 00:47:35,760
+doing this now step to step by step
+
+990
+00:47:33,320 --> 00:47:38,320
+together cuz it's ultimately just
+
+991
+00:47:35,760 --> 00:47:40,560
+getting boring to multiply too many
+
+992
+00:47:38,320 --> 00:47:41,880
+matrices at a time.
+
+993
+00:47:40,560 --> 00:47:44,760
+But,
+
+994
+00:47:41,880 --> 00:47:47,560
+what we will um if you just observe
+
+995
+00:47:44,760 --> 00:47:48,800
+what's happening if you
+
+996
+00:47:47,560 --> 00:47:51,280
+take
+
+997
+00:47:48,800 --> 00:47:52,800
+um the vector and multiply it with the
+
+998
+00:47:51,280 --> 00:47:56,720
+matrix,
+
+999
+00:47:52,800 --> 00:47:58,280
+we have these two entries in here.
+
+1000
+00:47:56,720 --> 00:48:00,720
+And
+
+1001
+00:47:58,280 --> 00:48:04,040
+they would match with these two and with
+
+1002
+00:48:00,720 --> 00:48:09,360
+these two. So, it's quite obvious if I
+
+1003
+00:48:04,040 --> 00:48:11,760
+multiply U with Y,
+
+1004
+00:48:09,360 --> 00:48:13,600
+the the middle two entries are zero
+
+1005
+00:48:11,760 --> 00:48:16,680
+because they just don't match because I
+
+1006
+00:48:13,600 --> 00:48:18,040
+have these two green ones here and zeros
+
+1007
+00:48:16,680 --> 00:48:24,040
+there.
+
+1008
+00:48:18,040 --> 00:48:24,040
+What's more interesting is if I multiply
+
+1009
+00:48:25,360 --> 00:48:30,160
+this vector with the first row and the
+
+1010
+00:48:28,640 --> 00:48:34,680
+last row.
+
+1011
+00:48:30,160 --> 00:48:37,600
+What's happening is we have 1 / √ of 2
+
+1012
+00:48:34,680 --> 00:48:39,600
+and multiply it with the same value.
+
+1013
+00:48:37,600 --> 00:48:43,560
+So, that's a half.
+
+1014
+00:48:39,600 --> 00:48:46,400
+And 1 / √ of 2 with this one is a half.
+
+1015
+00:48:43,560 --> 00:48:49,520
+That means it's a one.
+
+1016
+00:48:46,400 --> 00:48:53,200
+And if you do the same conclusions for
+
+1017
+00:48:49,520 --> 00:48:55,440
+the last row, so this one in yellow and
+
+1018
+00:48:53,200 --> 00:48:57,680
+the second one in yellow,
+
+1019
+00:48:55,440 --> 00:48:59,360
+they will just cancel each other out
+
+1020
+00:48:57,680 --> 00:49:02,640
+because
+
+1021
+00:48:59,360 --> 00:49:07,520
+of this negative probability.
+
+1022
+00:49:02,640 --> 00:49:07,520
+That means we have a zero here as well.
+
+1023
+00:49:08,000 --> 00:49:13,880
+That was just a quick way rather than
+
+1024
+00:49:10,240 --> 00:49:16,480
+doing all these calculations again, but
+
+1025
+00:49:13,880 --> 00:49:19,560
+can you follow my conclusions that this
+
+1026
+00:49:16,480 --> 00:49:21,680
+is one followed by zeros in the result?
+
+1027
+00:49:19,560 --> 00:49:23,360
+So, that these last probabilities cancel
+
+1028
+00:49:21,680 --> 00:49:25,360
+each other out.
+
+1029
+00:49:23,360 --> 00:49:27,400
+Looks okay. I'm getting positive
+
+1030
+00:49:25,360 --> 00:49:30,560
+responses.
+
+1031
+00:49:27,400 --> 00:49:30,560
+And that means
+
+1032
+00:49:30,720 --> 00:49:37,560
+the billiard ball is definitely back
+
+1033
+00:49:34,520 --> 00:49:41,960
+in zero after two time clicks. So, one
+
+1034
+00:49:37,560 --> 00:49:43,960
+time click meant spread in one and two,
+
+1035
+00:49:41,960 --> 00:49:46,960
+but then after one more time click,
+
+1036
+00:49:43,960 --> 00:49:50,080
+definitely back to zero
+
+1037
+00:49:46,960 --> 00:49:53,200
+and not spread out to zero and three as
+
+1038
+00:49:50,080 --> 00:49:57,040
+we saw for the probabilistic ball game.
+
+1039
+00:49:53,200 --> 00:49:59,720
+So, completely different.
+
+1040
+00:49:57,040 --> 00:50:03,200
+The interpretation of all of this is
+
+1041
+00:49:59,720 --> 00:50:05,120
+also very different. Um
+
+1042
+00:50:03,200 --> 00:50:08,120
+we will have a separate chapter where we
+
+1043
+00:50:05,120 --> 00:50:09,840
+look more into quantum theory, but
+
+1044
+00:50:08,120 --> 00:50:11,800
+quantum theory in terms of the
+
+1045
+00:50:09,840 --> 00:50:14,200
+probability works quite different to
+
+1046
+00:50:11,800 --> 00:50:16,520
+classic probabilities.
+
+1047
+00:50:14,200 --> 00:50:19,760
+Because when we had the classic
+
+1048
+00:50:16,520 --> 00:50:22,840
+um or the probabilistic billiard game,
+
+1049
+00:50:19,760 --> 00:50:26,600
+we said there's a 50/50 chance the ball
+
+1050
+00:50:22,840 --> 00:50:28,520
+is in one or two after one time click.
+
+1051
+00:50:26,600 --> 00:50:30,600
+Now,
+
+1052
+00:50:28,520 --> 00:50:35,080
+when we do this in a quantum way, one
+
+1053
+00:50:30,600 --> 00:50:37,560
+time click was our vector Y.
+
+1054
+00:50:35,080 --> 00:50:39,840
+But, we have these probabilities here,
+
+1055
+00:50:37,560 --> 00:50:43,520
+and it does not mean
+
+1056
+00:50:39,840 --> 00:50:46,040
+that the ball is either in position one
+
+1057
+00:50:43,520 --> 00:50:49,760
+and two, but a quantum mechanical
+
+1058
+00:50:46,040 --> 00:50:52,440
+interpretation is that the ball is at
+
+1059
+00:50:49,760 --> 00:50:54,920
+both positions at a time, so in
+
+1060
+00:50:52,440 --> 00:50:57,240
+parallel. So, the probabilistic ball
+
+1061
+00:50:54,920 --> 00:51:00,000
+means the ball is either at the one or
+
+1062
+00:50:57,240 --> 00:51:02,160
+the other with a certain probability,
+
+1063
+00:51:00,000 --> 00:51:05,080
+but here in the quantum way, because we
+
+1064
+00:51:02,160 --> 00:51:08,880
+have this superposition, the ball is in
+
+1065
+00:51:05,080 --> 00:51:13,480
+both positions at the same time with a
+
+1066
+00:51:08,880 --> 00:51:16,680
+so-called complex probability amplitude.
+
+1067
+00:51:13,480 --> 00:51:18,720
+And these complex probability amplitudes
+
+1068
+00:51:16,680 --> 00:51:20,960
+are these ones here. We will see this
+
+1069
+00:51:18,720 --> 00:51:23,040
+concept more when we dive more into
+
+1070
+00:51:20,960 --> 00:51:24,880
+quantum theory, but again, the
+
+1071
+00:51:23,040 --> 00:51:26,920
+interpretation is totally different
+
+1072
+00:51:24,880 --> 00:51:29,320
+because it's not that there's one ball
+
+1073
+00:51:26,920 --> 00:51:32,160
+that is either at the one position or
+
+1074
+00:51:29,320 --> 00:51:35,040
+the other one. Here, that ball is in
+
+1075
+00:51:32,160 --> 00:51:39,280
+both positions at the same time with a
+
+1076
+00:51:35,040 --> 00:51:42,400
+certain complex probability amplitude.
+
+1077
+00:51:39,280 --> 00:51:45,480
+Um I guess you know this Schrödinger cat
+
+1078
+00:51:42,400 --> 00:51:48,600
+from high school where you have this cat
+
+1079
+00:51:45,480 --> 00:51:51,680
+that is in a box, and you don't know if
+
+1080
+00:51:48,600 --> 00:51:54,760
+the cat is alive or dead, but it's both
+
+1081
+00:51:51,680 --> 00:51:56,800
+until you measure and you open the box.
+
+1082
+00:51:54,760 --> 00:51:59,520
+And that's the same here.
+
+1083
+00:51:56,800 --> 00:52:00,920
+Um obviously, you would need to measure
+
+1084
+00:51:59,520 --> 00:52:02,760
+and then
+
+1085
+00:52:00,920 --> 00:52:05,680
+um when you measure
+
+1086
+00:52:02,760 --> 00:52:08,480
+the ball appears definitely at one of
+
+1087
+00:52:05,680 --> 00:52:11,120
+these positions, but then it's not a
+
+1088
+00:52:08,480 --> 00:52:14,040
+quantum state anymore, but it's a
+
+1089
+00:52:11,120 --> 00:52:15,040
+classic state. We will If this confuses
+
+1090
+00:52:14,040 --> 00:52:17,680
+you,
+
+1091
+00:52:15,040 --> 00:52:20,160
+so so first of all, who feels confused
+
+1092
+00:52:17,680 --> 00:52:22,560
+by saying the ball is at both positions
+
+1093
+00:52:20,160 --> 00:52:24,400
+at the same time and not either at the
+
+1094
+00:52:22,560 --> 00:52:27,480
+one or the other. If you feel confused,
+
+1095
+00:52:24,400 --> 00:52:30,520
+maybe just send some reaction.
+
+1096
+00:52:27,480 --> 00:52:32,480
+Um that but that's quantum mechanics. I
+
+1097
+00:52:30,520 --> 00:52:35,160
+didn't come up with this.
+
+1098
+00:52:32,480 --> 00:52:35,800
+Um rather this is
+
+1099
+00:52:35,160 --> 00:52:39,120
+um
+
+1100
+00:52:35,800 --> 00:52:42,040
+set and was defined by So, does anyone
+
+1101
+00:52:39,120 --> 00:52:45,280
+here feel confused about saying the ball
+
+1102
+00:52:42,040 --> 00:52:48,200
+is definitely in in both positions?
+
+1103
+00:52:45,280 --> 00:52:50,760
+Cuz I have not seen any reactions,
+
+1104
+00:52:48,200 --> 00:52:53,560
+but I think now I saw, so someone may be
+
+1105
+00:52:50,760 --> 00:52:55,280
+confused and that's fine. And there's
+
+1106
+00:52:53,560 --> 00:52:57,720
+also this saying that it's awfully
+
+1107
+00:52:55,280 --> 00:53:00,200
+difficult to understand quantum
+
+1108
+00:52:57,720 --> 00:53:02,280
+mechanics. And there's this saying if
+
+1109
+00:53:00,200 --> 00:53:04,200
+you claim you have understood quantum
+
+1110
+00:53:02,280 --> 00:53:06,760
+mechanics, it means you have actually
+
+1111
+00:53:04,200 --> 00:53:09,000
+not understood it because even leading
+
+1112
+00:53:06,760 --> 00:53:11,480
+researchers struggle understanding these
+
+1113
+00:53:09,000 --> 00:53:13,000
+concepts or coming to reasonable
+
+1114
+00:53:11,480 --> 00:53:15,400
+conclusions.
+
+1115
+00:53:13,000 --> 00:53:17,480
+But that's also not important for us
+
+1116
+00:53:15,400 --> 00:53:20,240
+because we will just use the quantum
+
+1117
+00:53:17,480 --> 00:53:22,440
+theory for computations, but you need to
+
+1118
+00:53:20,240 --> 00:53:25,080
+know that these
+
+1119
+00:53:22,440 --> 00:53:26,520
+interpretations are
+
+1120
+00:53:25,080 --> 00:53:30,000
+different.
+
+1121
+00:53:26,520 --> 00:53:32,880
+Um yeah.
+
+1122
+00:53:30,000 --> 00:53:35,640
+We'll come back to that theory again and
+
+1123
+00:53:32,880 --> 00:53:37,840
+we'll see why all of that is important
+
+1124
+00:53:35,640 --> 00:53:40,240
+to computing.
+
+1125
+00:53:37,840 --> 00:53:43,960
+What I have just discussed with you is
+
+1126
+00:53:40,240 --> 00:53:46,320
+obviously also available in the slides.
+
+1127
+00:53:43,960 --> 00:53:47,800
+I'll just quickly
+
+1128
+00:53:46,320 --> 00:53:49,760
+um
+
+1129
+00:53:47,800 --> 00:53:51,880
+stream them, so they are also part of
+
+1130
+00:53:49,760 --> 00:53:53,760
+the recording.
+
+1131
+00:53:51,880 --> 00:53:56,400
+Which probably looks far better than my
+
+1132
+00:53:53,760 --> 00:53:58,400
+handwriting. We saw here how the state
+
+1133
+00:53:56,400 --> 00:53:59,640
+evolves in the
+
+1134
+00:53:58,400 --> 00:54:02,320
+um
+
+1135
+00:53:59,640 --> 00:54:05,960
+adjoint matrix. We saw a visualization
+
+1136
+00:54:02,320 --> 00:54:09,320
+of I3. We saw how we can visualize the
+
+1137
+00:54:05,960 --> 00:54:11,120
+adjoint, and we've seen the quantum
+
+1138
+00:54:09,320 --> 00:54:13,920
+billiard game.
+
+1139
+00:54:11,120 --> 00:54:17,200
+And the quantum billiard game,
+
+1140
+00:54:13,920 --> 00:54:19,320
+um we visualized it. Um we've also done
+
+1141
+00:54:17,200 --> 00:54:21,520
+the calculations. If we have the start
+
+1142
+00:54:19,320 --> 00:54:23,000
+state, after one time click, we are in
+
+1143
+00:54:21,520 --> 00:54:25,520
+this state.
+
+1144
+00:54:23,000 --> 00:54:29,280
+And then uh we do one more time click,
+
+1145
+00:54:25,520 --> 00:54:31,040
+the system is definitely back in the
+
+1146
+00:54:29,280 --> 00:54:33,360
+beginning state because the
+
+1147
+00:54:31,040 --> 00:54:36,080
+probabilities have canceled each other
+
+1148
+00:54:33,360 --> 00:54:38,640
+out. It's something that is not possible
+
+1149
+00:54:36,080 --> 00:54:40,720
+in the probabilistic way.
+
+1150
+00:54:38,640 --> 00:54:43,440
+Um and that's what we call, again,
+
+1151
+00:54:40,720 --> 00:54:46,320
+interference. So, probabilities can
+
+1152
+00:54:43,440 --> 00:54:49,200
+cancel each other out.
+
+1153
+00:54:46,320 --> 00:54:52,360
+As we saw last week, uh the double slit
+
+1154
+00:54:49,200 --> 00:54:54,000
+experiment as a in a probabilistic
+
+1155
+00:54:52,360 --> 00:54:56,960
+interpretation,
+
+1156
+00:54:54,000 --> 00:55:00,160
+uh we will now see the quantum double
+
+1157
+00:54:56,960 --> 00:55:02,440
+slit experiment. Uh the quantum double
+
+1158
+00:55:00,160 --> 00:55:05,480
+slit experiment is different to the
+
+1159
+00:55:02,440 --> 00:55:07,520
+probabilistic one because this time we
+
+1160
+00:55:05,480 --> 00:55:10,360
+will use quantum uh
+
+1161
+00:55:07,520 --> 00:55:13,400
+we will use complex probabilities.
+
+1162
+00:55:10,360 --> 00:55:16,880
+And we will not examine large objects
+
+1163
+00:55:13,400 --> 00:55:17,613
+like a bullet, but rather very small
+
+1164
+00:55:16,880 --> 00:55:17,720
+um
+
+1165
+00:55:17,613 --> 00:55:21,680
+>> [clears throat]
+
+1166
+00:55:17,720 --> 00:55:24,960
+>> objects like a photon, for example. So,
+
+1167
+00:55:21,680 --> 00:55:27,160
+this quantum double slit experiment can
+
+1168
+00:55:24,960 --> 00:55:30,240
+be visualized like this, that we again
+
+1169
+00:55:27,160 --> 00:55:32,120
+have five targets, but this time uh we
+
+1170
+00:55:30,240 --> 00:55:35,680
+have a photon.
+
+1171
+00:55:32,120 --> 00:55:38,760
+And this photon can will end up after
+
+1172
+00:55:35,680 --> 00:55:41,560
+two time clicks in one of these targets
+
+1173
+00:55:38,760 --> 00:55:43,880
+and uh rather uh than before where you
+
+1174
+00:55:41,560 --> 00:55:45,960
+had a bullet, we have a photon or some
+
+1175
+00:55:43,880 --> 00:55:48,320
+other tiny particle, could also be an
+
+1176
+00:55:45,960 --> 00:55:49,760
+electron or so, but here we just say a
+
+1177
+00:55:48,320 --> 00:55:50,840
+photon.
+
+1178
+00:55:49,760 --> 00:55:53,360
+Um
+
+1179
+00:55:50,840 --> 00:55:56,160
+the photon can go through the first slit
+
+1180
+00:55:53,360 --> 00:56:00,280
+or the second slit and it will end up in
+
+1181
+00:55:56,160 --> 00:56:02,040
+one of these targets. Now, we can
+
+1182
+00:56:00,280 --> 00:56:04,840
+um
+
+1183
+00:56:02,040 --> 00:56:06,520
+model this with complex uh
+
+1184
+00:56:04,840 --> 00:56:07,520
+probabilities.
+
+1185
+00:56:06,520 --> 00:56:11,080
+And
+
+1186
+00:56:07,520 --> 00:56:13,560
+I will develop this now on the iPad cuz
+
+1187
+00:56:11,080 --> 00:56:15,680
+I think if we develop this together,
+
+1188
+00:56:13,560 --> 00:56:16,920
+it's more fun than just looking at the
+
+1189
+00:56:15,680 --> 00:56:19,680
+slides.
+
+1190
+00:56:16,920 --> 00:56:23,120
+And then we see why this quantum double
+
+1191
+00:56:19,680 --> 00:56:26,120
+slit experiment uh actually behaves
+
+1192
+00:56:23,120 --> 00:56:29,640
+different to um
+
+1193
+00:56:26,120 --> 00:56:29,640
+to the probabilistic one.
+
+1194
+00:56:34,000 --> 00:56:38,320
+The screen share will be here soon.
+
+1195
+00:56:42,920 --> 00:56:45,720
+So.
+
+1196
+00:56:52,320 --> 00:56:57,040
+We will have the quantum
+
+1197
+00:56:59,920 --> 00:57:04,240
+double slit experiment.
+
+1198
+00:57:07,000 --> 00:57:10,000
+So, it's
+
+1199
+00:57:11,000 --> 00:57:17,480
+and um
+
+1200
+00:57:14,680 --> 00:57:20,640
+you remember from last week, we had the
+
+1201
+00:57:17,480 --> 00:57:23,800
+starting position zero where we started
+
+1202
+00:57:20,640 --> 00:57:25,280
+shooting the bullet. This is now our uh
+
+1203
+00:57:23,800 --> 00:57:28,560
+torch
+
+1204
+00:57:25,280 --> 00:57:31,520
+where we have a photon and it can go
+
+1205
+00:57:28,560 --> 00:57:35,280
+through the first or the second slit.
+
+1206
+00:57:31,520 --> 00:57:38,600
+So, this is one and this is two.
+
+1207
+00:57:35,280 --> 00:57:40,880
+And there's a 50/50 chance that the
+
+1208
+00:57:38,600 --> 00:57:42,520
+photon will go through the first slit or
+
+1209
+00:57:40,880 --> 00:57:45,760
+the second slit.
+
+1210
+00:57:42,520 --> 00:57:50,120
+And remember it's complex probabilities.
+
+1211
+00:57:45,760 --> 00:57:52,680
+So, 1 / √2 not 1/2 because that would
+
+1212
+00:57:50,120 --> 00:57:54,560
+not be then valid
+
+1213
+00:57:52,680 --> 00:57:56,760
+complex or they wouldn't be valid
+
+1214
+00:57:54,560 --> 00:58:00,600
+probabilities for a quantum
+
+1215
+00:57:56,760 --> 00:58:03,520
+system. So, 1 / √2
+
+1216
+00:58:00,600 --> 00:58:05,480
+and 1 / √2
+
+1217
+00:58:03,520 --> 00:58:07,760
+and we will have
+
+1218
+00:58:05,480 --> 00:58:10,480
+three tar-
+
+1219
+00:58:07,760 --> 00:58:12,520
+sorry, five targets which are positions
+
+1220
+00:58:10,480 --> 00:58:14,920
+three,
+
+1221
+00:58:12,520 --> 00:58:17,040
+four,
+
+1222
+00:58:14,920 --> 00:58:19,840
+five,
+
+1223
+00:58:17,040 --> 00:58:21,280
+six, and seven.
+
+1224
+00:58:19,840 --> 00:58:24,120
+And
+
+1225
+00:58:21,280 --> 00:58:28,080
+in them the experiment will be over. So,
+
+1226
+00:58:24,120 --> 00:58:31,600
+we put in these loops as before. They
+
+1227
+00:58:28,080 --> 00:58:34,480
+are just one as a probability.
+
+1228
+00:58:31,600 --> 00:58:38,200
+And as you remember from
+
+1229
+00:58:34,480 --> 00:58:40,640
+last week, there are two ways
+
+1230
+00:58:38,200 --> 00:58:43,480
+our bullet could reach the middle
+
+1231
+00:58:40,640 --> 00:58:45,120
+target, so the five.
+
+1232
+00:58:43,480 --> 00:58:49,520
+And here
+
+1233
+00:58:45,120 --> 00:58:51,960
+for the quantum one, there are again
+
+1234
+00:58:49,520 --> 00:58:54,880
+two ways we can get to target number
+
+1235
+00:58:51,960 --> 00:58:58,560
+five. So, this is our target that is of
+
+1236
+00:58:54,880 --> 00:59:01,520
+big interest in this example.
+
+1237
+00:58:58,560 --> 00:59:04,800
+And what we need cuz we can go through
+
+1238
+00:59:01,520 --> 00:59:06,400
+the first or the second slit there. And
+
+1239
+00:59:04,800 --> 00:59:08,720
+for the
+
+1240
+00:59:06,400 --> 00:59:12,320
+when we had the probabilistic one with a
+
+1241
+00:59:08,720 --> 00:59:14,680
+bullet, we had a higher probability
+
+1242
+00:59:12,320 --> 00:59:17,760
+of the bullet ending up in position
+
+1243
+00:59:14,680 --> 00:59:19,520
+five, so in this middle target.
+
+1244
+00:59:17,760 --> 00:59:22,560
+And
+
+1245
+00:59:19,520 --> 00:59:24,240
+we'll have exactly
+
+1246
+00:59:22,560 --> 00:59:26,560
+or or that's what we saw. And now in the
+
+1247
+00:59:24,240 --> 00:59:28,080
+quantum one, something very different
+
+1248
+00:59:26,560 --> 00:59:30,160
+will happen.
+
+1249
+00:59:28,080 --> 00:59:33,200
+In fact, probabilities will start
+
+1250
+00:59:30,160 --> 00:59:35,120
+canceling each other out. In order for
+
+1251
+00:59:33,200 --> 00:59:36,720
+us to study this,
+
+1252
+00:59:35,120 --> 00:59:38,760
+we quickly need to think about the
+
+1253
+00:59:36,720 --> 00:59:40,640
+probabilities. The probabilities are not
+
+1254
+00:59:38,760 --> 00:59:43,200
+from me, they're rather from the book,
+
+1255
+00:59:40,640 --> 00:59:47,760
+so we should just assume that they are
+
+1256
+00:59:43,200 --> 00:59:50,000
+as is. The probability from 1 to 3
+
+1257
+00:59:47,760 --> 00:59:54,280
+is -1
+
+1258
+00:59:50,000 --> 00:59:56,680
++ I / the square root of 6.
+
+1259
+00:59:54,280 --> 01:00:00,280
+From 1 to 4,
+
+1260
+00:59:56,680 --> 01:00:03,400
+it's -1 - I
+
+1261
+01:00:00,280 --> 01:00:09,120
+/ the square root of 6.
+
+1262
+01:00:03,400 --> 01:00:10,520
+From 1 to 5, it's 1 - I / the square
+
+1263
+01:00:09,120 --> 01:00:12,400
+root of 6.
+
+1264
+01:00:10,520 --> 01:00:14,960
+From 2 to 5,
+
+1265
+01:00:12,400 --> 01:00:18,880
+it's -1
+
+1266
+01:00:14,960 --> 01:00:24,560
++ I / the square root of 6.
+
+1267
+01:00:18,880 --> 01:00:26,920
+From 2 to 6, it's -1 - I
+
+1268
+01:00:24,560 --> 01:00:30,840
+/ the square root of 6.
+
+1269
+01:00:26,920 --> 01:00:32,160
+The last one is 1 - I / the square root
+
+1270
+01:00:30,840 --> 01:00:35,440
+of 6.
+
+1271
+01:00:32,160 --> 01:00:38,800
+So, I'm just briefly double-checking
+
+1272
+01:00:35,440 --> 01:00:42,280
+that they're all correct as
+
+1273
+01:00:38,800 --> 01:00:44,560
+I should have copied them from
+
+1274
+01:00:42,280 --> 01:00:47,480
+the slides,
+
+1275
+01:00:44,560 --> 01:00:51,480
+but looks okay to me.
+
+1276
+01:00:47,480 --> 01:00:53,600
+Now, you all know how to write this down
+
+1277
+01:00:51,480 --> 01:00:57,000
+as
+
+1278
+01:00:53,600 --> 01:00:59,160
+a matrix. And we've done that many, many
+
+1279
+01:00:57,000 --> 01:01:01,560
+times in this course, so I will not
+
+1280
+01:00:59,160 --> 01:01:03,400
+write down the matrix again.
+
+1281
+01:01:01,560 --> 01:01:05,640
+Cuz last time I tried writing down this
+
+1282
+01:01:03,400 --> 01:01:07,520
+big matrix, and actually
+
+1283
+01:01:05,640 --> 01:01:11,080
+I think there was a mistake in it, which
+
+1284
+01:01:07,520 --> 01:01:15,760
+led to confusion. All of this is typeset
+
+1285
+01:01:11,080 --> 01:01:17,520
+far better in the slides, so I'll switch
+
+1286
+01:01:15,760 --> 01:01:20,760
+to
+
+1287
+01:01:17,520 --> 01:01:23,080
+my slides. So, this was just the graph
+
+1288
+01:01:20,760 --> 01:01:25,640
+we had just visualized.
+
+1289
+01:01:23,080 --> 01:01:29,240
+And that graph, again, looks like this
+
+1290
+01:01:25,640 --> 01:01:32,640
+and can be written as a matrix. There
+
+1291
+01:01:29,240 --> 01:01:34,960
+are no incoming edges to position zero.
+
+1292
+01:01:32,640 --> 01:01:37,640
+Positions one and two only have an
+
+1293
+01:01:34,960 --> 01:01:39,120
+incoming one from zero, which is this
+
+1294
+01:01:37,640 --> 01:01:40,240
+and this.
+
+1295
+01:01:39,120 --> 01:01:43,240
+And then,
+
+1296
+01:01:40,240 --> 01:01:45,360
+position three has this incoming one
+
+1297
+01:01:43,240 --> 01:01:49,200
+from one.
+
+1298
+01:01:45,360 --> 01:01:52,400
+Position four has this incoming one from
+
+1299
+01:01:49,200 --> 01:01:54,720
+one and so forth. The interesting one is
+
+1300
+01:01:52,400 --> 01:01:57,840
+position five, which has an incoming
+
+1301
+01:01:54,720 --> 01:02:01,440
+edge from one and from two, which are
+
+1302
+01:01:57,840 --> 01:02:01,440
+these two here.
+
+1303
+01:02:01,480 --> 01:02:05,800
+And before, for the probabilistic
+
+1304
+01:02:04,000 --> 01:02:08,320
+double slit experiment, where we had
+
+1305
+01:02:05,800 --> 01:02:11,600
+this bullet, this meant the probability
+
+1306
+01:02:08,320 --> 01:02:15,040
+of the bullet ending up here goes up.
+
+1307
+01:02:11,600 --> 01:02:17,320
+But now, we have complex probabilities.
+
+1308
+01:02:15,040 --> 01:02:19,480
+I Maybe you can just signal me that
+
+1309
+01:02:17,320 --> 01:02:21,880
+you're okay with this matrix here, that
+
+1310
+01:02:19,480 --> 01:02:24,160
+this matrix just represents this graph.
+
+1311
+01:02:21,880 --> 01:02:28,040
+Maybe thumbs up.
+
+1312
+01:02:24,160 --> 01:02:31,560
+We see that we also have these loops
+
+1313
+01:02:28,040 --> 01:02:32,920
+here in this part of the diagonal.
+
+1314
+01:02:31,560 --> 01:02:34,920
+And
+
+1315
+01:02:32,920 --> 01:02:40,200
+some of you confirmed you understood the
+
+1316
+01:02:34,920 --> 01:02:42,240
+matrix. Maybe you can tell me if
+
+1317
+01:02:40,200 --> 01:02:44,440
+there is something in this matrix that
+
+1318
+01:02:42,240 --> 01:02:46,640
+looks strange to you. Or maybe the
+
+1319
+01:02:44,440 --> 01:02:48,200
+matrix, does it fulfill all the
+
+1320
+01:02:46,640 --> 01:02:50,800
+requirements
+
+1321
+01:02:48,200 --> 01:02:52,160
+we had so far in this course?
+
+1322
+01:02:50,800 --> 01:02:54,400
+I'll give you a little bit to think
+
+1323
+01:02:52,160 --> 01:02:57,080
+about this for a moment, whether this
+
+1324
+01:02:54,400 --> 01:03:00,120
+matrix looks okay or if something is
+
+1325
+01:02:57,080 --> 01:03:00,120
+missing here.
+
+1326
+01:03:02,240 --> 01:03:07,560
+The question is, so we have a few
+
+1327
+01:03:04,560 --> 01:03:07,560
+questions.
+
+1328
+01:03:09,560 --> 01:03:13,960
+There's a question why these complex
+
+1329
+01:03:11,480 --> 01:03:17,240
+probabilities look like this.
+
+1330
+01:03:13,960 --> 01:03:20,240
+We just assume they are this way.
+
+1331
+01:03:17,240 --> 01:03:21,680
+So, they come from the book. They are
+
+1332
+01:03:20,240 --> 01:03:23,480
+derived
+
+1333
+01:03:21,680 --> 01:03:26,120
+or this is simply the experiment. So, we
+
+1334
+01:03:23,480 --> 01:03:28,040
+didn't we just assumed the probabilities
+
+1335
+01:03:26,120 --> 01:03:29,960
+are this way. So, maybe this addresses
+
+1336
+01:03:28,040 --> 01:03:32,000
+one of the questions.
+
+1337
+01:03:29,960 --> 01:03:35,280
+And now there's a question, does really
+
+1338
+01:03:32,000 --> 01:03:36,280
+all of this add up to one?
+
+1339
+01:03:35,280 --> 01:03:38,240
+Like
+
+1340
+01:03:36,280 --> 01:03:39,720
+it doesn't need to add up to one, but it
+
+1341
+01:03:38,240 --> 01:03:43,040
+needs to be linked to a doubly
+
+1342
+01:03:39,720 --> 01:03:45,400
+stochastic matrix. And the first row is
+
+1343
+01:03:43,040 --> 01:03:48,920
+all zeros. So, even if you take some
+
+1344
+01:03:45,400 --> 01:03:51,760
+modulus squared in here, this row will
+
+1345
+01:03:48,920 --> 01:03:56,000
+definitely not add up to one.
+
+1346
+01:03:51,760 --> 01:03:57,080
+So, we can again convert this matrix to
+
+1347
+01:03:56,000 --> 01:03:59,560
+each
+
+1348
+01:03:57,080 --> 01:04:01,360
+entry modulus squared.
+
+1349
+01:03:59,560 --> 01:04:03,600
+And
+
+1350
+01:04:01,360 --> 01:04:06,320
+we don't you can do this as an exercise
+
+1351
+01:04:03,600 --> 01:04:09,400
+at home, but this here modulus squared
+
+1352
+01:04:06,320 --> 01:04:12,520
+is a half, this one as well.
+
+1353
+01:04:09,400 --> 01:04:14,840
+And these entries, you can try this out
+
+1354
+01:04:12,520 --> 01:04:18,080
+on your own at home,
+
+1355
+01:04:14,840 --> 01:04:21,040
+but this is for example 1/6 + 1/6, so
+
+1356
+01:04:18,080 --> 01:04:25,040
+1/3 should be for this one here.
+
+1357
+01:04:21,040 --> 01:04:27,280
+Because I have this -1 / square root of
+
+1358
+01:04:25,040 --> 01:04:31,120
+6 for the real part
+
+1359
+01:04:27,280 --> 01:04:34,120
+and I divided by square root of the
+
+1360
+01:04:31,120 --> 01:04:37,000
+square root of 6 for the imaginary part.
+
+1361
+01:04:34,120 --> 01:04:38,320
+And that means the modulus squared is
+
+1362
+01:04:37,000 --> 01:04:42,960
+um
+
+1363
+01:04:38,320 --> 01:04:46,080
+then 1 [clears throat] / 6 + 1 / 6, so
+
+1364
+01:04:42,960 --> 01:04:48,280
+it's 2/6, which is a third. And this is
+
+1365
+01:04:46,080 --> 01:04:49,400
+where this third here comes for example
+
+1366
+01:04:48,280 --> 01:04:50,600
+from.
+
+1367
+01:04:49,400 --> 01:04:54,240
+Um
+
+1368
+01:04:50,600 --> 01:04:57,880
+the ones are the loops, but we see that
+
+1369
+01:04:54,240 --> 01:05:00,360
+the matrix is not doubly stochastic. We
+
+1370
+01:04:57,880 --> 01:05:02,600
+will still use it for this experiment
+
+1371
+01:05:00,360 --> 01:05:05,120
+because in fact this double slit
+
+1372
+01:05:02,600 --> 01:05:07,040
+experiment can be way more complex than
+
+1373
+01:05:05,120 --> 01:05:09,880
+what we've seen so far.
+
+1374
+01:05:07,040 --> 01:05:13,120
+Um and that's no problem, but we will
+
+1375
+01:05:09,880 --> 01:05:15,000
+just use this simplified matrix here. Um
+
+1376
+01:05:13,120 --> 01:05:17,520
+otherwise the whole experiment would get
+
+1377
+01:05:15,000 --> 01:05:19,920
+even way more complex. Um and that's the
+
+1378
+01:05:17,520 --> 01:05:22,480
+approach taken by the book. So even
+
+1379
+01:05:19,920 --> 01:05:23,960
+though it's not doubly stochastic,
+
+1380
+01:05:22,480 --> 01:05:27,680
+um
+
+1381
+01:05:23,960 --> 01:05:29,880
+the matrix here will not be unitary, but
+
+1382
+01:05:27,680 --> 01:05:32,280
+we also don't require that the
+
+1383
+01:05:29,880 --> 01:05:34,960
+experiment could be undone.
+
+1384
+01:05:32,280 --> 01:05:37,200
+Um that's something we will always need
+
+1385
+01:05:34,960 --> 01:05:38,920
+in the future, but here we just don't
+
+1386
+01:05:37,200 --> 01:05:41,800
+assume that we could undo the
+
+1387
+01:05:38,920 --> 01:05:44,240
+experiment. That's not necessary. So P
+
+1388
+01:05:41,800 --> 01:05:49,560
+is our transition matrix,
+
+1389
+01:05:44,240 --> 01:05:50,680
+and the most interesting part is now um
+
+1390
+01:05:49,560 --> 01:05:53,680
+the
+
+1391
+01:05:50,680 --> 01:05:57,240
+this row here. I've mentioned it uh
+
+1392
+01:05:53,680 --> 01:05:59,800
+before because that stands for position
+
+1393
+01:05:57,240 --> 01:06:02,000
+five, where we have this incoming
+
+1394
+01:05:59,800 --> 01:06:03,400
+probability and this incoming
+
+1395
+01:06:02,000 --> 01:06:05,800
+probability,
+
+1396
+01:06:03,400 --> 01:06:07,760
+which are these two entries here.
+
+1397
+01:06:05,800 --> 01:06:10,320
+And this would just add
+
+1398
+01:06:07,760 --> 01:06:13,520
+uh the probability before when we had
+
+1399
+01:06:10,320 --> 01:06:16,080
+the classic uh double slit experiment or
+
+1400
+01:06:13,520 --> 01:06:18,240
+the probabilistic one, but now we have
+
+1401
+01:06:16,080 --> 01:06:21,960
+the quantum one. And something very
+
+1402
+01:06:18,240 --> 01:06:26,440
+strange will happen when I have P
+
+1403
+01:06:21,960 --> 01:06:28,800
+squared. P squared means I multiply P
+
+1404
+01:06:26,440 --> 01:06:32,440
+with itself.
+
+1405
+01:06:28,800 --> 01:06:35,280
+And then what looks most interesting is
+
+1406
+01:06:32,440 --> 01:06:37,000
+this zero here. So what what does this
+
+1407
+01:06:35,280 --> 01:06:39,120
+zero mean?
+
+1408
+01:06:37,000 --> 01:06:42,200
+You can try this as a homework that you
+
+1409
+01:06:39,120 --> 01:06:44,320
+can multiply P with itself.
+
+1410
+01:06:42,200 --> 01:06:47,440
+But in order for us
+
+1411
+01:06:44,320 --> 01:06:51,880
+um to get this entry, you need to
+
+1412
+01:06:47,440 --> 01:06:54,400
+multiply P with itself, and ultimately
+
+1413
+01:06:51,880 --> 01:06:57,360
+these incoming probabilities
+
+1414
+01:06:54,400 --> 01:07:01,240
+will cancel each other out. So we have a
+
+1415
+01:06:57,360 --> 01:07:04,480
+probability of zero here.
+
+1416
+01:07:01,240 --> 01:07:05,200
+It didn't go up, it went down. With the
+
+1417
+01:07:04,480 --> 01:07:07,240
+um
+
+1418
+01:07:05,200 --> 01:07:10,840
+probabilistic one from last week, this
+
+1419
+01:07:07,240 --> 01:07:12,800
+probability went up, but now it's zero.
+
+1420
+01:07:10,840 --> 01:07:15,280
+And
+
+1421
+01:07:12,800 --> 01:07:18,320
+we see it's still not doubly stochastic,
+
+1422
+01:07:15,280 --> 01:07:21,000
+but that's fine. And why this one entry
+
+1423
+01:07:18,320 --> 01:07:23,200
+that I've just shown you is zero is
+
+1424
+01:07:21,000 --> 01:07:25,760
+explained in this line. So, maybe as
+
+1425
+01:07:23,200 --> 01:07:28,640
+your homework, you can just multiply P
+
+1426
+01:07:25,760 --> 01:07:31,600
+with itself and you see you come to this
+
+1427
+01:07:28,640 --> 01:07:33,160
+P squared and the interesting part here
+
+1428
+01:07:31,600 --> 01:07:36,160
+is zero
+
+1429
+01:07:33,160 --> 01:07:39,200
+for that one. And this zero means we
+
+1430
+01:07:36,160 --> 01:07:41,520
+have P squared and I would have now my
+
+1431
+01:07:39,200 --> 01:07:44,280
+start state and the start state,
+
+1432
+01:07:41,520 --> 01:07:46,286
+remember we we start in zero, so we
+
+1433
+01:07:44,280 --> 01:07:47,640
+would only have a one in the first
+
+1434
+01:07:46,286 --> 01:07:50,760
+[clears throat] entry
+
+1435
+01:07:47,640 --> 01:07:53,520
+and all the other entries are zero. And
+
+1436
+01:07:50,760 --> 01:07:56,640
+then I have a one as the first entry in
+
+1437
+01:07:53,520 --> 01:07:59,440
+my vector, I multiply it with this one,
+
+1438
+01:07:56,640 --> 01:08:01,520
+with this one, I get these values, but
+
+1439
+01:07:59,440 --> 01:08:03,520
+here I get a zero.
+
+1440
+01:08:01,520 --> 01:08:05,960
+That means
+
+1441
+01:08:03,520 --> 01:08:09,120
+these complex probabilities have
+
+1442
+01:08:05,960 --> 01:08:12,440
+canceled each other out.
+
+1443
+01:08:09,120 --> 01:08:15,600
+And what does that mean? That means the
+
+1444
+01:08:12,440 --> 01:08:18,200
+photon will definitely not make it to
+
+1445
+01:08:15,600 --> 01:08:20,359
+position five because these complex
+
+1446
+01:08:18,200 --> 01:08:23,440
+probabilities have canceled each other
+
+1447
+01:08:20,359 --> 01:08:26,880
+out. And if you maybe remember the
+
+1448
+01:08:23,440 --> 01:08:29,720
+double slit experiment from school, we
+
+1449
+01:08:26,880 --> 01:08:32,920
+will later look at it in greater detail,
+
+1450
+01:08:29,720 --> 01:08:35,880
+that means the photon has no way of
+
+1451
+01:08:32,920 --> 01:08:37,319
+coming to this one to this target. Uh
+
+1452
+01:08:35,880 --> 01:08:39,319
+who of you had the double slit
+
+1453
+01:08:37,319 --> 01:08:41,279
+experiment in high school like in your
+
+1454
+01:08:39,319 --> 01:08:45,240
+physics
+
+1455
+01:08:41,279 --> 01:08:48,640
+major or if you did your A levels in in
+
+1456
+01:08:45,240 --> 01:08:51,319
+in in physics in in high school? Uh um
+
+1457
+01:08:48,640 --> 01:08:53,240
+did anyone have this? Maybe thumbs up.
+
+1458
+01:08:51,319 --> 01:08:55,880
+And if you've seen the double slit
+
+1459
+01:08:53,240 --> 01:08:56,960
+experiment there, it's So, at least one
+
+1460
+01:08:55,880 --> 01:08:59,480
+person.
+
+1461
+01:08:56,960 --> 01:09:03,480
+I also had physics as one of my majors
+
+1462
+01:08:59,480 --> 01:09:07,920
+in high school. Um and that means no
+
+1463
+01:09:03,480 --> 01:09:10,600
+light comes here because this photon or
+
+1464
+01:09:07,920 --> 01:09:13,080
+these probabilities cancel each other
+
+1465
+01:09:10,600 --> 01:09:15,359
+out. There are some more visualizations
+
+1466
+01:09:13,080 --> 01:09:17,880
+for this in the next chapter,
+
+1467
+01:09:15,359 --> 01:09:20,759
+but it's just another example of how
+
+1468
+01:09:17,880 --> 01:09:24,160
+this quantum double slit experiment
+
+1469
+01:09:20,759 --> 01:09:26,839
+behaves differently to the um to the
+
+1470
+01:09:24,160 --> 01:09:29,560
+probabilistic one where we had a bullet.
+
+1471
+01:09:26,839 --> 01:09:31,839
+And if you multiply P with itself, you
+
+1472
+01:09:29,560 --> 01:09:33,520
+will see this line here when you do the
+
+1473
+01:09:31,839 --> 01:09:35,799
+calculations,
+
+1474
+01:09:33,520 --> 01:09:38,759
+and you will see why that ends up a
+
+1475
+01:09:35,799 --> 01:09:41,839
+zero. So, there are um
+
+1476
+01:09:38,759 --> 01:09:44,839
+Also, there were two ways of the photon
+
+1477
+01:09:41,839 --> 01:09:47,200
+going from the beginning to the target,
+
+1478
+01:09:44,839 --> 01:09:49,400
+there will be no photon at that position
+
+1479
+01:09:47,200 --> 01:09:51,720
+because the probabilities just cancel
+
+1480
+01:09:49,400 --> 01:09:52,920
+each other out.
+
+1481
+01:09:51,720 --> 01:09:55,720
+Um,
+
+1482
+01:09:52,920 --> 01:09:57,680
+the double slit experiment,
+
+1483
+01:09:55,720 --> 01:10:00,000
+we'll see it again in the next chapter
+
+1484
+01:09:57,680 --> 01:10:01,400
+when we look a bit more into quantum
+
+1485
+01:10:00,000 --> 01:10:05,440
+mechanics.
+
+1486
+01:10:01,400 --> 01:10:08,200
+Um, I think it's something quite amazing
+
+1487
+01:10:05,440 --> 01:10:11,840
+and I think makes a lot of people
+
+1488
+01:10:08,200 --> 01:10:13,600
+stunning in high school. Um, we will
+
+1489
+01:10:11,840 --> 01:10:15,280
+discuss the double slit experiment in a
+
+1490
+01:10:13,600 --> 01:10:18,480
+little bit greater detail in the next
+
+1491
+01:10:15,280 --> 01:10:21,000
+chapter, but what is now more important
+
+1492
+01:10:18,480 --> 01:10:23,160
+is we look a bit more into how we can
+
+1493
+01:10:21,000 --> 01:10:24,800
+exploit these quantum systems for
+
+1494
+01:10:23,160 --> 01:10:27,200
+computing.
+
+1495
+01:10:24,800 --> 01:10:28,920
+The And again,
+
+1496
+01:10:27,200 --> 01:10:30,920
+we will discuss a little bit of how to
+
+1497
+01:10:28,920 --> 01:10:32,280
+interpret this.
+
+1498
+01:10:30,920 --> 01:10:35,240
+When
+
+1499
+01:10:32,280 --> 01:10:37,880
+we deal with quantum systems,
+
+1500
+01:10:35,240 --> 01:10:40,480
+we always deal with a state X that has
+
+1501
+01:10:37,880 --> 01:10:45,640
+complex entries. So, this notation here
+
+1502
+01:10:40,480 --> 01:10:48,440
+means X is a transposed row vector,
+
+1503
+01:10:45,640 --> 01:10:53,760
+uh means therefore a column vector and
+
+1504
+01:10:48,440 --> 01:10:56,840
+has entries C0, C1 up to CN - 1,
+
+1505
+01:10:53,760 --> 01:10:58,880
+and that's an element of
+
+1506
+01:10:56,840 --> 01:11:01,400
+uh this set C
+
+1507
+01:10:58,880 --> 01:11:06,000
+uh raised to the power of n, so n
+
+1508
+01:11:01,400 --> 01:11:07,440
+dimensions or in fact um
+
+1509
+01:11:06,000 --> 01:11:10,680
+Yeah, I think that's enough for the
+
+1510
+01:11:07,440 --> 01:11:13,160
+explanation. And C is the set of complex
+
+1511
+01:11:10,680 --> 01:11:15,800
+numbers, and with this notation here,
+
+1512
+01:11:13,160 --> 01:11:18,880
+which is mean that all the entries are
+
+1513
+01:11:15,800 --> 01:11:21,800
+complex, and the vector has n many
+
+1514
+01:11:18,880 --> 01:11:24,080
+elements, and each element is from the
+
+1515
+01:11:21,800 --> 01:11:25,320
+complex numbers.
+
+1516
+01:11:24,080 --> 01:11:27,720
+And
+
+1517
+01:11:25,320 --> 01:11:29,000
+with the probabilistic one, we always
+
+1518
+01:11:27,720 --> 01:11:33,400
+said
+
+1519
+01:11:29,000 --> 01:11:36,320
+for example, this um marble
+
+1520
+01:11:33,400 --> 01:11:38,080
+is either at the one position or the
+
+1521
+01:11:36,320 --> 01:11:39,640
+other one, but with a certain
+
+1522
+01:11:38,080 --> 01:11:41,880
+probability.
+
+1523
+01:11:39,640 --> 01:11:45,240
+And here again
+
+1524
+01:11:41,880 --> 01:11:49,240
+it's different with quantum because our
+
+1525
+01:11:45,240 --> 01:11:53,000
+um particle, like our photon can be
+
+1526
+01:11:49,240 --> 01:11:55,200
+or is in all positions at the same time,
+
+1527
+01:11:53,000 --> 01:11:56,960
+but we have this complex probability
+
+1528
+01:11:55,200 --> 01:12:00,520
+amplitude.
+
+1529
+01:11:56,960 --> 01:12:05,640
+And we can calculate, say for an entry
+
+1530
+01:12:00,520 --> 01:12:07,400
+for entry K, we can take CK modulus
+
+1531
+01:12:05,640 --> 01:12:10,480
+squared.
+
+1532
+01:12:07,400 --> 01:12:10,480
+What does that mean?
+
+1533
+01:12:10,760 --> 01:12:16,800
+If you're not familiar with quantum
+
+1534
+01:12:12,760 --> 01:12:19,600
+mechanics, one could say, "Well, I take
+
+1535
+01:12:16,800 --> 01:12:21,000
+entry CK, and I take its modulus
+
+1536
+01:12:19,600 --> 01:12:23,080
+squared."
+
+1537
+01:12:21,000 --> 01:12:26,160
+You could assume that that was the
+
+1538
+01:12:23,080 --> 01:12:27,480
+probability of the photon being in that
+
+1539
+01:12:26,160 --> 01:12:30,640
+position.
+
+1540
+01:12:27,480 --> 01:12:32,680
+But that is incorrect because the photon
+
+1541
+01:12:30,640 --> 01:12:34,120
+is in all the positions at the same
+
+1542
+01:12:32,680 --> 01:12:37,560
+time.
+
+1543
+01:12:34,120 --> 01:12:40,280
+This rather comes into play, the CK
+
+1544
+01:12:37,560 --> 01:12:42,960
+modulus squared, when we measure.
+
+1545
+01:12:40,280 --> 01:12:45,160
+Measurement is another concept that we
+
+1546
+01:12:42,960 --> 01:12:49,000
+will see in the next chapter, but
+
+1547
+01:12:45,160 --> 01:12:52,000
+measurement means that the quantum state
+
+1548
+01:12:49,000 --> 01:12:54,640
+collapses, and then the photon will
+
+1549
+01:12:52,000 --> 01:12:57,600
+definitely be detected at one of these
+
+1550
+01:12:54,640 --> 01:13:01,040
+positions with a certain probability,
+
+1551
+01:12:57,600 --> 01:13:03,480
+but the quantum state collapses.
+
+1552
+01:13:01,040 --> 01:13:05,960
+But well, if this confuses you, we'll
+
+1553
+01:13:03,480 --> 01:13:08,640
+see it again and in greater detail in
+
+1554
+01:13:05,960 --> 01:13:10,800
+the next chapter. But for now,
+
+1555
+01:13:08,640 --> 01:13:13,680
+when we have a state X,
+
+1556
+01:13:10,800 --> 01:13:16,280
+this only means that the particle is in
+
+1557
+01:13:13,680 --> 01:13:19,560
+some sense in all of these positions at
+
+1558
+01:13:16,280 --> 01:13:21,120
+the same time, and that's what we call a
+
+1559
+01:13:19,560 --> 01:13:23,640
+superposition.
+
+1560
+01:13:21,120 --> 01:13:26,920
+And superposition is a concept we will
+
+1561
+01:13:23,640 --> 01:13:29,640
+exploit in computing because it gives us
+
+1562
+01:13:26,920 --> 01:13:31,760
+massive parallelism. Uh when we have
+
+1563
+01:13:29,640 --> 01:13:33,720
+so-called qubits,
+
+1564
+01:13:31,760 --> 01:13:36,640
+um which is different to a traditional
+
+1565
+01:13:33,720 --> 01:13:40,120
+bit cuz a traditional bit is either zero
+
+1566
+01:13:36,640 --> 01:13:42,880
+or one, but if I have a qubit, it can be
+
+1567
+01:13:40,120 --> 01:13:45,440
+in zero and one at the same time with
+
+1568
+01:13:42,880 --> 01:13:47,520
+two different amplitudes, for example,
+
+1569
+01:13:45,440 --> 01:13:50,040
+and this gives me massive parallelism,
+
+1570
+01:13:47,520 --> 01:13:52,680
+especially when I have a lot of qubits
+
+1571
+01:13:50,040 --> 01:13:54,520
+that I combine together. And that's
+
+1572
+01:13:52,680 --> 01:13:56,880
+something we'll see in two chapters when
+
+1573
+01:13:54,520 --> 01:13:59,400
+we start exploiting all of this for
+
+1574
+01:13:56,880 --> 01:14:02,200
+computing. So, remember, a superposition
+
+1575
+01:13:59,400 --> 01:14:05,080
+means that this particle is in all of
+
+1576
+01:14:02,200 --> 01:14:08,920
+these positions simultaneously.
+
+1577
+01:14:05,080 --> 01:14:10,720
+Calculating CK modulus squared does not
+
+1578
+01:14:08,920 --> 01:14:13,480
+mean
+
+1579
+01:14:10,720 --> 01:14:15,840
+the probability of the photon being in
+
+1580
+01:14:13,480 --> 01:14:18,880
+that position because the photon is in
+
+1581
+01:14:15,840 --> 01:14:20,640
+all of the positions in parallel anyway.
+
+1582
+01:14:18,880 --> 01:14:23,400
+This rather has to do with the
+
+1583
+01:14:20,640 --> 01:14:24,880
+measurement, where we find the particle
+
+1584
+01:14:23,400 --> 01:14:27,600
+when we measure.
+
+1585
+01:14:24,880 --> 01:14:27,600
+Um
+
+1586
+01:14:27,800 --> 01:14:31,640
+that's what I already mentioned.
+
+1587
+01:14:30,120 --> 01:14:33,701
+And
+
+1588
+01:14:31,640 --> 01:14:35,400
+we're now done with the quantum
+
+1589
+01:14:33,701 --> 01:14:38,840
+[clears throat] systems,
+
+1590
+01:14:35,400 --> 01:14:41,360
+and we have one type of system left in
+
+1591
+01:14:38,840 --> 01:14:43,480
+this chapter before we can fully focus
+
+1592
+01:14:41,360 --> 01:14:46,600
+on quantum mechanics,
+
+1593
+01:14:43,480 --> 01:14:49,000
+and that's assembling systems. So far,
+
+1594
+01:14:46,600 --> 01:14:50,720
+we have always looked into single
+
+1595
+01:14:49,000 --> 01:14:52,720
+systems
+
+1596
+01:14:50,720 --> 01:14:55,120
+and what we next want to do is we
+
+1597
+01:14:52,720 --> 01:14:56,480
+actually want to combine systems
+
+1598
+01:14:55,120 --> 01:14:58,240
+together.
+
+1599
+01:14:56,480 --> 01:15:00,280
+Now you can wonder what is this useful
+
+1600
+01:14:58,240 --> 01:15:02,560
+for.
+
+1601
+01:15:00,280 --> 01:15:05,040
+From a computing sense, it would mean I
+
+1602
+01:15:02,560 --> 01:15:07,000
+not only want to have one qubit, like I
+
+1603
+01:15:05,040 --> 01:15:09,200
+don't want just a single bit in a
+
+1604
+01:15:07,000 --> 01:15:12,120
+traditional computer, but I want
+
+1605
+01:15:09,200 --> 01:15:14,160
+multiple bits in a traditional computer
+
+1606
+01:15:12,120 --> 01:15:16,960
+and I somehow want them to work together
+
+1607
+01:15:14,160 --> 01:15:20,360
+in a bigger operation, like an AND. I
+
+1608
+01:15:16,960 --> 01:15:22,640
+need two, three, whatever inputs
+
+1609
+01:15:20,360 --> 01:15:25,280
+to calculate an AND.
+
+1610
+01:15:22,640 --> 01:15:27,960
+And for that, when we now don't think
+
+1611
+01:15:25,280 --> 01:15:31,520
+about uh bits, but qubits, and each
+
+1612
+01:15:27,960 --> 01:15:33,800
+qubit will be ultimately just a small um
+
+1613
+01:15:31,520 --> 01:15:36,560
+quantum state
+
+1614
+01:15:33,800 --> 01:15:39,480
+uh or will be in one system where we
+
+1615
+01:15:36,560 --> 01:15:42,360
+have a state and then dynamics, I want
+
+1616
+01:15:39,480 --> 01:15:44,600
+multiple qubits to work together in
+
+1617
+01:15:42,360 --> 01:15:46,120
+order to be used together in a bigger
+
+1618
+01:15:44,600 --> 01:15:48,280
+operation.
+
+1619
+01:15:46,120 --> 01:15:51,560
+And for that, I need to build a bigger
+
+1620
+01:15:48,280 --> 01:15:54,000
+system combining these qubits.
+
+1621
+01:15:51,560 --> 01:15:56,760
+And so I need to build these composite
+
+1622
+01:15:54,000 --> 01:15:59,680
+systems or assembling systems. How to do
+
+1623
+01:15:56,760 --> 01:16:03,120
+this for computing, we'll see next week.
+
+1624
+01:15:59,680 --> 01:16:05,760
+Today, we just take the theory we had so
+
+1625
+01:16:03,120 --> 01:16:08,400
+far about probabilistic and quantum
+
+1626
+01:16:05,760 --> 01:16:10,720
+systems and we want to be able to
+
+1627
+01:16:08,400 --> 01:16:13,400
+combine them, assemble them into a
+
+1628
+01:16:10,720 --> 01:16:16,320
+bigger system that represents these
+
+1629
+01:16:13,400 --> 01:16:20,320
+dynamics all together.
+
+1630
+01:16:16,320 --> 01:16:23,160
+And for that, I will switch to my
+
+1631
+01:16:20,320 --> 01:16:23,160
+slides.
+
+1632
+01:16:24,000 --> 01:16:29,720
+Um not not to the slides, obviously,
+
+1633
+01:16:26,920 --> 01:16:29,720
+to the iPad.
+
+1634
+01:16:34,640 --> 01:16:42,280
+So, um we will look at two example
+
+1635
+01:16:38,480 --> 01:16:46,360
+systems. So,
+
+1636
+01:16:42,280 --> 01:16:46,360
+we want to assemble systems.
+
+1637
+01:16:52,680 --> 01:16:55,440
+And we'll have two systems
+
+1638
+01:16:54,840 --> 01:16:58,920
+um
+
+1639
+01:16:55,440 --> 01:17:03,120
+that I will just write down. Uh one is
+
+1640
+01:16:58,920 --> 01:17:03,760
+GM and uh GM
+
+1641
+01:17:03,120 --> 01:17:07,840
+uh
+
+1642
+01:17:03,760 --> 01:17:11,800
+will have three positions, zero,
+
+1643
+01:17:07,840 --> 01:17:14,480
+one, and two. Um we are doing this now
+
+1644
+01:17:11,800 --> 01:17:16,680
+with a purely probabilistic system
+
+1645
+01:17:14,480 --> 01:17:19,320
+because then we just have classic
+
+1646
+01:17:16,680 --> 01:17:22,080
+probabilities. Everything we're doing
+
+1647
+01:17:19,320 --> 01:17:24,000
+will work exactly the same for quantum
+
+1648
+01:17:22,080 --> 01:17:26,280
+systems, but then the probabilities get
+
+1649
+01:17:24,000 --> 01:17:29,200
+more messy. So, we'll do this briefly
+
+1650
+01:17:26,280 --> 01:17:31,280
+only with probabilistic systems, but it
+
+1651
+01:17:29,200 --> 01:17:32,560
+works exactly the same for quantum
+
+1652
+01:17:31,280 --> 01:17:35,160
+systems.
+
+1653
+01:17:32,560 --> 01:17:37,640
+And uh you will see this um in the next
+
+1654
+01:17:35,160 --> 01:17:39,360
+chapter. But to introduce the concept of
+
+1655
+01:17:37,640 --> 01:17:42,720
+assembling systems,
+
+1656
+01:17:39,360 --> 01:17:44,640
+it's easier uh to do this briefly with
+
+1657
+01:17:42,720 --> 01:17:47,600
+probabilistic ones.
+
+1658
+01:17:44,640 --> 01:17:50,920
+Um so, there are some transition
+
+1659
+01:17:47,600 --> 01:17:52,320
+probabilities like 1/3 to go from zero
+
+1660
+01:17:50,920 --> 01:17:57,840
+to one,
+
+1661
+01:17:52,320 --> 01:18:01,360
+uh 2/3 from zero uh to two.
+
+1662
+01:17:57,840 --> 01:18:02,600
+Uh we have this loop in one, which is a
+
+1663
+01:18:01,360 --> 01:18:05,880
+half.
+
+1664
+01:18:02,600 --> 01:18:09,840
+We have a one
+
+1665
+01:18:05,880 --> 01:18:11,280
+over six probability to go from one to
+
+1666
+01:18:09,840 --> 01:18:15,640
+zero.
+
+1667
+01:18:11,280 --> 01:18:17,520
+From one to two, we also have a one
+
+1668
+01:18:15,640 --> 01:18:19,760
+um
+
+1669
+01:18:17,520 --> 01:18:24,600
+third probability
+
+1670
+01:18:19,760 --> 01:18:28,480
+from two to one. We have a one over six
+
+1671
+01:18:24,600 --> 01:18:29,680
+probability, and from two to zero, we
+
+1672
+01:18:28,480 --> 01:18:31,680
+have
+
+1673
+01:18:29,680 --> 01:18:34,320
+five over six.
+
+1674
+01:18:31,680 --> 01:18:36,800
+Um all of you know, now we've done this
+
+1675
+01:18:34,320 --> 01:18:38,800
+quite a few times, how to represent this
+
+1676
+01:18:36,800 --> 01:18:42,080
+in a matrix.
+
+1677
+01:18:38,800 --> 01:18:46,240
+Um so, I'll just write it down. Um so,
+
+1678
+01:18:42,080 --> 01:18:49,880
+zero has an incoming one from one, which
+
+1679
+01:18:46,240 --> 01:18:53,400
+is a sixth and 5/6
+
+1680
+01:18:49,880 --> 01:18:56,480
+from two. One has this loop and an
+
+1681
+01:18:53,400 --> 01:19:00,280
+incoming one of 1/3
+
+1682
+01:18:56,480 --> 01:19:01,760
+and another one of 1/6.
+
+1683
+01:19:00,280 --> 01:19:07,240
+And
+
+1684
+01:19:01,760 --> 01:19:12,760
+then the last uh row has no loop,
+
+1685
+01:19:07,240 --> 01:19:16,480
+but 2/3 incoming from zero and
+
+1686
+01:19:12,760 --> 01:19:18,400
+from one has a 1/3. And it's doubly
+
+1687
+01:19:16,480 --> 01:19:20,560
+stochastic cuz we now,
+
+1688
+01:19:18,400 --> 01:19:23,080
+for this example, only look
+
+1689
+01:19:20,560 --> 01:19:27,360
+into probabilistic ones.
+
+1690
+01:19:23,080 --> 01:19:30,920
+Um so, this is system M, like Mars, and
+
+1691
+01:19:27,360 --> 01:19:34,680
+now we have system N, where N, for
+
+1692
+01:19:30,920 --> 01:19:35,920
+example, stands for um North Pole or
+
+1693
+01:19:34,680 --> 01:19:37,920
+something.
+
+1694
+01:19:35,920 --> 01:19:39,400
+So, G
+
+1695
+01:19:37,920 --> 01:19:44,360
+N
+
+1696
+01:19:39,400 --> 01:19:48,480
+and N is a smaller system, so we have
+
+1697
+01:19:44,360 --> 01:19:51,240
+positions zero and one.
+
+1698
+01:19:48,480 --> 01:19:55,520
+Uh we don't use zero and one. Um the
+
+1699
+01:19:51,240 --> 01:19:57,040
+slides use an A and a B. Just makes the
+
+1700
+01:19:55,520 --> 01:19:59,080
+distinction
+
+1701
+01:19:57,040 --> 01:20:03,280
+uh more easy.
+
+1702
+01:19:59,080 --> 01:20:06,520
+We have a loop in A, which is 1/3, and a
+
+1703
+01:20:03,280 --> 01:20:09,160
+loop in B, which is 1/3.
+
+1704
+01:20:06,520 --> 01:20:10,320
+And then 2/3
+
+1705
+01:20:09,160 --> 01:20:12,720
+um
+
+1706
+01:20:10,320 --> 01:20:16,200
+with the transitions.
+
+1707
+01:20:12,720 --> 01:20:17,680
+And we can represent N as a 2 * 2
+
+1708
+01:20:16,200 --> 01:20:21,840
+matrix.
+
+1709
+01:20:17,680 --> 01:20:23,720
+So, 1/3 and 1/3 for the loops, and then
+
+1710
+01:20:21,840 --> 01:20:26,040
+2/3
+
+1711
+01:20:23,720 --> 01:20:29,280
+and 2/3.
+
+1712
+01:20:26,040 --> 01:20:32,000
+So, um what we actually want now is a
+
+1713
+01:20:29,280 --> 01:20:35,320
+composite system in which we combine
+
+1714
+01:20:32,000 --> 01:20:36,680
+these two systems into a bigger into one
+
+1715
+01:20:35,320 --> 01:20:38,760
+big one.
+
+1716
+01:20:36,680 --> 01:20:43,760
+And that's why it was quite helpful that
+
+1717
+01:20:38,760 --> 01:20:47,480
+we had 0 1 and 2 and A and B. So, when
+
+1718
+01:20:43,760 --> 01:20:50,400
+we build these composite ones, we can
+
+1719
+01:20:47,480 --> 01:20:54,120
+distinguish them a little bit better if
+
+1720
+01:20:50,400 --> 01:20:58,720
+we have A B and 0 1 and 2.
+
+1721
+01:20:54,120 --> 01:21:00,600
+Um what we have is now a state X.
+
+1722
+01:20:58,720 --> 01:21:04,960
+And the state X
+
+1723
+01:21:00,600 --> 01:21:07,840
+would be a composite state. So,
+
+1724
+01:21:04,960 --> 01:21:10,000
+maybe without looking at the slides,
+
+1725
+01:21:07,840 --> 01:21:11,800
+what do you think? How many entries
+
+1726
+01:21:10,000 --> 01:21:14,840
+would X have?
+
+1727
+01:21:11,800 --> 01:21:17,480
+Because X is for the composite system
+
+1728
+01:21:14,840 --> 01:21:20,120
+and the system is composed of one system
+
+1729
+01:21:17,480 --> 01:21:23,520
+that has three positions and the other
+
+1730
+01:21:20,120 --> 01:21:26,960
+one has two positions. And somehow I
+
+1731
+01:21:23,520 --> 01:21:29,360
+need to have a union of these systems
+
+1732
+01:21:26,960 --> 01:21:32,520
+and all the possibilities that one
+
+1733
+01:21:29,360 --> 01:21:36,520
+subsystem is in A or B or the other
+
+1734
+01:21:32,520 --> 01:21:39,800
+system is in one 0 1 and 2. What do you
+
+1735
+01:21:36,520 --> 01:21:43,040
+think? How many entries X would have?
+
+1736
+01:21:39,800 --> 01:21:44,560
+So, how many positions would the overall
+
+1737
+01:21:43,040 --> 01:21:47,400
+system have?
+
+1738
+01:21:44,560 --> 01:21:49,160
+I saw some guesses two, three, and five.
+
+1739
+01:21:47,400 --> 01:21:51,440
+We are not there yet.
+
+1740
+01:21:49,160 --> 01:21:54,120
+So, if you just think, what are all the
+
+1741
+01:21:51,440 --> 01:21:57,960
+possibilities? One system can be in two
+
+1742
+01:21:54,120 --> 01:22:00,120
+positions, the other system in three.
+
+1743
+01:21:57,960 --> 01:22:04,400
+How many positions overall? And now we
+
+1744
+01:22:00,120 --> 01:22:07,600
+got the right one, six. So,
+
+1745
+01:22:04,400 --> 01:22:10,800
+must be six entries.
+
+1746
+01:22:07,600 --> 01:22:13,640
+And um for example,
+
+1747
+01:22:10,800 --> 01:22:15,760
+what I write now in this vector notation
+
+1748
+01:22:13,640 --> 01:22:17,320
+is always a comment.
+
+1749
+01:22:15,760 --> 01:22:19,360
+So, this
+
+1750
+01:22:17,320 --> 01:22:27,320
+um what I write before the vector is
+
+1751
+01:22:19,360 --> 01:22:30,280
+just a comment. So, 0 A, 0 B, 1 A, 1 B,
+
+1752
+01:22:27,320 --> 01:22:32,600
+2 A and 2 B,
+
+1753
+01:22:30,280 --> 01:22:36,400
+so that we just have a comment and we
+
+1754
+01:22:32,600 --> 01:22:40,840
+know what each position stands for. So,
+
+1755
+01:22:36,400 --> 01:22:43,360
+um 0 A has a probability, say, of 1/18.
+
+1756
+01:22:40,840 --> 01:22:47,240
+That means, um the first system is in
+
+1757
+01:22:43,360 --> 01:22:50,680
+zero and the other system is in in A.
+
+1758
+01:22:47,240 --> 01:22:52,960
+Then the next probability could be zero,
+
+1759
+01:22:50,680 --> 01:22:55,160
+then 2/18,
+
+1760
+01:22:52,960 --> 01:22:57,880
+1/3,
+
+1761
+01:22:55,160 --> 01:23:00,520
+zero and a half.
+
+1762
+01:22:57,880 --> 01:23:03,560
+And all of these need to add up to one
+
+1763
+01:23:00,520 --> 01:23:06,120
+ultimately. Um
+
+1764
+01:23:03,560 --> 01:23:08,560
+and these comments here on the left that
+
+1765
+01:23:06,120 --> 01:23:10,720
+I put in yellow, uh they don't have any
+
+1766
+01:23:08,560 --> 01:23:13,640
+specific meaning. They are just there to
+
+1767
+01:23:10,720 --> 01:23:16,120
+support that we know what each entry
+
+1768
+01:23:13,640 --> 01:23:20,120
+actually stands for. And these entries
+
+1769
+01:23:16,120 --> 01:23:22,920
+need to add up to one again.
+
+1770
+01:23:20,120 --> 01:23:22,920
+And
+
+1771
+01:23:23,600 --> 01:23:26,320
+now,
+
+1772
+01:23:27,800 --> 01:23:34,840
+I want to build this composite system
+
+1773
+01:23:30,880 --> 01:23:36,640
+and I actually want to describe
+
+1774
+01:23:34,840 --> 01:23:39,760
+the overall system and what the
+
+1775
+01:23:36,640 --> 01:23:44,400
+transitions look in there.
+
+1776
+01:23:39,760 --> 01:23:47,280
+And I think for that one, I will also
+
+1777
+01:23:44,400 --> 01:23:50,480
+switch to the slides cuz it's well
+
+1778
+01:23:47,280 --> 01:23:50,480
+formatted there.
+
+1779
+01:23:51,880 --> 01:23:57,560
+So, um this was just one example of such
+
+1780
+01:23:55,360 --> 01:23:59,600
+a state in the composite system. In the
+
+1781
+01:23:57,560 --> 01:24:01,960
+slides, these comments are always in
+
+1782
+01:23:59,600 --> 01:24:05,760
+bold, but writing in bold on the iPad
+
+1783
+01:24:01,960 --> 01:24:09,160
+isn't that comfortable. So, here 0 A, 0
+
+1784
+01:24:05,760 --> 01:24:11,440
+B, 1 A, 1 B, 2 A, and 2 B.
+
+1785
+01:24:09,160 --> 01:24:15,240
+Um you could also just have it the other
+
+1786
+01:24:11,440 --> 01:24:17,440
+way around, like zero, uh sorry, A zero,
+
+1787
+01:24:15,240 --> 01:24:19,960
+A one, A two,
+
+1788
+01:24:17,440 --> 01:24:22,360
+but the directions
+
+1789
+01:24:19,960 --> 01:24:23,880
+uh uh, or the order may mean something
+
+1790
+01:24:22,360 --> 01:24:28,640
+and that's why
+
+1791
+01:24:23,880 --> 01:24:31,000
+this notation here means, um, 0A 0B and
+
+1792
+01:24:28,640 --> 01:24:34,840
+so forth. But, we'll see some examples
+
+1793
+01:24:31,000 --> 01:24:37,320
+soon. Now, we had these two individual
+
+1794
+01:24:34,840 --> 01:24:40,120
+crafts and now I need to build a big
+
+1795
+01:24:37,320 --> 01:24:45,400
+craft for all of this. So, there must be
+
+1796
+01:24:40,120 --> 01:24:47,440
+an entry of a 0A 0B 1A 1B and so forth.
+
+1797
+01:24:45,400 --> 01:24:49,480
+And I need to calculate
+
+1798
+01:24:47,440 --> 01:24:52,400
+these probabilities.
+
+1799
+01:24:49,480 --> 01:24:54,800
+For example, I have a probability from
+
+1800
+01:24:52,400 --> 01:24:56,880
+zero
+
+1801
+01:24:54,800 --> 01:25:00,400
+to one,
+
+1802
+01:24:56,880 --> 01:25:00,400
+which is a third.
+
+1803
+01:25:00,840 --> 01:25:07,640
+And I also have probabilities from A to
+
+1804
+01:25:06,240 --> 01:25:09,800
+B.
+
+1805
+01:25:07,640 --> 01:25:14,360
+Now, could you guess what the
+
+1806
+01:25:09,800 --> 01:25:17,360
+probability would be to model the, when
+
+1807
+01:25:14,360 --> 01:25:22,880
+we build a bigger craft now, to have a
+
+1808
+01:25:17,360 --> 01:25:24,960
+probability from zero A to 1B?
+
+1809
+01:25:22,880 --> 01:25:27,240
+Any guesses how something like this
+
+1810
+01:25:24,960 --> 01:25:29,040
+could be calculated?
+
+1811
+01:25:27,240 --> 01:25:32,040
+So, 0A
+
+1812
+01:25:29,040 --> 01:25:32,040
+to 1B.
+
+1813
+01:25:38,840 --> 01:25:43,840
+I'll see if there are any guesses. The
+
+1814
+01:25:40,880 --> 01:25:45,840
+good thing is this becomes it's easier
+
+1815
+01:25:43,840 --> 01:25:48,440
+than it may look like
+
+1816
+01:25:45,840 --> 01:25:49,520
+because I have a more,
+
+1817
+01:25:48,440 --> 01:25:52,640
+um,
+
+1818
+01:25:49,520 --> 01:25:54,520
+more generic formulation here.
+
+1819
+01:25:52,640 --> 01:25:56,720
+So,
+
+1820
+01:25:54,520 --> 01:25:58,120
+um,
+
+1821
+01:25:56,720 --> 01:26:01,560
+I have
+
+1822
+01:25:58,120 --> 01:26:01,560
+in the first system
+
+1823
+01:26:01,600 --> 01:26:07,480
+position I
+
+1824
+01:26:04,120 --> 01:26:10,320
+and in the second system position J and
+
+1825
+01:26:07,480 --> 01:26:13,080
+I want to have the probability to I'
+
+1826
+01:26:10,320 --> 01:26:14,400
+prime J prime.
+
+1827
+01:26:13,080 --> 01:26:16,560
+And I need to calculate these
+
+1828
+01:26:14,400 --> 01:26:19,360
+probabilities. So, just what I said from
+
+1829
+01:26:16,560 --> 01:26:22,120
+0A to 1B.
+
+1830
+01:26:19,360 --> 01:26:24,640
+And in fact, I just need to look up the
+
+1831
+01:26:22,120 --> 01:26:25,880
+respective probabilities.
+
+1832
+01:26:24,640 --> 01:26:30,600
+So,
+
+1833
+01:26:25,880 --> 01:26:33,000
+um from from 0 to 1 and from A to B in
+
+1834
+01:26:30,600 --> 01:26:35,400
+the other system, and I just need to
+
+1835
+01:26:33,000 --> 01:26:37,760
+multiply these probabilities cuz this
+
+1836
+01:26:35,400 --> 01:26:42,480
+was the first matrix.
+
+1837
+01:26:37,760 --> 01:26:45,520
+So, from 0 to 1, for example, so IJ uh
+
+1838
+01:26:42,480 --> 01:26:47,560
+sorry, I' prime would be the one
+
+1839
+01:26:45,520 --> 01:26:51,280
+and the I would be the zero, and then
+
+1840
+01:26:47,560 --> 01:26:56,480
+the other system, J prime would be B,
+
+1841
+01:26:51,280 --> 01:27:00,040
+and the J would be A. So, from 0A to 1B,
+
+1842
+01:26:56,480 --> 01:27:02,520
+because this is then the 1B.
+
+1843
+01:27:00,040 --> 01:27:04,360
+Um so, I just need to multiply these
+
+1844
+01:27:02,520 --> 01:27:06,320
+probabilities.
+
+1845
+01:27:04,360 --> 01:27:10,040
+And I can do that.
+
+1846
+01:27:06,320 --> 01:27:13,120
+I could look up the graphs and try to
+
+1847
+01:27:10,040 --> 01:27:16,840
+multiply the probabilities together step
+
+1848
+01:27:13,120 --> 01:27:21,040
+by step, and I could try to plot this,
+
+1849
+01:27:16,840 --> 01:27:23,520
+but I'm telling you it will become quite
+
+1850
+01:27:21,040 --> 01:27:26,680
+messy to do that.
+
+1851
+01:27:23,520 --> 01:27:29,120
+And there is, in fact, a solution. A
+
+1852
+01:27:26,680 --> 01:27:30,400
+solution that will make it extremely
+
+1853
+01:27:29,120 --> 01:27:32,560
+easy
+
+1854
+01:27:30,400 --> 01:27:37,320
+to have a structured
+
+1855
+01:27:32,560 --> 01:27:37,320
+method to calculate these probabilities.
+
+1856
+01:27:37,480 --> 01:27:41,720
+And that's
+
+1857
+01:27:39,080 --> 01:27:43,120
+some of the theory we did last week, as
+
+1858
+01:27:41,720 --> 01:27:47,880
+well.
+
+1859
+01:27:43,120 --> 01:27:49,760
+So, we had our system M
+
+1860
+01:27:47,880 --> 01:27:52,360
+and N.
+
+1861
+01:27:49,760 --> 01:27:56,400
+Who of you remembers
+
+1862
+01:27:52,360 --> 01:27:56,400
+this sign from last week?
+
+1863
+01:27:58,480 --> 01:28:04,040
+Maybe thumbs up if you remember the
+
+1864
+01:28:00,240 --> 01:28:04,040
+system the the sign.
+
+1865
+01:28:05,800 --> 01:28:08,960
+What is it called?
+
+1866
+01:28:13,800 --> 01:28:20,680
+The tensor product.
+
+1867
+01:28:18,040 --> 01:28:22,600
+Sometimes also called Kronecker
+
+1868
+01:28:20,680 --> 01:28:25,480
+product or something like this, but we
+
+1869
+01:28:22,600 --> 01:28:27,880
+just call it a tensor product.
+
+1870
+01:28:25,480 --> 01:28:31,120
+And the tensor product
+
+1871
+01:28:27,880 --> 01:28:34,440
+I'll just go back um or well, we had it
+
+1872
+01:28:31,120 --> 01:28:35,800
+in the slides, but um
+
+1873
+01:28:34,440 --> 01:28:39,520
+we
+
+1874
+01:28:35,800 --> 01:28:39,520
+had last week a lecture.
+
+1875
+01:28:41,200 --> 01:28:44,600
+And it was
+
+1876
+01:28:45,080 --> 01:28:48,800
+this one here. That's what we did last
+
+1877
+01:28:47,480 --> 01:28:51,080
+week.
+
+1878
+01:28:48,800 --> 01:28:52,920
+So, I said this would become important,
+
+1879
+01:28:51,080 --> 01:28:55,480
+and then now it's important. So, we had
+
+1880
+01:28:52,920 --> 01:28:57,600
+two matrices and we built ultimately
+
+1881
+01:28:55,480 --> 01:28:59,520
+this bigger matrix. So, that's what we
+
+1882
+01:28:57,600 --> 01:29:01,800
+did last week.
+
+1883
+01:28:59,520 --> 01:29:02,840
+And that's what we need to do now as
+
+1884
+01:29:01,800 --> 01:29:04,720
+well.
+
+1885
+01:29:02,840 --> 01:29:07,640
+So,
+
+1886
+01:29:04,720 --> 01:29:10,840
+I have M and N, and now the order
+
+1887
+01:29:07,640 --> 01:29:15,080
+matters because this uh product here is
+
+1888
+01:29:10,840 --> 01:29:16,400
+not commutative, very importantly, but M
+
+1889
+01:29:15,080 --> 01:29:21,680
+and N.
+
+1890
+01:29:16,400 --> 01:29:26,640
+Um M is a 3 * 3 matrix, N is a 2 * 2
+
+1891
+01:29:21,680 --> 01:29:29,240
+matrix, so it's a 6 * 6 matrix.
+
+1892
+01:29:26,640 --> 01:29:32,320
+And remember
+
+1893
+01:29:29,240 --> 01:29:35,200
+M had the first entry
+
+1894
+01:29:32,320 --> 01:29:35,200
+a zero.
+
+1895
+01:29:36,440 --> 01:29:39,880
+And then
+
+1896
+01:29:40,840 --> 01:29:48,560
+we would multiply this zero with all the
+
+1897
+01:29:44,400 --> 01:29:50,320
+entries in this matrix to have the first
+
+1898
+01:29:48,560 --> 01:29:53,120
+four entries.
+
+1899
+01:29:50,320 --> 01:29:56,880
+But it's a zero, so we have a zero,
+
+1900
+01:29:53,120 --> 01:30:00,600
+zero, zero, zero.
+
+1901
+01:29:56,880 --> 01:30:05,080
+Then the next entry
+
+1902
+01:30:00,600 --> 01:30:06,680
+would be in green this 1/6
+
+1903
+01:30:05,080 --> 01:30:11,520
+* N.
+
+1904
+01:30:06,680 --> 01:30:14,280
+So, 1/6 times each of that, so 1/6 times
+
+1905
+01:30:11,520 --> 01:30:17,440
+a third is 1/18.
+
+1906
+01:30:14,280 --> 01:30:19,040
+2/18, 2/18,
+
+1907
+01:30:17,440 --> 01:30:21,200
+1/18.
+
+1908
+01:30:19,040 --> 01:30:24,160
+So, we can write this down.
+
+1909
+01:30:21,200 --> 01:30:27,160
+So, 1/18,
+
+1910
+01:30:24,160 --> 01:30:27,160
+2/18,
+
+1911
+01:30:28,400 --> 01:30:35,080
+2 / 18 and 1 / 18.
+
+1912
+01:30:33,320 --> 01:30:38,120
+We would have
+
+1913
+01:30:35,080 --> 01:30:44,040
+more entries over here
+
+1914
+01:30:38,120 --> 01:30:45,520
+where we take this 5 / 6 and multiply it
+
+1915
+01:30:44,040 --> 01:30:48,240
+with n
+
+1916
+01:30:45,520 --> 01:30:50,320
+and so forth. So, this would be the next
+
+1917
+01:30:48,240 --> 01:30:52,800
+four entries.
+
+1918
+01:30:50,320 --> 01:30:55,960
+And then, you need to do the next few
+
+1919
+01:30:52,800 --> 01:30:57,480
+entries. Um there's a simple one at the
+
+1920
+01:30:55,960 --> 01:31:00,600
+end again
+
+1921
+01:30:57,480 --> 01:31:02,720
+cuz we have a zero here.
+
+1922
+01:31:00,600 --> 01:31:05,400
+So, the zero would There's a There would
+
+1923
+01:31:02,720 --> 01:31:08,840
+be four zeros at the end.
+
+1924
+01:31:05,400 --> 01:31:10,800
+Um but we have one more entry here, so
+
+1925
+01:31:08,840 --> 01:31:14,520
+I'm just putting in
+
+1926
+01:31:10,800 --> 01:31:14,520
+the empty spots
+
+1927
+01:31:15,800 --> 01:31:21,720
+that need to be filled.
+
+1928
+01:31:18,800 --> 01:31:21,720
+And
+
+1929
+01:31:23,880 --> 01:31:28,080
+So, and then there are four more entries
+
+1930
+01:31:28,240 --> 01:31:35,640
+here for that one, four more there, and
+
+1931
+01:31:32,000 --> 01:31:40,120
+then four zeros here
+
+1932
+01:31:35,640 --> 01:31:42,320
+because m had a zero in the last entry,
+
+1933
+01:31:40,120 --> 01:31:43,880
+and then there will be four entries in
+
+1934
+01:31:42,320 --> 01:31:47,000
+n.
+
+1935
+01:31:43,880 --> 01:31:49,600
+So, um this would be
+
+1936
+01:31:47,000 --> 01:31:51,600
+our matrix.
+
+1937
+01:31:49,600 --> 01:31:54,600
+And this matrix
+
+1938
+01:31:51,600 --> 01:31:57,240
+is the result of the tensor product, and
+
+1939
+01:31:54,600 --> 01:31:58,840
+with this tensor product, we can very
+
+1940
+01:31:57,240 --> 01:32:01,120
+neatly
+
+1941
+01:31:58,840 --> 01:32:03,040
+calculate all of these transition
+
+1942
+01:32:01,120 --> 01:32:08,240
+probabilities. The only thing we should
+
+1943
+01:32:03,040 --> 01:32:10,120
+still add are comments. So, it's 0 A, 0
+
+1944
+01:32:08,240 --> 01:32:13,880
+B,
+
+1945
+01:32:10,120 --> 01:32:16,960
+1 A, 1 B,
+
+1946
+01:32:13,880 --> 01:32:19,280
+2 A, and 2 B.
+
+1947
+01:32:16,960 --> 01:32:21,960
+Um and the order is important. So, the
+
+1948
+01:32:19,280 --> 01:32:25,960
+two comes from system M
+
+1949
+01:32:21,960 --> 01:32:28,160
+and the B from system N. So, M was this
+
+1950
+01:32:25,960 --> 01:32:30,640
+bigger system here
+
+1951
+01:32:28,160 --> 01:32:32,920
+and N the smaller system. That's why we
+
+1952
+01:32:30,640 --> 01:32:36,120
+used A and B.
+
+1953
+01:32:32,920 --> 01:32:41,080
+And we used the same comments up here, 0
+
+1954
+01:32:36,120 --> 01:32:45,320
+A, 0 B, 1 A, 1 B,
+
+1955
+01:32:41,080 --> 01:32:47,920
+2 A, and 2 B.
+
+1956
+01:32:45,320 --> 01:32:49,480
+Are you all okay with the tensor product
+
+1957
+01:32:47,920 --> 01:32:52,160
+up to here?
+
+1958
+01:32:49,480 --> 01:32:53,400
+We obviously would need to fill in a few
+
+1959
+01:32:52,160 --> 01:32:56,280
+more
+
+1960
+01:32:53,400 --> 01:32:56,280
+entries.
+
+1961
+01:32:56,880 --> 01:33:04,040
+But you see with this tensor product,
+
+1962
+01:32:59,800 --> 01:33:07,280
+we can very neatly describe all of this.
+
+1963
+01:33:04,040 --> 01:33:10,560
+And we can already start drawing this a
+
+1964
+01:33:07,280 --> 01:33:11,960
+little bit. So, we see for example, we
+
+1965
+01:33:10,560 --> 01:33:17,760
+can take
+
+1966
+01:33:11,960 --> 01:33:20,400
+0 A has incoming ones from 1 A and 1 B.
+
+1967
+01:33:17,760 --> 01:33:24,680
+So, we could try to write down what this
+
+1968
+01:33:20,400 --> 01:33:24,680
+looks like. So, 0
+
+1969
+01:33:24,960 --> 01:33:31,560
+A
+
+1970
+01:33:27,080 --> 01:33:34,480
+has something incoming from 1 A and 1 B.
+
+1971
+01:33:31,560 --> 01:33:36,720
+So, we have 1 A here
+
+1972
+01:33:34,480 --> 01:33:39,080
+and this probability
+
+1973
+01:33:36,720 --> 01:33:41,600
+would be this 1
+
+1974
+01:33:39,080 --> 01:33:45,960
+18th,
+
+1975
+01:33:41,600 --> 01:33:50,520
+which is this one here cuz from 1 A to
+
+1976
+01:33:45,960 --> 01:33:54,720
+uh 0 A. Exactly, it's this 1 18th. And
+
+1977
+01:33:50,520 --> 01:33:56,640
+you could complete this matrix now
+
+1978
+01:33:54,720 --> 01:33:58,600
+and complete
+
+1979
+01:33:56,640 --> 01:34:00,840
+cuz all you need to do is to do these
+
+1980
+01:33:58,600 --> 01:34:04,280
+multiplications element-wise and you
+
+1981
+01:34:00,840 --> 01:34:07,000
+could keep drawing this graph until it's
+
+1982
+01:34:04,280 --> 01:34:07,000
+complete.
+
+1983
+01:34:10,480 --> 01:34:15,480
+Here is a complete matrix. Part of the
+
+1984
+01:34:13,520 --> 01:34:17,880
+graph is here
+
+1985
+01:34:15,480 --> 01:34:19,320
+and this could be your homework until
+
+1986
+01:34:17,880 --> 01:34:23,480
+next week
+
+1987
+01:34:19,320 --> 01:34:25,240
+um in order to start describing that. Um
+
+1988
+01:34:23,480 --> 01:34:27,240
+but just in case you want to do some
+
+1989
+01:34:25,240 --> 01:34:30,280
+extra work. And we have built a
+
+1990
+01:34:27,240 --> 01:34:33,600
+composite system and it works exactly
+
+1991
+01:34:30,280 --> 01:34:36,760
+the same for our
+
+1992
+01:34:33,600 --> 01:34:36,760
+uh quantum system.
+
+1993
+01:34:36,880 --> 01:34:42,320
+So, um I hope during the break you had
+
+1994
+01:34:39,480 --> 01:34:44,040
+some time to uh come up with this whole
+
+1995
+01:34:42,320 --> 01:34:46,280
+matrix yourself
+
+1996
+01:34:44,040 --> 01:34:47,440
+but with the tensor product this is
+
+1997
+01:34:46,280 --> 01:34:49,920
+really
+
+1998
+01:34:47,440 --> 01:34:50,760
+um a
+
+1999
+01:34:49,920 --> 01:34:53,320
+um
+
+2000
+01:34:50,760 --> 01:34:55,040
+structured approach and nothing really
+
+2001
+01:34:53,320 --> 01:34:58,040
+can go wrong.
+
+2002
+01:34:55,040 --> 01:34:59,800
+Um and you can try to draw the composite
+
+2003
+01:34:58,040 --> 01:35:00,480
+system. This is
+
+2004
+01:34:59,800 --> 01:35:03,080
+um
+
+2005
+01:35:00,480 --> 01:35:05,560
+your task obviously to complete the
+
+2006
+01:35:03,080 --> 01:35:07,640
+graph. This is not completed but you
+
+2007
+01:35:05,560 --> 01:35:10,840
+should complete it. All the
+
+2008
+01:35:07,640 --> 01:35:13,160
+probabilities are here. Um what is
+
+2009
+01:35:10,840 --> 01:35:16,680
+important uh we can use the tensor
+
+2010
+01:35:13,160 --> 01:35:20,680
+product to um assemble systems
+
+2011
+01:35:16,680 --> 01:35:22,240
+but um there are actually more states in
+
+2012
+01:35:20,680 --> 01:35:24,280
+such a quantum
+
+2013
+01:35:22,240 --> 01:35:26,840
+when when we do when you do this for
+
+2014
+01:35:24,280 --> 01:35:29,360
+quantum systems. So, now we've done it
+
+2015
+01:35:26,840 --> 01:35:32,440
+for probabilistic ones we can do exactly
+
+2016
+01:35:29,360 --> 01:35:35,520
+the same for quantum and when we have
+
+2017
+01:35:32,440 --> 01:35:38,400
+quantum systems there are actually more
+
+2018
+01:35:35,520 --> 01:35:41,000
+states than we could model here with the
+
+2019
+01:35:38,400 --> 01:35:43,400
+entangled with then with the tensor
+
+2020
+01:35:41,000 --> 01:35:46,440
+product. There are so-called entangled
+
+2021
+01:35:43,400 --> 01:35:50,120
+states and these are states that cannot
+
+2022
+01:35:46,440 --> 01:35:51,920
+be modeled with the tensor product. So,
+
+2023
+01:35:50,120 --> 01:35:53,800
+only appears in the quantum world and
+
+2024
+01:35:51,920 --> 01:35:56,320
+we'll see this in the next chapter in
+
+2025
+01:35:53,800 --> 01:35:58,000
+greater detail. And these entangled
+
+2026
+01:35:56,320 --> 01:36:01,440
+states,
+
+2027
+01:35:58,000 --> 01:36:03,480
+they are interesting from not only a
+
+2028
+01:36:01,440 --> 01:36:05,200
+physics perspective, but also from a
+
+2029
+01:36:03,480 --> 01:36:06,760
+computational perspective cuz
+
+2030
+01:36:05,200 --> 01:36:09,160
+entanglement
+
+2031
+01:36:06,760 --> 01:36:12,120
+is a property we can use
+
+2032
+01:36:09,160 --> 01:36:15,600
+in quantum algorithms as well.
+
+2033
+01:36:12,120 --> 01:36:17,520
+So, we've finished the systems chapter,
+
+2034
+01:36:15,600 --> 01:36:19,960
+and the systems chapter pretty much was
+
+2035
+01:36:17,520 --> 01:36:23,160
+an application now of the foundations
+
+2036
+01:36:19,960 --> 01:36:25,760
+chapter we've just done plenty of
+
+2037
+01:36:23,160 --> 01:36:26,920
+complex linear algebra,
+
+2038
+01:36:25,760 --> 01:36:29,360
+and
+
+2039
+01:36:26,920 --> 01:36:32,160
+we want to dig a little bit deeper into
+
+2040
+01:36:29,360 --> 01:36:34,320
+quantum systems before then. So, we'll
+
+2041
+01:36:32,160 --> 01:36:36,800
+start with this today.
+
+2042
+01:36:34,320 --> 01:36:39,960
+We will not be fully finishing this
+
+2043
+01:36:36,800 --> 01:36:41,720
+chapter today, but we'll look into it.
+
+2044
+01:36:39,960 --> 01:36:45,000
+Next week, we'll finish it, and next
+
+2045
+01:36:41,720 --> 01:36:46,680
+week we start using all of this for
+
+2046
+01:36:45,000 --> 01:36:49,920
+computations.
+
+2047
+01:36:46,680 --> 01:36:51,400
+Yeah, so what are we doing in in this
+
+2048
+01:36:49,920 --> 01:36:54,640
+chapter?
+
+2049
+01:36:51,400 --> 01:36:56,840
+We will see a more general description
+
+2050
+01:36:54,640 --> 01:36:58,480
+of what quantum states look like, how to
+
+2051
+01:36:56,840 --> 01:37:02,600
+work with them,
+
+2052
+01:36:58,480 --> 01:37:06,480
+why superposition plays such a big role,
+
+2053
+01:37:02,600 --> 01:37:08,600
+and we will study in a bit bigger detail
+
+2054
+01:37:06,480 --> 01:37:11,080
+the dynamics. We've already looked a
+
+2055
+01:37:08,600 --> 01:37:13,400
+little bit into this today, and what the
+
+2056
+01:37:11,080 --> 01:37:15,600
+unitary matrices
+
+2057
+01:37:13,400 --> 01:37:18,000
+which role they play. We'll look a
+
+2058
+01:37:15,600 --> 01:37:22,360
+little bit into what observables and
+
+2059
+01:37:18,000 --> 01:37:25,240
+measuring is, and
+
+2060
+01:37:22,360 --> 01:37:27,040
+then we'll assemble quantum systems. So
+
+2061
+01:37:25,240 --> 01:37:29,440
+far, we've assembled probabilistic
+
+2062
+01:37:27,040 --> 01:37:31,800
+systems, but we can assemble quantum
+
+2063
+01:37:29,440 --> 01:37:33,760
+systems as well. And once we have done
+
+2064
+01:37:31,800 --> 01:37:36,200
+this, we'll discuss entanglement in
+
+2065
+01:37:33,760 --> 01:37:40,520
+greater detail, something for which I
+
+2066
+01:37:36,200 --> 01:37:42,480
+had just provided the teaser. And all of
+
+2067
+01:37:40,520 --> 01:37:45,080
+this will then be used in the next
+
+2068
+01:37:42,480 --> 01:37:47,760
+chapter ultimately
+
+2069
+01:37:45,080 --> 01:37:51,080
+for computing. So, all these chapters
+
+2070
+01:37:47,760 --> 01:37:53,360
+are important and we will look at states
+
+2071
+01:37:51,080 --> 01:37:56,080
+and superposition from a very generic
+
+2072
+01:37:53,360 --> 01:37:59,000
+perspective and then breaking it down to
+
+2073
+01:37:56,080 --> 01:38:00,480
+computing will actually be super simple.
+
+2074
+01:37:59,000 --> 01:38:03,520
+So,
+
+2075
+01:38:00,480 --> 01:38:03,520
+this is really
+
+2076
+01:38:03,560 --> 01:38:07,720
+I I think if you know the foundations
+
+2077
+01:38:05,840 --> 01:38:10,160
+about systems and quantum theory, the
+
+2078
+01:38:07,720 --> 01:38:12,920
+computing part will be nearly trivial.
+
+2079
+01:38:10,160 --> 01:38:15,040
+Maybe not trivial, but almost trivial.
+
+2080
+01:38:12,920 --> 01:38:17,480
+That's why studying this theory first
+
+2081
+01:38:15,040 --> 01:38:19,960
+for a few weeks, including the systems,
+
+2082
+01:38:17,480 --> 01:38:22,120
+is helpful cuz otherwise, if we look
+
+2083
+01:38:19,960 --> 01:38:23,640
+directly into how to use all of this for
+
+2084
+01:38:22,120 --> 01:38:26,680
+computing without looking at the
+
+2085
+01:38:23,640 --> 01:38:28,600
+foundations, you would not get much out
+
+2086
+01:38:26,680 --> 01:38:31,240
+of it.
+
+2087
+01:38:28,600 --> 01:38:33,640
+By the way, I had sent last week a link
+
+2088
+01:38:31,240 --> 01:38:36,920
+that you could register for this quantum
+
+2089
+01:38:33,640 --> 01:38:38,960
+computing for programmers initiative.
+
+2090
+01:38:36,920 --> 01:38:40,040
+Who of you had registered for it? Let us
+
+2091
+01:38:38,960 --> 01:38:40,640
+know.
+
+2092
+01:38:40,040 --> 01:38:44,280
+Um
+
+2093
+01:38:40,640 --> 01:38:46,920
+So, that startup also went live
+
+2094
+01:38:44,280 --> 01:38:48,680
+yesterday. They left stealth mode and
+
+2095
+01:38:46,920 --> 01:38:50,400
+you should have received an email
+
+2096
+01:38:48,680 --> 01:38:51,000
+yesterday as well.
+
+2097
+01:38:50,400 --> 01:38:54,240
+Um
+
+2098
+01:38:51,000 --> 01:38:58,680
+In case you have also, let us know. And
+
+2099
+01:38:54,240 --> 01:39:02,000
+they just went live last yesterday. They
+
+2100
+01:38:58,680 --> 01:39:05,280
+presented at the NVIDIA GTC conference
+
+2101
+01:39:02,000 --> 01:39:07,280
+in Berlin. And
+
+2102
+01:39:05,280 --> 01:39:09,400
+so, the question is what was that again?
+
+2103
+01:39:07,280 --> 01:39:11,400
+It's this quantum computing for
+
+2104
+01:39:09,400 --> 01:39:13,160
+programmers initiative. I shared this
+
+2105
+01:39:11,400 --> 01:39:15,840
+through the I learn course a few days
+
+2106
+01:39:13,160 --> 01:39:17,760
+ago. And what they want to provide is an
+
+2107
+01:39:15,840 --> 01:39:20,960
+abstraction layer that you could use a
+
+2108
+01:39:17,760 --> 01:39:23,640
+high-level programming language to write
+
+2109
+01:39:20,960 --> 01:39:25,560
+code for a quantum computer because we
+
+2110
+01:39:23,640 --> 01:39:27,080
+don't have that really yet.
+
+2111
+01:39:25,560 --> 01:39:29,600
+That's why we need to study all this
+
+2112
+01:39:27,080 --> 01:39:30,920
+quantum mechanics and stuff
+
+2113
+01:39:29,600 --> 01:39:32,800
+because these are the low-level
+
+2114
+01:39:30,920 --> 01:39:35,720
+operations we will do in a quantum
+
+2115
+01:39:32,800 --> 01:39:37,160
+computer. And in traditional computing,
+
+2116
+01:39:35,720 --> 01:39:39,440
+we have high-level programming
+
+2117
+01:39:37,160 --> 01:39:42,000
+languages, but for quantum computers,
+
+2118
+01:39:39,440 --> 01:39:44,320
+this does not really exist yet. And this
+
+2119
+01:39:42,000 --> 01:39:46,520
+initiative quantum computing for
+
+2120
+01:39:44,320 --> 01:39:48,120
+programmers, which I had sent through
+
+2121
+01:39:46,520 --> 01:39:50,280
+the I learn course for which you could
+
+2122
+01:39:48,120 --> 01:39:53,520
+register, they want to offer something
+
+2123
+01:39:50,280 --> 01:39:56,560
+like this now, and they just went live
+
+2124
+01:39:53,520 --> 01:39:59,200
+yesterday. And they will possibly also
+
+2125
+01:39:56,560 --> 01:39:59,760
+give a presentation in this course
+
+2126
+01:39:59,200 --> 01:40:01,960
+um
+
+2127
+01:39:59,760 --> 01:40:05,560
+sometime in November or December. I've
+
+2128
+01:40:01,960 --> 01:40:08,720
+just sent some messages with the CEO
+
+2129
+01:40:05,560 --> 01:40:10,760
+today, and maybe such a high-level
+
+2130
+01:40:08,720 --> 01:40:12,600
+approach for programming a quantum
+
+2131
+01:40:10,760 --> 01:40:15,080
+computer could be interesting for some
+
+2132
+01:40:12,600 --> 01:40:17,800
+of the seminar presentations.
+
+2133
+01:40:15,080 --> 01:40:19,720
+Um but how to program the quantum
+
+2134
+01:40:17,800 --> 01:40:22,160
+computers will obviously come in a few
+
+2135
+01:40:19,720 --> 01:40:24,800
+weeks. But I had only shared this link
+
+2136
+01:40:22,160 --> 01:40:26,000
+in I learn before because
+
+2137
+01:40:24,800 --> 01:40:28,040
+um
+
+2138
+01:40:26,000 --> 01:40:31,400
+uh because yesterday they went live at
+
+2139
+01:40:28,040 --> 01:40:34,080
+the Nvidia Nvidia GTC conference that
+
+2140
+01:40:31,400 --> 01:40:35,240
+took place in Berlin. So, again,
+
+2141
+01:40:34,080 --> 01:40:37,160
+everything we're doing now in the
+
+2142
+01:40:35,240 --> 01:40:39,400
+quantum theory chapter, we will just
+
+2143
+01:40:37,160 --> 01:40:42,040
+break this down, and then the computing
+
+2144
+01:40:39,400 --> 01:40:44,080
+will be easy. And once we know how the
+
+2145
+01:40:42,040 --> 01:40:46,640
+computing works, we can think about how
+
+2146
+01:40:44,080 --> 01:40:48,960
+to big how to put these building blocks
+
+2147
+01:40:46,640 --> 01:40:51,320
+together for algorithms, and how this
+
+2148
+01:40:48,960 --> 01:40:55,040
+runs in real hardware, and how to write
+
+2149
+01:40:51,320 --> 01:40:57,000
+the code. Uh plus which kind of
+
+2150
+01:40:55,040 --> 01:40:59,840
+uh theoretical limitations are there,
+
+2151
+01:40:57,000 --> 01:41:02,360
+and then applications. So, this is
+
+2152
+01:40:59,840 --> 01:41:05,280
+really the road map for the coming
+
+2153
+01:41:02,360 --> 01:41:07,920
+weeks. And um
+
+2154
+01:41:05,280 --> 01:41:10,000
+the some of you have probably
+
+2155
+01:41:07,920 --> 01:41:12,720
+kept looking into the quantum computing
+
+2156
+01:41:10,000 --> 01:41:15,440
+for computer scientists book.
+
+2157
+01:41:12,720 --> 01:41:18,080
+Uh very good book, and uh what we're
+
+2158
+01:41:15,440 --> 01:41:20,520
+doing now is
+
+2159
+01:41:18,080 --> 01:41:22,480
+uh very much oriented along the book in
+
+2160
+01:41:20,520 --> 01:41:23,520
+the next chapter again.
+
+2161
+01:41:22,480 --> 01:41:26,800
+Um
+
+2162
+01:41:23,520 --> 01:41:29,240
+why quantum mechanics is so exciting,
+
+2163
+01:41:26,800 --> 01:41:30,760
+I've talked about it a few times again,
+
+2164
+01:41:29,240 --> 01:41:33,440
+but maybe
+
+2165
+01:41:30,760 --> 01:41:36,200
+um chapter 4.1 of this book could give
+
+2166
+01:41:33,440 --> 01:41:39,120
+you some additional insights in case you
+
+2167
+01:41:36,200 --> 01:41:41,160
+want to read that on the weekend.
+
+2168
+01:41:39,120 --> 01:41:43,240
+This double slit So, there's a lot of
+
+2169
+01:41:41,160 --> 01:41:45,200
+text here. It's not meant to be read
+
+2170
+01:41:43,240 --> 01:41:47,920
+out. It's rather some additional
+
+2171
+01:41:45,200 --> 01:41:51,280
+information or for your revision. So,
+
+2172
+01:41:47,920 --> 01:41:53,360
+we've seen this double slit experiment
+
+2173
+01:41:51,280 --> 01:41:56,440
+and we've done some calculations and we
+
+2174
+01:41:53,360 --> 01:42:00,440
+saw that here at this point
+
+2175
+01:41:56,440 --> 01:42:03,880
+we have the negative interference. So,
+
+2176
+01:42:00,440 --> 01:42:07,640
+here negative interference or just
+
+2177
+01:42:03,880 --> 01:42:09,480
+interference because no light would
+
+2178
+01:42:07,640 --> 01:42:12,320
+appear here
+
+2179
+01:42:09,480 --> 01:42:14,160
+because the photon coming through the
+
+2180
+01:42:12,320 --> 01:42:16,720
+upper and lower slit
+
+2181
+01:42:14,160 --> 01:42:18,640
+they would just cancel each other out.
+
+2182
+01:42:16,720 --> 01:42:20,800
+However,
+
+2183
+01:42:18,640 --> 01:42:23,600
+if you close one of the slits, so you
+
+2184
+01:42:20,800 --> 01:42:25,720
+close for example the the lower slit,
+
+2185
+01:42:23,600 --> 01:42:28,440
+you would have illumination back here
+
+2186
+01:42:25,720 --> 01:42:31,480
+and this is just sort of the the
+
+2187
+01:42:28,440 --> 01:42:33,120
+distribution of the illumination.
+
+2188
+01:42:31,480 --> 01:42:35,920
+So,
+
+2189
+01:42:33,120 --> 01:42:38,360
+more intensity here and less there and
+
+2190
+01:42:35,920 --> 01:42:43,200
+then flattening out so no illumination
+
+2191
+01:42:38,360 --> 01:42:45,280
+here and there and then just by closing
+
+2192
+01:42:43,200 --> 01:42:47,640
+one of the slits, you would actually
+
+2193
+01:42:45,280 --> 01:42:50,480
+have at this target
+
+2194
+01:42:47,640 --> 01:42:53,960
+some illumination which you did not have
+
+2195
+01:42:50,480 --> 01:42:55,360
+because of the interference with the two
+
+2196
+01:42:53,960 --> 01:42:57,520
+slits.
+
+2197
+01:42:55,360 --> 01:43:00,600
+Yes, um
+
+2198
+01:42:57,520 --> 01:43:02,640
+As I said, this can be done not just
+
+2199
+01:43:00,600 --> 01:43:04,280
+with this experiment can be done not
+
+2200
+01:43:02,640 --> 01:43:06,880
+just with a torch. You could have a
+
+2201
+01:43:04,280 --> 01:43:10,440
+single photon.
+
+2202
+01:43:06,880 --> 01:43:13,000
+You could have other kinds of particles.
+
+2203
+01:43:10,440 --> 01:43:15,760
+For example, you could perform this
+
+2204
+01:43:13,000 --> 01:43:20,400
+experiment with electrons, protons,
+
+2205
+01:43:15,760 --> 01:43:22,360
+atomic nuclei and other things. So, they
+
+2206
+01:43:20,400 --> 01:43:25,160
+all of these would exhibit the same
+
+2207
+01:43:22,360 --> 01:43:27,080
+behavior cuz they are in the quantum
+
+2208
+01:43:25,160 --> 01:43:29,040
+world and therefore we can have
+
+2209
+01:43:27,080 --> 01:43:32,160
+interference. It does not work with
+
+2210
+01:43:29,040 --> 01:43:35,960
+bullets or with classical objects as we
+
+2211
+01:43:32,160 --> 01:43:40,000
+saw only with quantum ones.
+
+2212
+01:43:35,960 --> 01:43:42,400
+Um, we will now look a little bit at
+
+2213
+01:43:40,000 --> 01:43:45,240
+Yeah, we've seen already very briefly a
+
+2214
+01:43:42,400 --> 01:43:47,680
+description today what a quantum state
+
+2215
+01:43:45,240 --> 01:43:49,520
+looks like and I just want to develop
+
+2216
+01:43:47,680 --> 01:43:52,440
+this with you in a little bit greater
+
+2217
+01:43:49,520 --> 01:43:55,400
+detail and we'll come back to all these
+
+2218
+01:43:52,440 --> 01:43:58,760
+concepts like
+
+2219
+01:43:55,400 --> 01:44:00,920
+unitary matrices and all of that, but
+
+2220
+01:43:58,760 --> 01:44:02,160
+we'll just generalize as these concepts
+
+2221
+01:44:00,920 --> 01:44:04,600
+a little bit
+
+2222
+01:44:02,160 --> 01:44:07,280
+and this will help us a lot when we
+
+2223
+01:44:04,600 --> 01:44:08,560
+start using all of this next week for
+
+2224
+01:44:07,280 --> 01:44:10,400
+computing.
+
+2225
+01:44:08,560 --> 01:44:13,040
+Um, so
+
+2226
+01:44:10,400 --> 01:44:17,680
+we can have a
+
+2227
+01:44:13,040 --> 01:44:20,760
+um a quantum state and a quantum state
+
+2228
+01:44:17,680 --> 01:44:27,720
+again is a vector
+
+2229
+01:44:20,760 --> 01:44:31,560
+and the vector has entries C0, C1 up to
+
+2230
+01:44:27,720 --> 01:44:35,600
+CN minus 1 and so this is an
+
+2231
+01:44:31,560 --> 01:44:37,680
+N-dimensional vector and
+
+2232
+01:44:35,600 --> 01:44:39,160
+so CI
+
+2233
+01:44:37,680 --> 01:44:41,840
+is
+
+2234
+01:44:39,160 --> 01:44:43,400
+um, is a complex number, so it's from
+
+2235
+01:44:41,840 --> 01:44:47,600
+the set
+
+2236
+01:44:43,400 --> 01:44:49,400
+of complex number C. So this is the C
+
+2237
+01:44:47,600 --> 01:44:53,000
+for complex numbers.
+
+2238
+01:44:49,400 --> 01:44:55,000
+And um, there's a new notation
+
+2239
+01:44:53,000 --> 01:44:56,880
+uh, that we will see now. So we are
+
+2240
+01:44:55,000 --> 01:44:58,760
+doing uh
+
+2241
+01:44:56,880 --> 01:44:59,880
+quan
+
+2242
+01:44:58,760 --> 01:45:02,880
+tum
+
+2243
+01:44:59,880 --> 01:45:02,880
+states.
+
+2244
+01:45:04,040 --> 01:45:08,560
+Um, by the way, there was this Nvidia
+
+2245
+01:45:06,320 --> 01:45:11,240
+conference in Berlin.
+
+2246
+01:45:08,560 --> 01:45:13,240
+Uh, Nvidia not just does graphics cards
+
+2247
+01:45:11,240 --> 01:45:15,800
+or GPUs, they also do some work on
+
+2248
+01:45:13,240 --> 01:45:17,840
+quantum now. Uh, did anyone in the news
+
+2249
+01:45:15,800 --> 01:45:20,960
+follow the Nvidia conference that took
+
+2250
+01:45:17,840 --> 01:45:23,840
+place in Berlin this week? If so, let us
+
+2251
+01:45:20,960 --> 01:45:26,280
+know with some signal. Um, I know there
+
+2252
+01:45:23,840 --> 01:45:29,040
+was this big investment fair with the
+
+2253
+01:45:26,280 --> 01:45:31,480
+chancellor. This is what uh, my radio
+
+2254
+01:45:29,040 --> 01:45:34,480
+interview today with the radio from
+
+2255
+01:45:31,480 --> 01:45:38,440
+Berlin was about. Um, did anyone follow
+
+2256
+01:45:34,480 --> 01:45:41,560
+the news about this Nvidia conference?
+
+2257
+01:45:38,440 --> 01:45:44,440
+So, the GTC is the big Nvidia conference
+
+2258
+01:45:41,560 --> 01:45:47,240
+that takes place a few times per year.
+
+2259
+01:45:44,440 --> 01:45:50,640
+Uh, this year in Berlin. Um, it took
+
+2260
+01:45:47,240 --> 01:45:53,200
+place last year in in Paris and I was
+
+2261
+01:45:50,640 --> 01:45:55,440
+there as uh, I was invited by Nvidia
+
+2262
+01:45:53,200 --> 01:45:58,560
+last year. So, they had a big There was
+
+2263
+01:45:55,440 --> 01:46:01,120
+a big speech. Jensen Huang gave a speech
+
+2264
+01:45:58,560 --> 01:46:04,480
+to, I don't know, 4 or 5,000 people in a
+
+2265
+01:46:01,120 --> 01:46:07,240
+big audience hall. Um, and there was a
+
+2266
+01:46:04,480 --> 01:46:10,480
+big fair and exhibition and there were a
+
+2267
+01:46:07,240 --> 01:46:13,240
+few people handpicked by Nvidia to sit
+
+2268
+01:46:10,480 --> 01:46:15,840
+together with Jensen Huang for an hour
+
+2269
+01:46:13,240 --> 01:46:18,200
+and I was part of that group. So, I sat
+
+2270
+01:46:15,840 --> 01:46:20,560
+together with the CEO of Nvidia last
+
+2271
+01:46:18,200 --> 01:46:25,840
+year in Paris and and people. A very
+
+2272
+01:46:20,560 --> 01:46:28,560
+impressive person. Um, so, uh, very
+
+2273
+01:46:25,840 --> 01:46:30,400
+has a lot of charisma, can sell stuff
+
+2274
+01:46:28,560 --> 01:46:33,360
+very well, but knows the technical
+
+2275
+01:46:30,400 --> 01:46:36,480
+stuff, too. So, it was a very impressive
+
+2276
+01:46:33,360 --> 01:46:38,600
+meeting with Jensen Huang. Uh, and the
+
+2277
+01:46:36,480 --> 01:46:40,560
+conference tickets are relatively cheap,
+
+2278
+01:46:38,600 --> 01:46:43,560
+also for students. So, if you ever have
+
+2279
+01:46:40,560 --> 01:46:45,280
+a chance to go to such an Nvidia event,
+
+2280
+01:46:43,560 --> 01:46:47,760
+uh, you'll just see lots of high-tech
+
+2281
+01:46:45,280 --> 01:46:50,040
+and basic and lots of
+
+2282
+01:46:47,760 --> 01:46:52,760
+interesting hardware and applications.
+
+2283
+01:46:50,040 --> 01:46:54,680
+So, I can highly recommend this
+
+2284
+01:46:52,760 --> 01:46:56,920
+for the future.
+
+2285
+01:46:54,680 --> 01:46:58,280
+Um, then,
+
+2286
+01:46:56,920 --> 01:47:01,560
+uh, we
+
+2287
+01:46:58,280 --> 01:47:04,760
+we need a new notation now and
+
+2288
+01:47:01,560 --> 01:47:07,120
+um, what we have now is say some xi. So,
+
+2289
+01:47:04,760 --> 01:47:09,080
+xi is some vector.
+
+2290
+01:47:07,120 --> 01:47:11,800
+And
+
+2291
+01:47:09,080 --> 01:47:16,080
+put first the xi
+
+2292
+01:47:11,800 --> 01:47:18,720
+or xi and um, then we put some notation
+
+2293
+01:47:16,080 --> 01:47:21,880
+around it. It's this bar and then such a
+
+2294
+01:47:18,720 --> 01:47:25,400
+bracket here. Um, this is a physics
+
+2295
+01:47:21,880 --> 01:47:27,920
+notation, comes from the Dirac notation,
+
+2296
+01:47:25,400 --> 01:47:32,280
+and this is called ket.
+
+2297
+01:47:27,920 --> 01:47:33,840
+k e t, k e t, so not the cat as a pet,
+
+2298
+01:47:32,280 --> 01:47:34,520
+but it's this
+
+2299
+01:47:33,840 --> 01:47:37,200
+um
+
+2300
+01:47:34,520 --> 01:47:39,760
+uh name for this notation. There's also
+
+2301
+01:47:37,200 --> 01:47:42,600
+a bra, which we'll see later, but this
+
+2302
+01:47:39,760 --> 01:47:46,480
+is the ket. And ket ultimately just
+
+2303
+01:47:42,600 --> 01:47:50,200
+refers to a column vector that has a
+
+2304
+01:47:46,480 --> 01:47:52,320
+certain number of complex entries. And
+
+2305
+01:47:50,200 --> 01:47:54,760
+uh this is a physics notation and we'll
+
+2306
+01:47:52,320 --> 01:47:59,200
+use it. And uh
+
+2307
+01:47:54,760 --> 01:48:02,840
+our um state up here, so um this state
+
+2308
+01:47:59,200 --> 01:48:05,760
+here would also have some name. Um,
+
+2309
+01:48:02,840 --> 01:48:09,120
+what we often use is some Greek symbols,
+
+2310
+01:48:05,760 --> 01:48:12,840
+and uh this would be just some uh psi
+
+2311
+01:48:09,120 --> 01:48:12,840
+ket. So, uh
+
+2312
+01:48:15,720 --> 01:48:23,240
+So, the ket for the vector, and this uh
+
+2313
+01:48:19,000 --> 01:48:27,480
+Greek uh character. Um, and this one has
+
+2314
+01:48:23,240 --> 01:48:29,960
+n entries, and this is ultimately a
+
+2315
+01:48:27,480 --> 01:48:31,640
+linear combination
+
+2316
+01:48:29,960 --> 01:48:33,760
+of uh
+
+2317
+01:48:31,640 --> 01:48:37,520
+of something, as we will see.
+
+2318
+01:48:33,760 --> 01:48:40,240
+And for this, we need n basic states.
+
+2319
+01:48:37,520 --> 01:48:41,000
+And we'll have basic states
+
+2320
+01:48:40,240 --> 01:48:44,760
+uh
+
+2321
+01:48:41,000 --> 01:48:48,800
+that I'll write down. We have an x0 ket,
+
+2322
+01:48:44,760 --> 01:48:53,120
+and the x0 ket um will look as something
+
+2323
+01:48:48,800 --> 01:48:56,520
+like this, so it's a 1 0
+
+2324
+01:48:53,120 --> 01:48:59,040
+0, and it's a Actually, a column vector,
+
+2325
+01:48:56,520 --> 01:49:00,960
+but I'll just write it as a row vector.
+
+2326
+01:48:59,040 --> 01:49:04,400
+So, this is just a 1 in the first
+
+2327
+01:49:00,960 --> 01:49:05,360
+dimension, and then all 0. Uh then we
+
+2328
+01:49:04,400 --> 01:49:12,720
+have a
+
+2329
+01:49:05,360 --> 01:49:12,720
+x1 ket, which is 0 1 0,
+
+2330
+01:49:14,160 --> 01:49:22,520
+and so forth. And uh we will have uh xn
+
+2331
+01:49:19,880 --> 01:49:26,440
+- 1 cat
+
+2332
+01:49:22,520 --> 01:49:26,440
+which is just
+
+2333
+01:49:26,600 --> 01:49:31,560
+all zeros
+
+2334
+01:49:28,840 --> 01:49:33,600
+and then a one. So, these are these
+
+2335
+01:49:31,560 --> 01:49:36,560
+basic states
+
+2336
+01:49:33,600 --> 01:49:39,400
+that we use now.
+
+2337
+01:49:36,560 --> 01:49:42,240
+We could use other ones, too, but here
+
+2338
+01:49:39,400 --> 01:49:44,200
+we probably just use the most simple
+
+2339
+01:49:42,240 --> 01:49:49,440
+ones. And
+
+2340
+01:49:44,200 --> 01:49:52,600
+so, if we have our psi cat up here, we
+
+2341
+01:49:49,440 --> 01:49:56,760
+will see how we can actually describe
+
+2342
+01:49:52,600 --> 01:50:00,760
+this psi cat now in terms of these basic
+
+2343
+01:49:56,760 --> 01:50:03,120
+states. And for that, we will have a
+
+2344
+01:50:00,760 --> 01:50:05,280
+linear combination.
+
+2345
+01:50:03,120 --> 01:50:07,200
+So, we'll have a
+
+2346
+01:50:05,280 --> 01:50:10,200
+linear
+
+2347
+01:50:07,200 --> 01:50:10,200
+combination.
+
+2348
+01:50:12,480 --> 01:50:17,240
+And we say our psi cat
+
+2349
+01:50:15,720 --> 01:50:19,000
+is
+
+2350
+01:50:17,240 --> 01:50:21,720
+we have
+
+2351
+01:50:19,000 --> 01:50:23,240
+the x0 cat.
+
+2352
+01:50:21,720 --> 01:50:26,320
+We have the
+
+2353
+01:50:23,240 --> 01:50:26,320
+x1 cat.
+
+2354
+01:50:26,760 --> 01:50:33,000
+Plus, we have our xn
+
+2355
+01:50:30,800 --> 01:50:34,240
+- 1 cat.
+
+2356
+01:50:33,000 --> 01:50:36,440
+And
+
+2357
+01:50:34,240 --> 01:50:38,920
+these are just these vectors I had drawn
+
+2358
+01:50:36,440 --> 01:50:44,760
+here. And then we had still these
+
+2359
+01:50:38,920 --> 01:50:44,760
+entries c0, c1, z0,
+
+2360
+01:50:45,800 --> 01:50:50,760
+z1, and here
+
+2361
+01:50:48,360 --> 01:50:53,080
+cn - 1.
+
+2362
+01:50:50,760 --> 01:50:58,600
+And these are known
+
+2363
+01:50:53,080 --> 01:50:58,600
+as the so-called complex amplitudes
+
+2364
+01:51:01,000 --> 01:51:06,280
+or complex
+
+2365
+01:51:03,120 --> 01:51:09,040
+probability amplitudes
+
+2366
+01:51:06,280 --> 01:51:10,760
+in this superposition because we have n
+
+2367
+01:51:09,040 --> 01:51:14,520
+dimensions here.
+
+2368
+01:51:10,760 --> 01:51:17,560
+And our particle or our
+
+2369
+01:51:14,520 --> 01:51:20,840
+state our particle would be in each of
+
+2370
+01:51:17,560 --> 01:51:22,920
+these basic states at the same time at
+
+2371
+01:51:20,840 --> 01:51:25,960
+least for the ones that have a
+
+2372
+01:51:22,920 --> 01:51:28,240
+amplitude greater than zero and or
+
+2373
+01:51:25,960 --> 01:51:29,520
+different to zero
+
+2374
+01:51:28,240 --> 01:51:32,840
+and
+
+2375
+01:51:29,520 --> 01:51:35,280
+how much it would be into that that's
+
+2376
+01:51:32,840 --> 01:51:37,720
+what you can imagine with these complex
+
+2377
+01:51:35,280 --> 01:51:41,640
+amplitudes. So
+
+2378
+01:51:37,720 --> 01:51:42,760
+that's why this definition of our side
+
+2379
+01:51:41,640 --> 01:51:46,920
+cat
+
+2380
+01:51:42,760 --> 01:51:53,880
+is just equivalent to what we had before
+
+2381
+01:51:46,920 --> 01:51:53,880
+in which we had the C0, C1 and CN-1.
+
+2382
+01:51:56,160 --> 01:52:03,480
+And here I wrote row vector but it's
+
+2383
+01:52:00,000 --> 01:52:04,880
+it's transposed and this is again I've
+
+2384
+01:52:03,480 --> 01:52:07,880
+just mentioned the term it's a
+
+2385
+01:52:04,880 --> 01:52:07,880
+superposition.
+
+2386
+01:52:08,720 --> 01:52:14,440
+So the particle is not
+
+2387
+01:52:12,200 --> 01:52:16,720
+exclusively at one position with a
+
+2388
+01:52:14,440 --> 01:52:18,400
+probability but rather it's
+
+2389
+01:52:16,720 --> 01:52:22,040
+simultaneously
+
+2390
+01:52:18,400 --> 01:52:23,960
+in all of these locations with a certain
+
+2391
+01:52:22,040 --> 01:52:26,720
+amplitude and this amplitude will be
+
+2392
+01:52:23,960 --> 01:52:29,320
+important to measuring the particle with
+
+2393
+01:52:26,720 --> 01:52:33,000
+a probability but measurements will come
+
+2394
+01:52:29,320 --> 01:52:37,120
+later and again all of these
+
+2395
+01:52:33,000 --> 01:52:40,600
+are complex numbers maybe just
+
+2396
+01:52:37,120 --> 01:52:42,320
+confirm that you got this definition and
+
+2397
+01:52:40,600 --> 01:52:44,240
+that we can build
+
+2398
+01:52:42,320 --> 01:52:46,760
+our
+
+2399
+01:52:44,240 --> 01:52:50,560
+our state side cat
+
+2400
+01:52:46,760 --> 01:52:51,920
+as a linear combination of these basic
+
+2401
+01:52:50,560 --> 01:52:54,160
+states
+
+2402
+01:52:51,920 --> 01:52:56,720
+obviously there are certain conditions
+
+2403
+01:52:54,160 --> 01:53:00,480
+for the basic states that they need to
+
+2404
+01:52:56,720 --> 01:53:03,560
+be orthogonal and that basis here is
+
+2405
+01:53:00,480 --> 01:53:04,640
+orthonormal but you probably heard that
+
+2406
+01:53:03,560 --> 01:53:06,520
+kind of
+
+2407
+01:53:04,640 --> 01:53:09,880
+these words before in your introduction
+
+2408
+01:53:06,520 --> 01:53:11,920
+to linear algebra, so that means
+
+2409
+01:53:09,880 --> 01:53:14,120
+um that these basic states are all
+
+2410
+01:53:11,920 --> 01:53:17,000
+orthogonal to each other, but that's
+
+2411
+01:53:14,120 --> 01:53:18,320
+what you saw in your intro to linear
+
+2412
+01:53:17,000 --> 01:53:20,120
+algebra.
+
+2413
+01:53:18,320 --> 01:53:21,400
+Um then
+
+2414
+01:53:20,120 --> 01:53:24,880
+we
+
+2415
+01:53:21,400 --> 01:53:27,240
+can also calculate a probability.
+
+2416
+01:53:24,880 --> 01:53:31,520
+Um so we could calculate and I'll first
+
+2417
+01:53:27,240 --> 01:53:34,120
+write it down, explain what P X I is. Um
+
+2418
+01:53:31,520 --> 01:53:35,760
+P X I so we have
+
+2419
+01:53:34,120 --> 01:53:38,720
+um
+
+2420
+01:53:35,760 --> 01:53:41,640
+like what is the the probability
+
+2421
+01:53:38,720 --> 01:53:44,800
+that we find the particle or observe the
+
+2422
+01:53:41,640 --> 01:53:47,560
+particle after measurement.
+
+2423
+01:53:44,800 --> 01:53:50,040
+Um I'll get back to the the measurement
+
+2424
+01:53:47,560 --> 01:53:55,120
+in a moment, um but that we find a
+
+2425
+01:53:50,040 --> 01:53:58,360
+particle in position X I. So X zero
+
+2426
+01:53:55,120 --> 01:54:00,120
+would refer to position zero, one, and C
+
+2427
+01:53:58,360 --> 01:54:03,720
+N minus one.
+
+2428
+01:54:00,120 --> 01:54:05,880
+Um what I need to calculate is
+
+2429
+01:54:03,720 --> 01:54:08,560
+the corresponding
+
+2430
+01:54:05,880 --> 01:54:14,000
+I need to take the corresponding
+
+2431
+01:54:08,560 --> 01:54:15,280
+um complex amplitude C I
+
+2432
+01:54:14,000 --> 01:54:18,120
+and
+
+2433
+01:54:15,280 --> 01:54:20,280
+um square its modulus.
+
+2434
+01:54:18,120 --> 01:54:22,640
+That's something I had briefly mentioned
+
+2435
+01:54:20,280 --> 01:54:24,640
+in the previous chapter with quantum
+
+2436
+01:54:22,640 --> 01:54:29,560
+systems already,
+
+2437
+01:54:24,640 --> 01:54:32,320
+but it's not that easy because
+
+2438
+01:54:29,560 --> 01:54:35,000
+we've always assumed the system or or
+
+2439
+01:54:32,320 --> 01:54:38,200
+the state would be normalized, but the
+
+2440
+01:54:35,000 --> 01:54:40,280
+state is not normalized at the moment uh
+
+2441
+01:54:38,200 --> 01:54:42,400
+necessarily. We will soon assume it's
+
+2442
+01:54:40,280 --> 01:54:46,240
+normalized, so I need to divide it by
+
+2443
+01:54:42,400 --> 01:54:47,400
+something, and I actually need to divide
+
+2444
+01:54:46,240 --> 01:54:50,560
+it
+
+2445
+01:54:47,400 --> 01:54:51,720
+by the modulus squared
+
+2446
+01:54:50,560 --> 01:54:55,000
+of
+
+2447
+01:54:51,720 --> 01:54:57,680
+my psi ket. So psi ket is the whole
+
+2448
+01:54:55,000 --> 01:55:00,320
+state. You could also imagine this as
+
+2449
+01:54:57,680 --> 01:55:04,520
+the whole vector here.
+
+2450
+01:55:00,320 --> 01:55:08,200
+Um and what I need to do is I take
+
+2451
+01:55:04,520 --> 01:55:11,320
+the probability CI modulus squared and
+
+2452
+01:55:08,200 --> 01:55:13,640
+divide it by the modulus um, or by that
+
+2453
+01:55:11,320 --> 01:55:18,280
+the not a modulus squared of the uh,
+
+2454
+01:55:13,640 --> 01:55:20,920
+squared norm of the vector. So, this
+
+2455
+01:55:18,280 --> 01:55:23,640
+sign here is the norm or the length of
+
+2456
+01:55:20,920 --> 01:55:25,720
+the vector, which are all the entries,
+
+2457
+01:55:23,640 --> 01:55:28,640
+and that one squared.
+
+2458
+01:55:25,720 --> 01:55:31,480
+We'll see an example very, very soon to
+
+2459
+01:55:28,640 --> 01:55:34,200
+make this more um,
+
+2460
+01:55:31,480 --> 01:55:37,960
+obvious to calculate this.
+
+2461
+01:55:34,200 --> 01:55:37,960
+Um, and
+
+2462
+01:55:38,240 --> 01:55:43,120
+then
+
+2463
+01:55:40,240 --> 01:55:45,680
+we would observe
+
+2464
+01:55:43,120 --> 01:55:46,320
+when we calculate this,
+
+2465
+01:55:45,680 --> 01:55:48,840
+um,
+
+2466
+01:55:46,320 --> 01:55:53,160
+we will see that this
+
+2467
+01:55:48,840 --> 01:55:56,640
+probability P of XI
+
+2468
+01:55:53,160 --> 01:56:00,040
+is always between 0 and 1, concretely
+
+2469
+01:55:56,640 --> 01:56:02,240
+greater than or equal to 0 and less than
+
+2470
+01:56:00,040 --> 01:56:04,680
+or equal to 1. So, this will be
+
+2471
+01:56:02,240 --> 01:56:07,200
+ultimately a probability
+
+2472
+01:56:04,680 --> 01:56:09,400
+um, after measurement. So, when we have
+
+2473
+01:56:07,200 --> 01:56:11,400
+a quantum state,
+
+2474
+01:56:09,400 --> 01:56:13,320
+the particle can is in all of the
+
+2475
+01:56:11,400 --> 01:56:15,640
+positions at the same time, but when we
+
+2476
+01:56:13,320 --> 01:56:18,680
+measure, the particle will ultimately be
+
+2477
+01:56:15,640 --> 01:56:21,920
+detected in one of these positions,
+
+2478
+01:56:18,680 --> 01:56:24,680
+and it will be found in position XI with
+
+2479
+01:56:21,920 --> 01:56:26,280
+that probability. And we may have to
+
+2480
+01:56:24,680 --> 01:56:28,520
+normalize it.
+
+2481
+01:56:26,280 --> 01:56:31,080
+And this is sometimes also visualized
+
+2482
+01:56:28,520 --> 01:56:33,880
+with in a way [snorts] so measurement
+
+2483
+01:56:31,080 --> 01:56:35,640
+here, so we have the psi cat,
+
+2484
+01:56:33,880 --> 01:56:38,800
+and
+
+2485
+01:56:35,640 --> 01:56:40,280
+we would detect it in one of these basic
+
+2486
+01:56:38,800 --> 01:56:43,080
+states
+
+2487
+01:56:40,280 --> 01:56:44,800
+because, um, each position is linked to
+
+2488
+01:56:43,080 --> 01:56:47,160
+a basic state,
+
+2489
+01:56:44,800 --> 01:56:50,520
+and when you see something like this
+
+2490
+01:56:47,160 --> 01:56:50,520
+wiggly line,
+
+2491
+01:56:50,800 --> 01:56:54,840
+that means measurement. So, I'll write
+
+2492
+01:56:53,480 --> 01:56:56,920
+this here,
+
+2493
+01:56:54,840 --> 01:56:58,880
+measurement.
+
+2494
+01:56:56,920 --> 01:57:01,080
+How measurement works exactly we will
+
+2495
+01:56:58,880 --> 01:57:03,080
+see. uh, Um measurement from the
+
+2496
+01:57:01,080 --> 01:57:06,080
+computing perspective would be you have
+
+2497
+01:57:03,080 --> 01:57:09,320
+a qubit and a qubit has a superposition
+
+2498
+01:57:06,080 --> 01:57:11,760
+in zero and one uh with certain
+
+2499
+01:57:09,320 --> 01:57:16,240
+probability amplitudes, but ultimately
+
+2500
+01:57:11,760 --> 01:57:17,520
+you need to measure and find out if the
+
+2501
+01:57:16,240 --> 01:57:21,160
+um
+
+2502
+01:57:17,520 --> 01:57:23,640
+quantum state collapses to zero or one
+
+2503
+01:57:21,160 --> 01:57:25,800
+and that would be a measurement.
+
+2504
+01:57:23,640 --> 01:57:28,240
+We'll see more of this in the
+
+2505
+01:57:25,800 --> 01:57:30,360
+in in this chapter as well as uh next
+
+2506
+01:57:28,240 --> 01:57:32,200
+week. But this is the visualization of a
+
+2507
+01:57:30,360 --> 01:57:34,960
+measurement.
+
+2508
+01:57:32,200 --> 01:57:38,080
+And now we can
+
+2509
+01:57:34,960 --> 01:57:42,160
+do some examples together. So we assume
+
+2510
+01:57:38,080 --> 01:57:42,160
+we have four points.
+
+2511
+01:57:43,000 --> 01:57:54,560
+So we have four points uh uh
+
+2512
+01:57:46,720 --> 01:57:59,080
+which are X0, X1, X2, and X3.
+
+2513
+01:57:54,560 --> 01:58:00,560
+And we have a state that is called psi
+
+2514
+01:57:59,080 --> 01:58:02,240
+ket
+
+2515
+01:58:00,560 --> 01:58:07,560
+and
+
+2516
+01:58:02,240 --> 01:58:09,560
+has four complex entries -3, -i,
+
+2517
+01:58:07,560 --> 01:58:12,240
+-2i,
+
+2518
+01:58:09,560 --> 01:58:16,120
+i, and 2.
+
+2519
+01:58:12,240 --> 01:58:17,720
+And what I want you to calculate is the
+
+2520
+01:58:16,120 --> 01:58:20,440
+norm.
+
+2521
+01:58:17,720 --> 01:58:21,160
+So the length of this vector
+
+2522
+01:58:20,440 --> 01:58:24,240
+um
+
+2523
+01:58:21,160 --> 01:58:26,960
+cuz remember we need this part now. We
+
+2524
+01:58:24,240 --> 01:58:26,960
+need to
+
+2525
+01:58:27,320 --> 01:58:31,280
+Maybe in blue.
+
+2526
+01:58:29,000 --> 01:58:33,560
+Um just the norm for now. We don't
+
+2527
+01:58:31,280 --> 01:58:36,000
+square the norm yet, but I want the norm
+
+2528
+01:58:33,560 --> 01:58:37,560
+of the vector. So that's just the length
+
+2529
+01:58:36,000 --> 01:58:41,480
+of the vector.
+
+2530
+01:58:37,560 --> 01:58:43,680
+Um and this time it's complex entries.
+
+2531
+01:58:41,480 --> 01:58:45,400
+So psi ket
+
+2532
+01:58:43,680 --> 01:58:49,000
+and the norm.
+
+2533
+01:58:45,400 --> 01:58:51,160
+And what I want Well, I'll do the first
+
+2534
+01:58:49,000 --> 01:58:52,360
+example with you.
+
+2535
+01:58:51,160 --> 01:58:54,280
+Um
+
+2536
+01:58:52,360 --> 01:58:55,800
+so
+
+2537
+01:58:54,280 --> 01:58:58,720
+what we need
+
+2538
+01:58:55,800 --> 01:59:01,560
+if this was a vector with real values,
+
+2539
+01:58:58,720 --> 01:59:03,280
+we would have to square each entry and
+
+2540
+01:59:01,560 --> 01:59:06,000
+sum them together
+
+2541
+01:59:03,280 --> 01:59:08,200
+and calculate the square root.
+
+2542
+01:59:06,000 --> 01:59:10,680
+Who agrees with that? So, the norm of
+
+2543
+01:59:08,200 --> 01:59:12,480
+the vector means square each entry, sum
+
+2544
+01:59:10,680 --> 01:59:14,840
+these squares together
+
+2545
+01:59:12,480 --> 01:59:16,200
+and then the square root. Who So, I see
+
+2546
+01:59:14,840 --> 01:59:18,560
+agreement.
+
+2547
+01:59:16,200 --> 01:59:20,600
+Now, it's a little bit more complex cuz
+
+2548
+01:59:18,560 --> 01:59:21,280
+it's complex numbers.
+
+2549
+01:59:20,600 --> 01:59:22,440
+Um
+
+2550
+01:59:21,280 --> 01:59:24,640
+but
+
+2551
+01:59:22,440 --> 01:59:28,920
+we'll see this. So, I have the first
+
+2552
+01:59:24,640 --> 01:59:31,720
+entry, which is -3 - I.
+
+2553
+01:59:28,920 --> 01:59:34,360
+I take the modulus squared and that's
+
+2554
+01:59:31,720 --> 01:59:36,680
+why maybe the norm I highlight in green
+
+2555
+01:59:34,360 --> 01:59:40,880
+cuz the norm is the vector
+
+2556
+01:59:36,680 --> 01:59:44,560
+but here in blue, this is the modulus.
+
+2557
+01:59:40,880 --> 01:59:46,120
+So, I'll just write this here, the norm
+
+2558
+01:59:44,560 --> 01:59:48,200
+and this is the
+
+2559
+01:59:46,120 --> 01:59:50,680
+modulus.
+
+2560
+01:59:48,200 --> 01:59:53,400
+Um, squared. So, it's two different
+
+2561
+01:59:50,680 --> 01:59:54,440
+things even though we have the same
+
+2562
+01:59:53,400 --> 01:59:55,080
+um
+
+2563
+01:59:54,440 --> 01:59:57,760
+uh
+
+2564
+01:59:55,080 --> 02:00:00,760
+the same symbol. So, this is the first
+
+2565
+01:59:57,760 --> 02:00:02,520
+entry, then -2i
+
+2566
+02:00:00,760 --> 02:00:06,920
+squared
+
+2567
+02:00:02,520 --> 02:00:08,840
+plus the modulus of i squared
+
+2568
+02:00:06,920 --> 02:00:12,640
+or the modulus of i and we square the
+
+2569
+02:00:08,840 --> 02:00:16,040
+modulus plus two squared.
+
+2570
+02:00:12,640 --> 02:00:16,040
+I'll just highlight this.
+
+2571
+02:00:16,360 --> 02:00:21,440
+And what I want from you is you all know
+
+2572
+02:00:18,680 --> 02:00:25,640
+how to calculate a modulus
+
+2573
+02:00:21,440 --> 02:00:28,360
+um of a complex number. Maybe you can um
+
+2574
+02:00:25,640 --> 02:00:30,000
+help me with calculating this norm of
+
+2575
+02:00:28,360 --> 02:00:32,000
+this vector
+
+2576
+02:00:30,000 --> 02:00:35,160
+and then we'll see whether you got the
+
+2577
+02:00:32,000 --> 02:00:36,760
+right numbers or not.
+
+2578
+02:00:35,160 --> 02:00:40,720
+But we've seen
+
+2579
+02:00:36,760 --> 02:00:43,240
+all of this already before.
+
+2580
+02:00:40,720 --> 02:00:45,240
+That's just little bit more than before,
+
+2581
+02:00:43,240 --> 02:00:48,080
+but it's not that difficult. And if you
+
+2582
+02:00:45,240 --> 02:00:51,080
+have a guess of this,
+
+2583
+02:00:48,080 --> 02:00:53,640
+or where your suggestion
+
+2584
+02:00:51,080 --> 02:00:56,000
+what this square root would be, let us
+
+2585
+02:00:53,640 --> 02:00:56,000
+know.
+
+2586
+02:01:28,000 --> 02:01:31,800
+So,
+
+2587
+02:01:29,280 --> 02:01:31,800
+maybe
+
+2588
+02:01:33,560 --> 02:01:39,040
+Someone says approximately 4.
+
+2589
+02:01:36,880 --> 02:01:42,800
+36. Yes.
+
+2590
+02:01:39,040 --> 02:01:46,200
+Let's do it together. So, um
+
+2591
+02:01:42,800 --> 02:01:49,040
+the first one, one more, and so forth.
+
+2592
+02:01:46,200 --> 02:01:51,440
+So, it's the square root. This is then
+
+2593
+02:01:49,040 --> 02:01:55,960
+10 plus
+
+2594
+02:01:51,440 --> 02:01:58,640
+4 plus 1 plus 4.
+
+2595
+02:01:55,960 --> 02:01:59,920
+So, this is the square root
+
+2596
+02:01:58,640 --> 02:02:04,480
+of
+
+2597
+02:01:59,920 --> 02:02:04,480
+19, if I'm not mistaken.
+
+2598
+02:02:04,920 --> 02:02:09,080
+Um
+
+2599
+02:02:06,280 --> 02:02:09,080
+So,
+
+2600
+02:02:10,920 --> 02:02:16,080
+and this is something like,
+
+2601
+02:02:13,480 --> 02:02:20,640
+just to write it out,
+
+2602
+02:02:16,080 --> 02:02:20,640
+uh this is approximately 4.3589,
+
+2603
+02:02:21,520 --> 02:02:25,800
+or something like that.
+
+2604
+02:02:23,600 --> 02:02:27,880
+Um
+
+2605
+02:02:25,800 --> 02:02:30,560
+So,
+
+2606
+02:02:27,880 --> 02:02:34,280
+what we wanted to do was actually, we
+
+2607
+02:02:30,560 --> 02:02:38,600
+want to know what's the probability
+
+2608
+02:02:34,280 --> 02:02:42,680
+of finding the particle in position X2.
+
+2609
+02:02:38,600 --> 02:02:46,800
+Remember, this is position. So, X0, X1,
+
+2610
+02:02:42,680 --> 02:02:48,880
+X2, X3. We want to find the particle or
+
+2611
+02:02:46,800 --> 02:02:51,440
+what's the probability of finding the
+
+2612
+02:02:48,880 --> 02:02:54,120
+particle at position X 2 after
+
+2613
+02:02:51,440 --> 02:02:58,800
+measurement. And for that, we need this
+
+2614
+02:02:54,120 --> 02:03:02,440
+formula up here, which was P of XI is
+
+2615
+02:02:58,800 --> 02:03:05,160
+the modulus of CI squared divided by the
+
+2616
+02:03:02,440 --> 02:03:05,720
+squared norm.
+
+2617
+02:03:05,160 --> 02:03:11,320
+Um
+
+2618
+02:03:05,720 --> 02:03:12,440
+So, we can try this. So, it's P
+
+2619
+02:03:11,320 --> 02:03:15,560
+of
+
+2620
+02:03:12,440 --> 02:03:19,160
+X 2 is
+
+2621
+02:03:15,560 --> 02:03:21,560
+we take the the entry was I
+
+2622
+02:03:19,160 --> 02:03:26,000
+it's modulus squared
+
+2623
+02:03:21,560 --> 02:03:30,440
+and divide this by the norm squared.
+
+2624
+02:03:26,000 --> 02:03:31,480
+Um so, the norm was 19 and we squared
+
+2625
+02:03:30,440 --> 02:03:35,640
+it.
+
+2626
+02:03:31,480 --> 02:03:41,080
+And then, this is 1 divided by 19.
+
+2627
+02:03:35,640 --> 02:03:41,080
+And uh this is approximately 0.0526.
+
+2628
+02:03:41,840 --> 02:03:49,400
+So, it's a chance of 5.2%
+
+2629
+02:03:46,040 --> 02:03:51,600
+to find the particle in X 2 after
+
+2630
+02:03:49,400 --> 02:03:55,560
+measurement.
+
+2631
+02:03:51,600 --> 02:03:55,560
+Are you all okay with this up to here?
+
+2632
+02:04:02,120 --> 02:04:08,480
+Looks good. Um actually, we want these
+
+2633
+02:04:06,000 --> 02:04:10,480
+these states to be normalized, but
+
+2634
+02:04:08,480 --> 02:04:12,000
+that's something we'll be seeing in a
+
+2635
+02:04:10,480 --> 02:04:15,560
+moment.
+
+2636
+02:04:12,000 --> 02:04:18,160
+Um I'll just switch to
+
+2637
+02:04:15,560 --> 02:04:20,280
+my slides.
+
+2638
+02:04:18,160 --> 02:04:22,760
+Um everything we have done is also here
+
+2639
+02:04:20,280 --> 02:04:25,800
+in the slides. We've seen the basic
+
+2640
+02:04:22,760 --> 02:04:28,560
+states, um the
+
+2641
+02:04:25,800 --> 02:04:30,640
+linear combination that I had written
+
+2642
+02:04:28,560 --> 02:04:33,320
+down, it's here.
+
+2643
+02:04:30,640 --> 02:04:36,200
+And we've discussed the superposition as
+
+2644
+02:04:33,320 --> 02:04:38,280
+well as this formula here.
+
+2645
+02:04:36,200 --> 02:04:41,640
+And this weekly line
+
+2646
+02:04:38,280 --> 02:04:44,480
+donates denotes measurement. So, I have
+
+2647
+02:04:41,640 --> 02:04:47,120
+my state and I would measure it in one
+
+2648
+02:04:44,480 --> 02:04:49,240
+of the basic states and it will always
+
+2649
+02:04:47,120 --> 02:04:51,640
+collapse to one of the basic states
+
+2650
+02:04:49,240 --> 02:04:55,360
+because these are the classic states.
+
+2651
+02:04:51,640 --> 02:04:57,720
+So, when a superposition collapses,
+
+2652
+02:04:55,360 --> 02:04:59,400
+we've seen this example here. I've just
+
+2653
+02:04:57,720 --> 02:05:02,800
+done it with you.
+
+2654
+02:04:59,400 --> 02:05:07,240
+What is the probability of finding
+
+2655
+02:05:02,800 --> 02:05:09,720
+the particle in this position X2 after
+
+2656
+02:05:07,240 --> 02:05:12,480
+measurement? Obviously, always after
+
+2657
+02:05:09,720 --> 02:05:14,760
+measurement, not while it's in a
+
+2658
+02:05:12,480 --> 02:05:17,120
+superposition cuz superposition means
+
+2659
+02:05:14,760 --> 02:05:19,840
+it's in all the states in all the basic
+
+2660
+02:05:17,120 --> 02:05:22,200
+states, all the positions at the same
+
+2661
+02:05:19,840 --> 02:05:25,480
+time. So, this would only mean
+
+2662
+02:05:22,200 --> 02:05:27,800
+observation after measurement. Uh there
+
+2663
+02:05:25,480 --> 02:05:28,600
+are a few more rules. So, remember such
+
+2664
+02:05:27,800 --> 02:05:32,400
+a
+
+2665
+02:05:28,600 --> 02:05:34,480
+such a cat. I know this cat notation
+
+2666
+02:05:32,400 --> 02:05:37,360
+may look confusing, but ultimately it's
+
+2667
+02:05:34,480 --> 02:05:39,640
+just a vector. And if I have two vectors
+
+2668
+02:05:37,360 --> 02:05:43,240
+of the same length, I can add the
+
+2669
+02:05:39,640 --> 02:05:46,840
+entries. So, if I have a psi cat and a
+
+2670
+02:05:43,240 --> 02:05:50,240
+psi prime cat, I can just add. So, I
+
+2671
+02:05:46,840 --> 02:05:54,480
+have psi cat and psi prime cat.
+
+2672
+02:05:50,240 --> 02:05:58,160
+Um I can add their complex amplitudes C0
+
+2673
+02:05:54,480 --> 02:06:00,040
+and C0 prime, which is then
+
+2674
+02:05:58,160 --> 02:06:01,720
+um the result.
+
+2675
+02:06:00,040 --> 02:06:03,440
+And
+
+2676
+02:06:01,720 --> 02:06:06,920
+here we just build this linear
+
+2677
+02:06:03,440 --> 02:06:09,080
+combination with the basic states. Where
+
+2678
+02:06:06,920 --> 02:06:13,080
+this is maybe more clear. The first
+
+2679
+02:06:09,080 --> 02:06:16,680
+entry is just C0 plus C0 cat. Uh sorry,
+
+2680
+02:06:13,080 --> 02:06:20,680
+C0 prime. And the last element is CN
+
+2681
+02:06:16,680 --> 02:06:23,520
+minus one from psi cat and CN minus one
+
+2682
+02:06:20,680 --> 02:06:25,600
+prime from psi cat
+
+2683
+02:06:23,520 --> 02:06:29,760
+uh or psi prime cat.
+
+2684
+02:06:25,600 --> 02:06:32,040
+Um I can also multiply such a cat with a
+
+2685
+02:06:29,760 --> 02:06:35,080
+some value Z.
+
+2686
+02:06:32,040 --> 02:06:37,800
+Um so, it's just um a linear or it's
+
+2687
+02:06:35,080 --> 02:06:40,040
+just a scalar multiplication
+
+2688
+02:06:37,800 --> 02:06:41,600
+and I multiply this value with every
+
+2689
+02:06:40,040 --> 02:06:44,000
+entry.
+
+2690
+02:06:41,600 --> 02:06:46,960
+The same here. If I take this, I
+
+2691
+02:06:44,000 --> 02:06:49,680
+multiply each entry with the same
+
+2692
+02:06:46,960 --> 02:06:51,800
+constant value. It's just a scalar
+
+2693
+02:06:49,680 --> 02:06:55,440
+multiplication.
+
+2694
+02:06:51,800 --> 02:06:59,160
+Um, I can also add two kets together
+
+2695
+02:06:55,440 --> 02:07:02,400
+um or just the same ket together. So,
+
+2696
+02:06:59,160 --> 02:07:05,840
+psi ket plus psi ket is two times psi
+
+2697
+02:07:02,400 --> 02:07:07,720
+ket and then I just have factor two in
+
+2698
+02:07:05,840 --> 02:07:09,440
+each of the entries.
+
+2699
+02:07:07,720 --> 02:07:11,960
+Um,
+
+2700
+02:07:09,440 --> 02:07:13,160
+ultimately
+
+2701
+02:07:11,960 --> 02:07:15,760
+the
+
+2702
+02:07:13,160 --> 02:07:17,360
+it shouldn't be very um complex to
+
+2703
+02:07:15,760 --> 02:07:18,360
+understand this.
+
+2704
+02:07:17,360 --> 02:07:21,520
+If
+
+2705
+02:07:18,360 --> 02:07:22,880
+I multiply my psi ket with a constant
+
+2706
+02:07:21,520 --> 02:07:24,920
+factor,
+
+2707
+02:07:22,880 --> 02:07:27,360
+this does not change any of the
+
+2708
+02:07:24,920 --> 02:07:30,000
+probabilities that we calculated here
+
+2709
+02:07:27,360 --> 02:07:32,720
+before. So, for example, if I multiply
+
+2710
+02:07:30,000 --> 02:07:35,240
+psi ket with two, each of the entries
+
+2711
+02:07:32,720 --> 02:07:38,120
+would be multiplied by two and this will
+
+2712
+02:07:35,240 --> 02:07:42,040
+not change this probability here because
+
+2713
+02:07:38,120 --> 02:07:44,760
+ultimately I divide by the by the
+
+2714
+02:07:42,040 --> 02:07:47,840
+squared norm of the vector and these
+
+2715
+02:07:44,760 --> 02:07:50,080
+probabilities will not change at all. If
+
+2716
+02:07:47,840 --> 02:07:52,840
+you want a formal proof, this is shown
+
+2717
+02:07:50,080 --> 02:07:54,640
+here that this would be the case.
+
+2718
+02:07:52,840 --> 02:07:57,200
+Um, but
+
+2719
+02:07:54,640 --> 02:08:01,120
+um you can study this at home for your
+
+2720
+02:07:57,200 --> 02:08:05,280
+revision or not. So, multiplying a ket
+
+2721
+02:08:01,120 --> 02:08:07,720
+by some scalar will always result in the
+
+2722
+02:08:05,280 --> 02:08:09,520
+same physical system
+
+2723
+02:08:07,720 --> 02:08:11,240
+and it will not change the
+
+2724
+02:08:09,520 --> 02:08:15,840
+probabilities.
+
+2725
+02:08:11,240 --> 02:08:19,920
+Ideally, however, we would have a state
+
+2726
+02:08:15,840 --> 02:08:22,320
+that is normalized. So, um
+
+2727
+02:08:19,920 --> 02:08:24,880
+I'll just go back to our formula that
+
+2728
+02:08:22,320 --> 02:08:27,960
+was key. So, this formula here,
+
+2729
+02:08:24,880 --> 02:08:30,640
+actually, if we had a normalized vector,
+
+2730
+02:08:27,960 --> 02:08:34,920
+meaning the norm is one of the whole
+
+2731
+02:08:30,640 --> 02:08:37,920
+cat, we could just make just eliminate
+
+2732
+02:08:34,920 --> 02:08:41,160
+the normalizer all together. So, what we
+
+2733
+02:08:37,920 --> 02:08:43,920
+would want is a normalized vector.
+
+2734
+02:08:41,160 --> 02:08:46,960
+How can I normalize a vector? I just
+
+2735
+02:08:43,920 --> 02:08:50,240
+take the vector and divide every entry
+
+2736
+02:08:46,960 --> 02:08:54,320
+by its norm, and then I have length one.
+
+2737
+02:08:50,240 --> 02:08:58,040
+And if I have done this, if I normalize
+
+2738
+02:08:54,320 --> 02:09:00,600
+the vector, this formula from before
+
+2739
+02:08:58,040 --> 02:09:02,560
+only takes the modulus squared,
+
+2740
+02:09:00,600 --> 02:09:06,600
+and I don't need
+
+2741
+02:09:02,560 --> 02:09:08,400
+to normalize in that formula anymore.
+
+2742
+02:09:06,600 --> 02:09:11,080
+And just to make this more clear, there
+
+2743
+02:09:08,400 --> 02:09:13,640
+will be one quick example of how this
+
+2744
+02:09:11,080 --> 02:09:13,640
+works.
+
+2745
+02:09:17,840 --> 02:09:20,000
+So,
+
+2746
+02:09:19,120 --> 02:09:21,400
+um
+
+2747
+02:09:20,000 --> 02:09:25,000
+we will
+
+2748
+02:09:21,400 --> 02:09:28,960
+ideally from now on always just work
+
+2749
+02:09:25,000 --> 02:09:30,360
+with normalized probabilities.
+
+2750
+02:09:28,960 --> 02:09:34,760
+Um
+
+2751
+02:09:30,360 --> 02:09:34,760
+imagine I have a psi cat,
+
+2752
+02:09:35,880 --> 02:09:41,240
+and the entries are
+
+2753
+02:09:38,920 --> 02:09:43,400
+2
+
+2754
+02:09:41,240 --> 02:09:48,200
+3i
+
+2755
+02:09:43,400 --> 02:09:48,200
+and 1 + 2i.
+
+2756
+02:09:48,920 --> 02:09:56,240
+What I want from you is the norm of my
+
+2757
+02:09:54,760 --> 02:09:58,160
+psi cat.
+
+2758
+02:09:56,240 --> 02:10:00,000
+You can quickly try to calculate the
+
+2759
+02:09:58,160 --> 02:10:03,280
+norm
+
+2760
+02:10:00,000 --> 02:10:03,280
+uh yourself.
+
+2761
+02:10:04,160 --> 02:10:08,360
+Or start with it. I'll
+
+2762
+02:10:06,560 --> 02:10:10,840
+It's in the slides, but maybe don't look
+
+2763
+02:10:08,360 --> 02:10:14,400
+it up. Just briefly
+
+2764
+02:10:10,840 --> 02:10:18,400
+try to do this for yourself.
+
+2765
+02:10:14,400 --> 02:10:22,400
+And then uh we can compare my solution
+
+2766
+02:10:18,400 --> 02:10:22,400
+with [clears throat] your solutions.
+
+2767
+02:10:22,920 --> 02:10:28,000
+Just what the norm of that vector would
+
+2768
+02:10:25,600 --> 02:10:28,000
+be.
+
+2769
+02:10:48,280 --> 02:10:53,640
+So, one student already sent his
+
+2770
+02:10:51,120 --> 02:10:55,840
+suggestion. We can see.
+
+2771
+02:10:53,640 --> 02:11:00,320
+So, it's
+
+2772
+02:10:55,840 --> 02:11:05,720
+we have the modulus of 2
+
+2773
+02:11:00,320 --> 02:11:07,280
+3i squared plus the modulus of i 1 + 2i
+
+2774
+02:11:05,720 --> 02:11:10,040
+squared.
+
+2775
+02:11:07,280 --> 02:11:14,440
+And that means it's
+
+2776
+02:11:10,040 --> 02:11:14,440
+um the first one is
+
+2777
+02:11:16,040 --> 02:11:22,040
+13
+
+2778
+02:11:17,880 --> 02:11:24,000
+plus five. So, the square root
+
+2779
+02:11:22,040 --> 02:11:25,520
+of 18.
+
+2780
+02:11:24,000 --> 02:11:28,520
+And that is
+
+2781
+02:11:25,520 --> 02:11:28,520
+approximately
+
+2782
+02:11:30,280 --> 02:11:33,280
+4.2426.
+
+2783
+02:11:33,960 --> 02:11:39,200
+So, what you suggested in the chat is
+
+2784
+02:11:36,560 --> 02:11:40,920
+correct. Thank you very much for all the
+
+2785
+02:11:39,200 --> 02:11:43,120
+contributions.
+
+2786
+02:11:40,920 --> 02:11:46,120
+And we could just normalize this whole
+
+2787
+02:11:43,120 --> 02:11:49,960
+thing. And then uh we could say, for
+
+2788
+02:11:46,120 --> 02:11:53,040
+example, uh the normalization would be
+
+2789
+02:11:49,960 --> 02:11:54,640
+uh 1 / So, I leave out the square root.
+
+2790
+02:11:53,040 --> 02:11:57,600
+I just use
+
+2791
+02:11:54,640 --> 02:12:00,000
+float numbers 4.
+
+2792
+02:11:57,600 --> 02:12:03,400
+2426.
+
+2793
+02:12:00,000 --> 02:12:05,280
+And we multiply this with the row vector
+
+2794
+02:12:03,400 --> 02:12:07,600
+transpose. So, I don't So, it's easier
+
+2795
+02:12:05,280 --> 02:12:11,800
+to write down a row vector here.
+
+2796
+02:12:07,600 --> 02:12:17,000
+So, it's minus uh 2 - 3i
+
+2797
+02:12:11,800 --> 02:12:21,000
+and 1 + 2i. And we multiply both entries
+
+2798
+02:12:17,000 --> 02:12:23,120
+with um 1 / this norm
+
+2799
+02:12:21,000 --> 02:12:26,120
+and that would be something like uh
+
+2800
+02:12:23,120 --> 02:12:26,120
+0.471
+
+2801
+02:12:28,000 --> 02:12:31,000
+0.707
+
+2802
+02:12:31,040 --> 02:12:37,360
+i and the next entry
+
+2803
+02:12:33,880 --> 02:12:37,360
+is 0.236
+
+2804
+02:12:39,560 --> 02:12:43,640
++ 0
+
+2805
+02:12:42,280 --> 02:12:45,800
+.
+
+2806
+02:12:43,640 --> 02:12:50,040
+47
+
+2807
+02:12:45,800 --> 02:12:53,640
+1 i something like this would be
+
+2808
+02:12:50,040 --> 02:12:53,640
+more or less normalized.
+
+2809
+02:12:54,560 --> 02:13:00,080
+So, um
+
+2810
+02:12:57,680 --> 02:13:02,400
+a few more notes
+
+2811
+02:13:00,080 --> 02:13:02,400
+um
+
+2812
+02:13:03,240 --> 02:13:07,880
+the example we have just done is also
+
+2813
+02:13:05,840 --> 02:13:11,360
+here in the slides.
+
+2814
+02:13:07,880 --> 02:13:13,560
+Um there are a few more concepts that
+
+2815
+02:13:11,360 --> 02:13:17,080
+you could learn about if you're super
+
+2816
+02:13:13,560 --> 02:13:19,240
+curious about quantum mechanics
+
+2817
+02:13:17,080 --> 02:13:21,080
+something called a spin which we are not
+
+2818
+02:13:19,240 --> 02:13:22,882
+discussing in the lecture, but if you're
+
+2819
+02:13:21,080 --> 02:13:22,920
+curious about spin
+
+2820
+02:13:22,882 --> 02:13:25,000
+>> [clears throat]
+
+2821
+02:13:22,920 --> 02:13:27,440
+>> there are few more slides that you could
+
+2822
+02:13:25,000 --> 02:13:29,960
+study. There's also more about the
+
+2823
+02:13:27,440 --> 02:13:32,320
+so-called Stern-Gerlach experiment in
+
+2824
+02:13:29,960 --> 02:13:33,760
+the book in case you want to study the
+
+2825
+02:13:32,320 --> 02:13:36,520
+spin.
+
+2826
+02:13:33,760 --> 02:13:38,640
+Um and uh
+
+2827
+02:13:36,520 --> 02:13:41,320
+there's there's also some example about
+
+2828
+02:13:38,640 --> 02:13:43,320
+spins which is not that important to the
+
+2829
+02:13:41,320 --> 02:13:46,880
+remainder of the course. So, this would
+
+2830
+02:13:43,320 --> 02:13:50,440
+be for the super curious of you.
+
+2831
+02:13:46,880 --> 02:13:52,960
+And as there is a cat, there is a bra
+
+2832
+02:13:50,440 --> 02:13:54,120
+and that bra is strongly related to the
+
+2833
+02:13:52,960 --> 02:13:56,200
+cat
+
+2834
+02:13:54,120 --> 02:13:58,960
+and if we have the cat and take the
+
+2835
+02:13:56,200 --> 02:14:00,360
+adjoint so the dagger, this would lead
+
+2836
+02:13:58,960 --> 02:14:03,120
+to the bra.
+
+2837
+02:14:00,360 --> 02:14:07,880
+But I think for today we have enough
+
+2838
+02:14:03,120 --> 02:14:10,440
+theory around systems and states. So, um
+
+2839
+02:14:07,880 --> 02:14:13,200
+your task would be to revise everything
+
+2840
+02:14:10,440 --> 02:14:15,640
+that we have done today until next week.
+
+2841
+02:14:13,200 --> 02:14:17,640
+If you're curious to read about spins
+
+2842
+02:14:15,640 --> 02:14:20,160
+and the Stern-Gerlach experiment, you're
+
+2843
+02:14:17,640 --> 02:14:23,400
+welcome to do so. You can find more
+
+2844
+02:14:20,160 --> 02:14:25,840
+information in a book. Uh next week, we
+
+2845
+02:14:23,400 --> 02:14:28,760
+we continue with states. We look at the
+
+2846
+02:14:25,840 --> 02:14:30,800
+difference between a bra and a ket and
+
+2847
+02:14:28,760 --> 02:14:33,920
+how they relate together.
+
+2848
+02:14:30,800 --> 02:14:37,040
+Um because when we put a bra and a ket
+
+2849
+02:14:33,920 --> 02:14:40,080
+together, we can actually describe uh
+
+2850
+02:14:37,040 --> 02:14:43,360
+state transitions within a quantum
+
+2851
+02:14:40,080 --> 02:14:45,720
+system well. Uh we'll describe this, and
+
+2852
+02:14:43,360 --> 02:14:48,880
+then we look a little bit into
+
+2853
+02:14:45,720 --> 02:14:53,200
+measurements and observables,
+
+2854
+02:14:48,880 --> 02:14:55,840
+um and as well as the dynamics of how a
+
+2855
+02:14:53,200 --> 02:14:58,880
+quantum system evolves. For this, we
+
+2856
+02:14:55,840 --> 02:15:01,880
+will need unitary matrices again, and
+
+2857
+02:14:58,880 --> 02:15:04,360
+then we will assemble quantum systems
+
+2858
+02:15:01,880 --> 02:15:06,680
+and look into so-called entangled
+
+2859
+02:15:04,360 --> 02:15:09,960
+states, which cannot be described
+
+2860
+02:15:06,680 --> 02:15:11,920
+through the tensor product. And then, we
+
+2861
+02:15:09,960 --> 02:15:14,720
+are done with the quantum theory. So, I
+
+2862
+02:15:11,920 --> 02:15:17,040
+think the lecture next week for quantum
+
+2863
+02:15:14,720 --> 02:15:18,160
+theory will maybe take an hour and a
+
+2864
+02:15:17,040 --> 02:15:22,000
+half
+
+2865
+02:15:18,160 --> 02:15:24,120
+um for those last few things, and then
+
+2866
+02:15:22,000 --> 02:15:26,880
+we have all the tools ready to start
+
+2867
+02:15:24,120 --> 02:15:29,960
+looking into architecture and how to use
+
+2868
+02:15:26,880 --> 02:15:31,920
+these concepts for computation. So, most
+
+2869
+02:15:29,960 --> 02:15:34,160
+of the theory is done by now, but you
+
+2870
+02:15:31,920 --> 02:15:36,080
+should or at least the quantum theory,
+
+2871
+02:15:34,160 --> 02:15:39,200
+but you should make sure you're familiar
+
+2872
+02:15:36,080 --> 02:15:41,360
+with everything we have done up to here.
+
+2873
+02:15:39,200 --> 02:15:43,480
+Are there any questions? If so, maybe
+
+2874
+02:15:41,360 --> 02:15:45,440
+raise your hand.
+
+2875
+02:15:43,480 --> 02:15:47,880
+Here in the session that I can wait for
+
+2876
+02:15:45,440 --> 02:15:47,880
+you.
+
+2877
+02:15:48,680 --> 02:15:52,360
+Um I think none of this is super
+
+2878
+02:15:50,280 --> 02:15:54,520
+difficult. It's mainly just complex
+
+2879
+02:15:52,360 --> 02:15:56,240
+linear algebra, and that's why I like
+
+2880
+02:15:54,520 --> 02:15:58,720
+the quantum computing for computer
+
+2881
+02:15:56,240 --> 02:16:00,440
+scientists book cuz
+
+2882
+02:15:58,720 --> 02:16:02,640
+if you look into physics literature,
+
+2883
+02:16:00,440 --> 02:16:04,000
+describing all of this becomes way more
+
+2884
+02:16:02,640 --> 02:16:05,760
+complex
+
+2885
+02:16:04,000 --> 02:16:08,000
+than it actually is. And with our
+
+2886
+02:16:05,760 --> 02:16:10,960
+complex linear algebra approach, it's
+
+2887
+02:16:08,000 --> 02:16:14,160
+fine. So, next week we finish states
+
+2888
+02:16:10,960 --> 02:16:16,800
+and we look a bit into observables and
+
+2889
+02:16:14,160 --> 02:16:18,680
+measuring and dynamics and this other
+
+2890
+02:16:16,800 --> 02:16:21,280
+stuff, but this will maybe take you all
+
+2891
+02:16:18,680 --> 02:16:24,040
+like an hour and a half at the most
+
+2892
+02:16:21,280 --> 02:16:26,280
+and then we can start doing computing.
+
+2893
+02:16:24,040 --> 02:16:29,280
+Since there are no questions, uh I wish
+
+2894
+02:16:26,280 --> 02:16:33,440
+you a great weekend and uh enjoy your
+
+2895
+02:16:29,280 --> 02:16:33,440
+revision and see you next week. Bye-bye.
