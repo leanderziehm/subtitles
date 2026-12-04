@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Search and download subtitle files">
+<title>Subtitle Library</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: system-ui, sans-serif;
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #94a3b8;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.search-box:focus {
+    border-color: #3b82f6;
+}
+
+.status {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.file-list {
+    display: grid;
+    gap: 12px;
+}
+
+.file {
+    padding: 18px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.file-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.file-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+    background: #334155;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+a:hover {
+    background: #475569;
+}
+
+.download {
+    background: #2563eb;
+}
+
+.download:hover {
+    background: #1d4ed8;
+}
+
+.preview {
+    margin-top: 15px;
+    padding: 12px;
+    background: #0f172a;
+    border-radius: 7px;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+mark {
+    background: #854d0e;
+    color: #fef08a;
+    border-radius: 3px;
+}
+
+.empty {
+    padding: 30px;
+    text-align: center;
+    background: #1e293b;
+    border-radius: 10px;
+    color: #94a3b8;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 550px) {
+    .file-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .actions {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Subtitle Library</h1>
+
+    <p class="subtitle">
+        Search through subtitle files and download what you need.
+    </p>
+
+    <input
+        type="search"
+        id="search"
+        class="search-box"
+        placeholder="Search subtitles by keyword..."
+        autocomplete="off"
+    >
+
+    <div class="status" id="status">
+        Loading subtitle files...
+    </div>
+
+    <div class="file-list" id="fileList"></div>
+
+    <p class="footer">
+        Subtitle Library · Static File Index
+    </p>
+
+</div>
+
+<script>
+const fileList = document.getElementById("fileList");
+const search = document.getElementById("search");
+const status = document.getElementById("status");
+
+let subtitles = [];
+
+// Fetch all subtitle files on startup
+async function loadFiles() {
+
+    try {
+
+        const response = await fetch("files.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load files.json");
+        }
+
+        const filenames = await response.json();
+
+        status.textContent = "Fetching subtitle contents...";
+
+        const results = await Promise.all(
+            filenames.map(async filename => {
+
+                try {
+
+                    const response = await fetch(
+                        "subtitles/" + encodeURIComponent(filename)
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("File not found");
+                    }
+
+                    const content = await response.text();
+
+                    return {
+                        filename,
+                        content
+                    };
+
+                } catch (error) {
+
+                    console.warn("Could not load:", filename);
+
+                    return null;
+                }
+            })
+        );
+
+        subtitles = results.filter(Boolean);
+
+        renderFiles();
+
+    } catch (error) {
+
+        status.textContent = "Error loading subtitle library.";
+
+        console.error(error);
+    }
+}
+
+
+// Highlight search keywords safely
+function highlight(text, keyword) {
+
+    if (!keyword.trim()) {
+        return escapeHTML(text);
+    }
+
+    const escaped = escapeHTML(text);
+    const words = keyword.trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+    const pattern = new RegExp(
+        "(" + words.map(escapeRegex).join("|") + ")",
+        "gi"
+    );
+
+    return escaped.replace(
+        pattern,
+        "<mark>$1</mark>"
+    );
+}
+
+function escapeRegex(text) {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+
+// Search and display matching subtitle files
+function renderFiles() {
+
+    const keyword = search.value.trim().toLowerCase();
+
+    const matches = subtitles.filter(file => {
+
+        return (
+            file.filename.toLowerCase().includes(keyword) ||
+            file.content.toLowerCase().includes(keyword)
+        );
+
+    });
+
+    status.textContent =
+        `Showing ${matches.length} of ${subtitles.length} subtitle files`;
+
+    fileList.innerHTML = "";
+
+    if (matches.length === 0) {
+
+        fileList.innerHTML = `
+            <div class="empty">
+                No matching subtitles found.
+            </div>
+        `;
+
+        return;
+    }
+
+    matches.forEach(file => {
+
+        const item = document.createElement("div");
+        item.className = "file";
+
+        const header = document.createElement("div");
+        header.className = "file-header";
+
+        const name = document.createElement("span");
+        name.className = "file-name";
+        name.textContent = file.filename;
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+
+        const view = document.createElement("a");
+        view.href = "subtitles/" + encodeURIComponent(file.filename);
+        view.target = "_blank";
+        view.rel = "noopener";
+        view.textContent = "View";
+
+        const download = document.createElement("a");
+        download.href = view.href;
+        download.download = file.filename;
+        download.className = "download";
+        download.textContent = "Download";
+
+        actions.appendChild(view);
+        actions.appendChild(download);
+
+        header.appendChild(name);
+        header.appendChild(actions);
+
+        item.appendChild(header);
+
+        // Show matching preview
+        if (keyword) {
+
+            const preview = document.createElement("div");
+            preview.className = "preview";
+
+            const index = file.content.toLowerCase().indexOf(keyword);
+
+            let start = Math.max(0, index - 100);
+            let end = Math.min(
+                file.content.length,
+                index + keyword.length + 150
+            );
+
+            let text = file.content.substring(start, end);
+
+            if (start > 0) text = "..." + text;
+            if (end < file.content.length) text += "...";
+
+            preview.innerHTML = highlight(text, keyword);
+
+            item.appendChild(preview);
+        }
+
+        fileList.appendChild(item);
+    });
+}
+
+
+// Live search
+search.addEventListener("input", renderFiles);
+
+// Start
+loadFiles();
+
+</script>
+
+</body>
+</html>

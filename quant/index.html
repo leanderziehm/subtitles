@@ -3,9 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Search and download subtitle files">
-<title>Subtitle Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Computing - Subtitle Search</title>
 
 <style>
 * {
@@ -21,83 +20,102 @@ body {
 }
 
 .container {
-    max-width: 900px;
+    max-width: 950px;
     margin: auto;
 }
 
 h1 {
-    font-size: 32px;
-    margin-bottom: 8px;
+    margin-bottom: 5px;
 }
 
 .subtitle {
     color: #94a3b8;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
-.search-box {
+.search {
     width: 100%;
-    padding: 16px;
+    padding: 17px;
     border-radius: 10px;
     border: 1px solid #334155;
     background: #1e293b;
     color: white;
     font-size: 16px;
     outline: none;
-    margin-bottom: 15px;
 }
 
-.search-box:focus {
+.search:focus {
     border-color: #3b82f6;
 }
 
-.status {
-    color: #94a3b8;
-    font-size: 14px;
-    margin-bottom: 18px;
-}
-
-.file-list {
-    display: grid;
-    gap: 12px;
-}
-
-.file {
-    padding: 18px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 10px;
-}
-
-.file-header {
+.toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
+    margin: 15px 0 22px;
+    flex-wrap: wrap;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.results {
+    display: grid;
     gap: 15px;
 }
 
-.file-name {
-    font-weight: 600;
-    overflow-wrap: anywhere;
+.lecture {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-.actions {
+.lecture-header {
+    padding: 18px;
+}
+
+.lecture-title {
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.metadata {
     display: flex;
-    gap: 8px;
-    flex-shrink: 0;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #94a3b8;
 }
 
-a {
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.btn {
     text-decoration: none;
     color: white;
     background: #334155;
     padding: 9px 13px;
-    border-radius: 6px;
-    font-size: 14px;
+    border-radius: 7px;
+    font-size: 13px;
 }
 
-a:hover {
+.btn:hover {
     background: #475569;
+}
+
+.youtube {
+    background: #dc2626;
+}
+
+.youtube:hover {
+    background: #b91c1c;
 }
 
 .download {
@@ -108,12 +126,28 @@ a:hover {
     background: #1d4ed8;
 }
 
-.preview {
-    margin-top: 15px;
-    padding: 12px;
+.matches {
+    border-top: 1px solid #334155;
+    padding: 15px;
+    display: grid;
+    gap: 10px;
+}
+
+.match {
+    padding: 13px;
     background: #0f172a;
-    border-radius: 7px;
-    color: #94a3b8;
+    border-radius: 8px;
+}
+
+.match-time {
+    color: #60a5fa;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.match-text {
+    color: #cbd5e1;
     font-size: 14px;
     line-height: 1.6;
     white-space: pre-wrap;
@@ -126,28 +160,37 @@ mark {
     border-radius: 3px;
 }
 
-.empty {
-    padding: 30px;
-    text-align: center;
-    background: #1e293b;
-    border-radius: 10px;
-    color: #94a3b8;
+.match-actions {
+    margin-top: 10px;
 }
 
-.footer {
-    margin-top: 30px;
-    color: #64748b;
+.match-actions a {
+    color: #60a5fa;
+    text-decoration: none;
     font-size: 13px;
 }
 
-@media (max-width: 550px) {
-    .file-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.match-actions a:hover {
+    text-decoration: underline;
+}
 
-    .actions {
-        width: 100%;
+.empty {
+    padding: 35px;
+    text-align: center;
+    color: #94a3b8;
+    background: #1e293b;
+    border-radius: 10px;
+}
+
+.footer {
+    color: #64748b;
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+@media(max-width: 550px) {
+    body {
+        padding: 25px 14px;
     }
 }
 </style>
@@ -157,233 +200,422 @@ mark {
 
 <div class="container">
 
-    <h1>Subtitle Library</h1>
+    <h1>Quantum Computing Library</h1>
 
     <p class="subtitle">
-        Search through subtitle files and download what you need.
+        Search across all lectures and jump directly to the relevant moment.
     </p>
 
     <input
-        type="search"
         id="search"
-        class="search-box"
-        placeholder="Search subtitles by keyword..."
+        class="search"
+        type="search"
+        placeholder="Search quantum computing, qubits, algorithms..."
         autocomplete="off"
     >
 
-    <div class="status" id="status">
-        Loading subtitle files...
+    <div class="toolbar">
+        <span id="status">Loading lectures...</span>
+        <span id="count"></span>
     </div>
 
-    <div class="file-list" id="fileList"></div>
+    <div id="results" class="results"></div>
 
     <p class="footer">
-        Subtitle Library · Static File Index
+        Quantum Computing · Subtitle Search Library
     </p>
 
 </div>
 
 <script>
-const fileList = document.getElementById("fileList");
+
+const results = document.getElementById("results");
 const search = document.getElementById("search");
 const status = document.getElementById("status");
+const count = document.getElementById("count");
 
-let subtitles = [];
+let lectures = [];
 
-// Fetch all subtitle files on startup
-async function loadFiles() {
+// Parse timestamp into seconds
+function toSeconds(timestamp) {
 
-    try {
+    const parts = timestamp.split(":");
 
-        const response = await fetch("files.json");
+    let seconds = 0;
 
-        if (!response.ok) {
-            throw new Error("Could not load files.json");
+    for (const part of parts) {
+        seconds = seconds * 60 + parseFloat(part);
+    }
+
+    return Math.floor(seconds);
+}
+
+// Format seconds as readable timestamp
+function formatTime(seconds) {
+
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+
+    return [h, m, s]
+        .map(n => String(n).padStart(2, "0"))
+        .join(":");
+}
+
+// Extract timestamped subtitle blocks
+function parseSubtitles(content) {
+
+    const lines = content.split(/\r?\n/);
+    const segments = [];
+
+    let currentTime = 0;
+    let currentText = [];
+
+    function save() {
+
+        const text = currentText.join(" ").trim();
+
+        if (text) {
+            segments.push({
+                time: currentTime,
+                text
+            });
         }
 
-        const filenames = await response.json();
+        currentText = [];
+    }
 
-        status.textContent = "Fetching subtitle contents...";
+    for (const line of lines) {
 
-        const results = await Promise.all(
-            filenames.map(async filename => {
-
-                try {
-
-                    const response = await fetch(
-                        "subtitles/" + encodeURIComponent(filename)
-                    );
-
-                    if (!response.ok) {
-                        throw new Error("File not found");
-                    }
-
-                    const content = await response.text();
-
-                    return {
-                        filename,
-                        content
-                    };
-
-                } catch (error) {
-
-                    console.warn("Could not load:", filename);
-
-                    return null;
-                }
-            })
+        const timestamp = line.match(
+            /(\d{1,2}:\d{2}:\d{2}(?:[.,]\d+)?|\d{1,2}:\d{2}(?:[.,]\d+)?)/ 
         );
 
-        subtitles = results.filter(Boolean);
+        // SRT/VTT timestamp or plain timestamp line
+        if (
+            timestamp &&
+            (
+                line.includes("-->") ||
+                line.trim().match(/^\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?$/)
+            )
+        ) {
 
-        renderFiles();
+            save();
 
-    } catch (error) {
+            currentTime = toSeconds(
+                timestamp[0].replace(",", ".")
+            );
 
-        status.textContent = "Error loading subtitle library.";
+            continue;
+        }
 
-        console.error(error);
+        // Ignore subtitle numbering
+        if (/^\d+$/.test(line.trim())) {
+            continue;
+        }
+
+        // Ignore VTT headers
+        if (/^(WEBVTT|NOTE)/i.test(line.trim())) {
+            continue;
+        }
+
+        if (line.trim()) {
+            currentText.push(line.trim());
+        }
     }
-}
 
+    save();
 
-// Highlight search keywords safely
-function highlight(text, keyword) {
-
-    if (!keyword.trim()) {
-        return escapeHTML(text);
+    // Fallback for files without timestamps
+    if (!segments.length && content.trim()) {
+        segments.push({
+            time: 0,
+            text: content.trim()
+        });
     }
 
-    const escaped = escapeHTML(text);
-    const words = keyword.trim()
-        .split(/\s+/)
-        .filter(Boolean);
-
-    const pattern = new RegExp(
-        "(" + words.map(escapeRegex).join("|") + ")",
-        "gi"
-    );
-
-    return escaped.replace(
-        pattern,
-        "<mark>$1</mark>"
-    );
+    return segments;
 }
 
-function escapeRegex(text) {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
+// HTML escaping
 function escapeHTML(text) {
-    return text.replace(/[&<>"']/g, char => ({
+
+    return String(text).replace(/[&<>"']/g, c => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#039;"
-    })[char]);
+    })[c]);
 }
 
+// Highlight matching words
+function highlight(text, keyword) {
 
-// Search and display matching subtitle files
-function renderFiles() {
+    let output = escapeHTML(text);
 
-    const keyword = search.value.trim().toLowerCase();
+    if (!keyword.trim()) return output;
 
-    const matches = subtitles.filter(file => {
+    const words = keyword.trim()
+        .split(/\s+/)
+        .filter(Boolean);
 
-        return (
-            file.filename.toLowerCase().includes(keyword) ||
-            file.content.toLowerCase().includes(keyword)
-        );
+    const regex = new RegExp(
+        "(" + words.map(word =>
+            word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+        ).join("|") + ")",
+        "gi"
+    );
 
-    });
+    return output.replace(regex, "<mark>$1</mark>");
+}
 
-    status.textContent =
-        `Showing ${matches.length} of ${subtitles.length} subtitle files`;
+// Generate YouTube URL at timestamp
+function youtubeAt(url, seconds) {
 
-    fileList.innerHTML = "";
+    const video = new URL(url);
 
-    if (matches.length === 0) {
+    video.searchParams.set("t", seconds + "s");
 
-        fileList.innerHTML = `
-            <div class="empty">
-                No matching subtitles found.
-            </div>
-        `;
+    return video.toString();
+}
 
-        return;
-    }
+// Load metadata and subtitle files
+async function loadLibrary() {
 
-    matches.forEach(file => {
+    try {
 
-        const item = document.createElement("div");
-        item.className = "file";
+        const response = await fetch("quant.json");
 
-        const header = document.createElement("div");
-        header.className = "file-header";
-
-        const name = document.createElement("span");
-        name.className = "file-name";
-        name.textContent = file.filename;
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-
-        const view = document.createElement("a");
-        view.href = "subtitles/" + encodeURIComponent(file.filename);
-        view.target = "_blank";
-        view.rel = "noopener";
-        view.textContent = "View";
-
-        const download = document.createElement("a");
-        download.href = view.href;
-        download.download = file.filename;
-        download.className = "download";
-        download.textContent = "Download";
-
-        actions.appendChild(view);
-        actions.appendChild(download);
-
-        header.appendChild(name);
-        header.appendChild(actions);
-
-        item.appendChild(header);
-
-        // Show matching preview
-        if (keyword) {
-
-            const preview = document.createElement("div");
-            preview.className = "preview";
-
-            const index = file.content.toLowerCase().indexOf(keyword);
-
-            let start = Math.max(0, index - 100);
-            let end = Math.min(
-                file.content.length,
-                index + keyword.length + 150
-            );
-
-            let text = file.content.substring(start, end);
-
-            if (start > 0) text = "..." + text;
-            if (end < file.content.length) text += "...";
-
-            preview.innerHTML = highlight(text, keyword);
-
-            item.appendChild(preview);
+        if (!response.ok) {
+            throw new Error("Could not load quant.json");
         }
 
-        fileList.appendChild(item);
-    });
+        const metadata = await response.json();
+
+        status.textContent = "Loading subtitle files...";
+
+        // Cache each unique subtitle file
+        const cache = new Map();
+
+        await Promise.all(
+            metadata.map(async lecture => {
+
+                if (!cache.has(lecture.subtitle)) {
+
+                    cache.set(
+                        lecture.subtitle,
+                        fetch(
+                            "subtitles/" +
+                            encodeURIComponent(lecture.subtitle)
+                        ).then(response => {
+
+                            if (!response.ok) {
+                                throw new Error("Subtitle not found");
+                            }
+
+                            return response.text();
+
+                        }).then(content => parseSubtitles(content))
+                    );
+                }
+
+            })
+        );
+
+        lectures = await Promise.all(
+            metadata.map(async lecture => {
+
+                try {
+
+                    return {
+                        ...lecture,
+                        segments: await cache.get(lecture.subtitle)
+                    };
+
+                } catch (error) {
+
+                    console.warn(
+                        "Could not load " + lecture.subtitle,
+                        error
+                    );
+
+                    return {
+                        ...lecture,
+                        segments: []
+                    };
+                }
+
+            })
+        );
+
+        render();
+
+    } catch (error) {
+
+        status.textContent = "Failed to load the library.";
+
+        console.error(error);
+    }
 }
 
+// Render library
+function render() {
+
+    const query = search.value.trim().toLowerCase();
+
+    results.innerHTML = "";
+
+    let visibleLectures = 0;
+    let totalMatches = 0;
+
+    lectures.forEach(lecture => {
+
+        const matchingSegments = query
+            ? lecture.segments.filter(segment =>
+                segment.text.toLowerCase().includes(query)
+            )
+            : [];
+
+        const matchesTitle = lecture.name
+            .toLowerCase()
+            .includes(query);
+
+        // Show all lectures when search is empty
+        // Otherwise only lectures with matching subtitle content/title
+        if (
+            query &&
+            !matchesTitle &&
+            matchingSegments.length === 0
+        ) {
+            return;
+        }
+
+        visibleLectures++;
+
+        totalMatches += query
+            ? matchingSegments.length
+            : 0;
+
+        const card = document.createElement("article");
+        card.className = "lecture";
+
+        const header = document.createElement("div");
+        header.className = "lecture-header";
+
+        const title = document.createElement("div");
+        title.className = "lecture-title";
+        title.textContent = lecture.name;
+
+        const metadata = document.createElement("div");
+        metadata.className = "metadata";
+
+        metadata.innerHTML = `
+            <span>Duration: ${escapeHTML(lecture.duration)}</span>
+            <span>Subtitle: ${escapeHTML(lecture.subtitle)}</span>
+            <span>${lecture.segments.length} subtitle segments</span>
+        `;
+
+        const links = document.createElement("div");
+        links.className = "links";
+
+        const youtube = document.createElement("a");
+        youtube.className = "btn youtube";
+        youtube.href = lecture.url;
+        youtube.target = "_blank";
+        youtube.rel = "noopener";
+        youtube.textContent = "Watch lecture";
+
+        const download = document.createElement("a");
+        download.className = "btn download";
+        download.href =
+            "subtitles/" + encodeURIComponent(lecture.subtitle);
+        download.download = lecture.subtitle;
+        download.textContent = "Download subtitles";
+
+        links.append(youtube, download);
+
+        header.append(title, metadata, links);
+        card.appendChild(header);
+
+        if (query && matchingSegments.length) {
+
+            const matchContainer = document.createElement("div");
+            matchContainer.className = "matches";
+
+            matchingSegments.slice(0, 100).forEach(segment => {
+
+                const match = document.createElement("div");
+                match.className = "match";
+
+                const time = document.createElement("div");
+                time.className = "match-time";
+                time.textContent = formatTime(segment.time);
+
+                const text = document.createElement("div");
+                text.className = "match-text";
+                text.innerHTML = highlight(segment.text, query);
+
+                const actions = document.createElement("div");
+                actions.className = "match-actions";
+
+                const link = document.createElement("a");
+                link.href = youtubeAt(
+                    lecture.url,
+                    segment.time
+                );
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.textContent =
+                    "▶ Watch from " + formatTime(segment.time);
+
+                actions.appendChild(link);
+
+                match.append(time, text, actions);
+                matchContainer.appendChild(match);
+
+            });
+
+            if (matchingSegments.length > 100) {
+
+                const more = document.createElement("div");
+                more.style.color = "#94a3b8";
+                more.style.fontSize = "13px";
+                more.textContent =
+                    `Showing first 100 of ${matchingSegments.length} matches.`;
+
+                matchContainer.appendChild(more);
+            }
+
+            card.appendChild(matchContainer);
+        }
+
+        results.appendChild(card);
+
+    });
+
+    status.textContent = query
+        ? `${totalMatches} matching subtitle segments`
+        : `${lectures.length} lectures available`;
+
+    count.textContent =
+        `${visibleLectures} lectures shown`;
+
+    if (!visibleLectures) {
+
+        results.innerHTML = `
+            <div class="empty">
+                No matching lectures found.
+            </div>
+        `;
+    }
+}
 
 // Live search
-search.addEventListener("input", renderFiles);
+search.addEventListener("input", render);
 
-// Start
-loadFiles();
+// Startup
+loadLibrary();
 
 </script>
 
