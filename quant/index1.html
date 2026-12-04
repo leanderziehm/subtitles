@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Subtitle file directory">
+    <title>Subtitle Library</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: system-ui, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .file-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .file {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+        }
+
+        .file-name {
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+            background: #334155;
+            padding: 9px 13px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        a:hover {
+            background: #475569;
+        }
+
+        .download {
+            background: #2563eb;
+        }
+
+        .download:hover {
+            background: #1d4ed8;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .file {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Subtitle Library</h1>
+        <p class="subtitle">Browse and download available subtitle files.</p>
+
+        <div class="file-list" id="fileList">
+            Loading files...
+        </div>
+
+        <p class="footer">Subtitle Library · Static File Index</p>
+    </div>
+
+    <script>
+        // Add or remove filenames here when updating your subtitles.
+        const files = [
+            "a_one.txt",
+            "b_two.txt",
+            "c_three.txt",
+            "d_four.txt",
+            "e_five.txt",
+            "f_six.txt"
+        ];
+
+        const fileList = document.getElementById("fileList");
+
+        fileList.innerHTML = "";
+
+        files.forEach(filename => {
+            const filePath = "subtitles/" + encodeURIComponent(filename);
+
+            const item = document.createElement("div");
+            item.className = "file";
+
+            const name = document.createElement("span");
+            name.className = "file-name";
+            name.textContent = filename;
+
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const view = document.createElement("a");
+            view.href = filePath;
+            view.target = "_blank";
+            view.rel = "noopener";
+            view.textContent = "View";
+
+            const download = document.createElement("a");
+            download.href = filePath;
+            download.download = filename;
+            download.className = "download";
+            download.textContent = "Download";
+
+            actions.appendChild(view);
+            actions.appendChild(download);
+
+            item.appendChild(name);
+            item.appendChild(actions);
+
+            fileList.appendChild(item);
+        });
+    </script>
+</body>
+</html>
